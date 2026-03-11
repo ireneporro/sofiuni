@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mi Agenda Universitaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=VT323&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#FFF6F0;--card:#FFFAF8;--card2:#FFF0F3;--txt:#3A2030;--txt2:#5A3848;--mut:#7A5868;--pink:#FF9BB5;--pinkL:#FFD4E0;--pinkS:#FFF0F4;--lav:#C4A0E8;--lavL:#E8D4FF;--lavS:#F3EDFF;--gold:#D4A040;--goldS:#FFF4D8;--sage:#5A9A70;--sageS:#EDFAF2;--rose:#D0506A;--bdr:#E8C8D0;--glass:rgba(255,255,255,.55);--glassBdr:rgba(255,200,220,.4);--glassSh:0 4px 20px rgba(200,120,160,.12)}
+.dk{--bg:#12081A;--card:#1C1028;--card2:#241432;--txt:#F0E4F8;--txt2:#D0B8E0;--mut:#A888B8;--bdr:#3A2050;--pinkS:#2A1430;--lavL:#201438;--lavS:#1C1030;--goldS:#2A2018;--sageS:#142018;--glass:rgba(30,16,40,.7);--glassBdr:rgba(155,111,196,.3);--glassSh:0 4px 20px rgba(100,50,140,.2)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 2px 16px rgba(0,0,0,.05);transition:background .3s,box-shadow .3s}
+.sec-t{font-family:'DM Serif Display',serif;font-size:20px;color:var(--txt);margin-bottom:4px}
+.sec-t em{font-style:italic;color:var(--pink)}
+.sec-s{font-size:12px;color:var(--mut);margin-bottom:12px}
+.vt{font-family:'VT323',monospace;letter-spacing:1.5px;text-transform:uppercase}
+.btn{border:none;border-radius:10px;padding:8px 16px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:linear-gradient(135deg,var(--pink),var(--lav));color:#fff;box-shadow:0 4px 14px rgba(255,155,181,.3)}
+.btn-s{background:var(--glass);backdrop-filter:blur(10px);color:var(--txt2);border:1px solid var(--glassBdr)}
+.inp{width:100%;border:1.5px solid var(--bdr);border-radius:10px;padding:8px 12px;font-size:13px;background:var(--card);color:var(--txt);outline:none;font-family:'Inter',sans-serif;transition:border .2s}
+.inp:focus{border-color:var(--pink)}
+.nav-wrap{position:fixed;top:0;left:0;right:0;z-index:100;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .3s}
+.nav-wrap.scrolled{background:var(--glass);backdrop-filter:blur(18px);border-bottom:1px solid var(--glassBdr);box-shadow:var(--glassSh)}
+.nav-pill{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glassBdr);border-radius:24px;padding:7px 16px;font-size:13px;font-weight:600;color:var(--txt);cursor:pointer;transition:.25s;white-space:nowrap;box-shadow:var(--glassSh);position:relative;overflow:hidden}
+.nav-pill::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,155,181,.08),rgba(196,160,232,.08));opacity:0;transition:.25s}
+.nav-pill:hover::before,.nav-pill.on::before{opacity:1}
+.nav-pill.on{border-color:var(--pink);color:var(--pink);box-shadow:0 4px 20px rgba(255,155,181,.2),inset 0 0 12px rgba(255,155,181,.06)}
+.nav-pill.on::after{content:'';position:absolute;top:2px;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,155,181,.6),transparent)}
+.nav-right{position:fixed;top:10px;right:16px;z-index:101;display:flex;gap:6px;align-items:center}
+@media(max-width:640px){.nav-wrap{display:none}.nav-right{display:none}}
+.ham-btn{display:none;position:fixed;top:12px;right:14px;z-index:200;width:40px;height:40px;border-radius:14px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glassBdr);box-shadow:var(--glassSh);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.ham-btn span{display:block;width:18px;height:2px;background:var(--txt);border-radius:2px;transition:.2s}
+.ham-btn.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.ham-btn.open span:nth-child(2){opacity:0}
+.ham-btn.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+@media(max-width:640px){.ham-btn{display:flex}}
+.mob-menu{display:none;position:fixed;inset:0;z-index:190;background:var(--glass);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.mob-menu.open{display:flex}
+.mob-pill{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glassBdr);border-radius:28px;padding:12px 36px;font-size:16px;font-weight:600;color:var(--txt);cursor:pointer;transition:.2s;box-shadow:var(--glassSh);min-width:200px;text-align:center}
+.mob-pill.on{border-color:var(--pink);color:var(--pink);box-shadow:0 4px 24px rgba(255,155,181,.25)}
+.mob-extras{display:flex;gap:8px;margin-top:10px}
+.hero-sky{height:380px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+@media(max-width:480px){.hero-sky{height:300px}}
+.hero-fade{position:absolute;bottom:0;left:0;right:0;height:130px;background:linear-gradient(0deg,var(--bg),transparent);pointer-events:none;z-index:5}
+.h-star{position:absolute;border-radius:50%;background:#fff}
+@keyframes twA{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
+@keyframes twB{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.15;transform:scale(.7)}}
+@keyframes twC{0%,100%{opacity:.2}40%{opacity:.9;transform:scale(1.4)}60%{opacity:.7}}
+.sakura{position:absolute;top:-20px;opacity:0}
+.sakura-in::before,.sakura-in::after{content:'';position:absolute;border-radius:50% 0 50% 50%}
+.sakura-in::before{width:100%;height:100%;background:linear-gradient(135deg,#ffb7c5,#ffc8d6,#ffd4de);box-shadow:inset -1px -1px 3px rgba(200,100,130,.2)}
+.sakura-in::after{width:70%;height:70%;top:10%;left:15%;background:rgba(255,255,255,.35);transform:rotate(10deg)}
+@keyframes skA{0%{opacity:0;transform:translateY(0) rotate(0)}5%{opacity:.85}50%{transform:translateY(50%) translateX(30px) rotate(200deg)}100%{opacity:0;transform:translateY(380px) translateX(-10px) rotate(400deg)}}
+@keyframes skB{0%{opacity:0;transform:translateY(0) rotate(0)}5%{opacity:.75}50%{transform:translateY(50%) translateX(-25px) rotate(-180deg)}100%{opacity:0;transform:translateY(380px) translateX(10px) rotate(-380deg)}}
+@keyframes skC{0%{opacity:0;transform:translateY(0) rotate(20deg)}8%{opacity:.9}60%{transform:translateY(60%) translateX(40px) rotate(250deg)}100%{opacity:0;transform:translateY(380px) translateX(15px) rotate(420deg)}}
+@keyframes moonF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-moon{position:absolute;top:50px;right:50px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0e8,#f0d0b0,#e0b890);box-shadow:0 0 40px rgba(255,200,160,.4),0 0 80px rgba(255,180,140,.15);animation:moonF 8s ease-in-out infinite;z-index:2}
+@media(max-width:480px){.hero-moon{width:30px;height:30px;top:55px;right:20px}}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(20,10,30,.55);backdrop-filter:blur(12px);border:1px solid rgba(200,160,220,.3);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;color:#F0E0F8;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.pom-ring-bg{fill:none;stroke:var(--bdr);stroke-width:6}
+.pom-ring-fg{fill:none;stroke:var(--pink);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.focus-bg{position:fixed;inset:0;background:linear-gradient(160deg,#0c0814,#12091e,#1a0e2a,#0e0a1c);z-index:200}
+.focus-vig{position:fixed;inset:0;z-index:202;background:radial-gradient(ellipse at 50% 50%,transparent 20%,rgba(12,8,20,.35) 55%,rgba(6,3,12,.7) 100%);pointer-events:none}
+@keyframes wpGlobeSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.vinyl{width:36px;height:36px;border-radius:50%;background:conic-gradient(#1a1030 0deg,#2d1a50 60deg,#1a1030 120deg,#3d2060 180deg,#1a1030 240deg,#2a1045 300deg,#1a1030 360deg);flex-shrink:0;position:relative}
+.vinyl::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#f5ede0 40%,#c9a882 100%)}
+.vinyl.spin{animation:vinylSpin 2.8s linear infinite}
+@keyframes vinylSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.eq span{width:3px;border-radius:2px;background:linear-gradient(var(--pink),var(--lav));height:3px;display:inline-block}
+.eq.on span:nth-child(1){animation:eq1 .55s ease-in-out infinite alternate}
+.eq.on span:nth-child(2){animation:eq2 .42s ease-in-out infinite alternate}
+.eq.on span:nth-child(3){animation:eq3 .68s ease-in-out infinite alternate}
+.eq.on span:nth-child(4){animation:eq4 .38s ease-in-out infinite alternate}
+@keyframes eq1{from{height:3px}to{height:12px}}@keyframes eq2{from{height:6px}to{height:10px}}@keyframes eq3{from{height:2px}to{height:14px}}@keyframes eq4{from{height:5px}to{height:9px}}
+.music-float{position:fixed;bottom:16px;left:16px;z-index:99;background:rgba(30,15,30,.9);backdrop-filter:blur(14px);border:1px solid rgba(200,160,220,.2);border-radius:18px;padding:8px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:280px}
+.scroll-wrap{padding:0 16px 80px;max-width:640px;margin:0 auto}
+@media(min-width:600px){.scroll-wrap{padding:0 24px 80px}}
+.note-card{border-radius:12px;padding:12px;min-height:100px;position:relative;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.note-card textarea{width:100%;min-height:60px;border:none;background:transparent;color:#3A2030;font-family:'Inter',sans-serif;font-size:13px;resize:none;outline:none}
+.mood-btn{width:38px;height:38px;border-radius:50%;border:2px solid var(--bdr);background:var(--card);font-size:18px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center}
+.mood-btn.on{border-color:var(--pink);background:var(--pinkS);transform:scale(1.15);box-shadow:0 2px 10px rgba(255,155,181,.3)}
+.water-drop{width:34px;height:34px;border-radius:50%;border:2px solid var(--bdr);background:var(--card);font-size:16px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center}
+.water-drop.on{border-color:#6090C0;background:#D4EEFF;transform:scale(1.1)}
+.habit-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bdr)}
+.habit-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--bdr);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:.2s;flex-shrink:0;background:var(--card)}
+.habit-check.on{background:linear-gradient(135deg,var(--pink),var(--lav));border-color:transparent;color:#fff}
+.todo-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bdr);font-size:13px}
+.todo-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--bdr);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:.2s;flex-shrink:0;background:var(--card)}
+.todo-check.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.sticker-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,var(--goldS),var(--pinkS));border:1px solid var(--glassBdr);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;color:var(--gold)}
+.free-day{background:linear-gradient(135deg,var(--pinkS),var(--lavS));border:1.5px dashed var(--pink);border-radius:14px;padding:20px;text-align:center;margin-bottom:10px}
+.pl-hdr-cell{background:var(--pinkS);font-weight:700;color:var(--txt2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-bottom:1px solid var(--bdr)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.9/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+
+const CL=[
+  {day:'Lunes',idx:1,h:8,m:0,eh:12,em:0,sub:'Matemática 1',type:'',aula:'Aula 1',icon:'📐',clr:'#FF9BB5',bg:'#FFF0F4'},
+  {day:'Lunes',idx:1,h:14,m:0,eh:16,em:0,sub:'Química 1',type:'',aula:'Aula 1',icon:'🧪',clr:'#C4A0E8',bg:'#F3EDFF'},
+  {day:'Martes',idx:2,h:8,m:0,eh:12,em:0,sub:'Intro. Geología',type:'Teorías',aula:'Aula 1',icon:'🪨',clr:'#8BC4A0',bg:'#EDFAF2'},
+  {day:'Miércoles',idx:3,h:8,m:30,eh:10,em:30,sub:'Química 1',type:'',aula:'Aula 5/6',icon:'🧪',clr:'#C4A0E8',bg:'#F3EDFF'},
+  {day:'Miércoles',idx:3,h:12,m:0,eh:16,em:0,sub:'Matemática 1',type:'',aula:'Aula 13',icon:'📐',clr:'#FF9BB5',bg:'#FFF0F4'},
+  {day:'Viernes',idx:5,h:8,m:30,eh:12,em:30,sub:'Intro. Geología',type:'Prácticas',aula:'Aula 1',icon:'🪨',clr:'#8BC4A0',bg:'#EDFAF2'},
+];
+const FREE_DAYS=[4];
+const SUBS=[
+  {name:'Matemática 1',icon:'📐',clr:'#FF9BB5',days:'Lun 08–12 · Mié 12–16',aula:'Aula 1 / Aula 13'},
+  {name:'Química 1',icon:'🧪',clr:'#C4A0E8',days:'Lun 14–16 · Mié 08:30–10:30',aula:'Aula 1 / Aula 5/6'},
+  {name:'Intro. Geología',icon:'🪨',clr:'#8BC4A0',days:'Mar 08–12 (T) · Vie 08:30–12:30 (P)',aula:'Aula 1'},
+];
+const QTS=["Vos podés con todo 💪","Un paso a la vez, siempre avanzás ✨","Hoy es un buen día para aprender algo nuevo 🌱","La constancia vence al talento 🔥","Confiá en tu proceso 🌸","Dale que falta menos 💖","Tu esfuerzo de hoy es tu éxito de mañana 🌟","Sos más capaz de lo que pensás 💎"];
+const MOODS=['😊','😌','😴','😰','🥳','😢','💪','🤯'];
+const HABITS_DEF=['Estudié','Fui a clase','Tomé agua','Hice ejercicio'];
+const MO=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const DSH=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const pad=n=>String(n).padStart(2,'0');
+const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const tStr=(h,m)=>`${pad(h)}:${pad(m)}`;
+const DEF={todos:[],notes:[],moods:{},habits:{},water:{},grades:{},achievements:[],stickers:0,pomTotal:0};
+const NC=['#FFD4E0','#E8D4FF','#D4F0E0','#FFF4D8','#D4E8FF'];
+const WI={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌧️',61:'🌧️',63:'🌧️',80:'🌦️',95:'⛈️'};
+
+const mkStars=(n=100)=>{const a=['twA','twB','twC'];return Array.from({length:n},(_,i)=>{const w=Math.random()>.7;const op=.2+Math.random()*.7;const col=w?`rgba(255,${200+Math.random()*55|0},${160+Math.random()*60|0},${op.toFixed(2)})`:`rgba(${200+Math.random()*55|0},${200+Math.random()*55|0},255,${op.toFixed(2)})`;return{x:Math.random()*100,y:Math.random()*100,s:.5+Math.random()*2,col,dur:2+Math.random()*6,del:Math.random()*6,an:a[i%3]}})};
+const mkPetals=(n=18)=>{const a=['skA','skB','skC'];return Array.from({length:n},()=>({x:Math.random()*100,sz:8+Math.random()*10,dur:6+Math.random()*8,del:Math.random()*12,an:a[Math.floor(Math.random()*3)],hue:-10+Math.random()*20}))};
+const STARS=mkStars();const PETALS=mkPetals();const FSTARS=mkStars(120);
+
+function App(){
+  const [tab,setTab]=useState('home');
+  const [dark,setDark]=useState(false);
+  const [focus,setFocus]=useState(false);
+  const [mobMenu,setMobMenu]=useState(false);
+  const [scrolled,setScrolled]=useState(false);
+  const [data,setData]=useState(DEF);
+  const [loaded,setLoaded]=useState(false);
+  const [now,setNow]=useState(new Date());
+  const [pSec,setPSec]=useState(25*60);
+  const [pRun,setPRun]=useState(false);
+  const [pBrk,setPBrk]=useState(false);
+  const [pCnt,setPCnt]=useState(0);
+  const [playing,setPlaying]=useState(false);
+  const [ytLoaded,setYtLoaded]=useState(false);
+  const [todoTxt,setTodoTxt]=useState('');
+  const [todoCat,setTodoCat]=useState('general');
+  const [achTxt,setAchTxt]=useState('');
+  const [grSub,setGrSub]=useState(SUBS[0].name);
+  const [grName,setGrName]=useState('');
+  const [grScore,setGrScore]=useState('');
+  const [grTotal,setGrTotal]=useState('10');
+  const [weather,setWeather]=useState(null);
+  const ytRef=useRef(null);
+
+  useEffect(()=>{try{const r=localStorage.getItem('geo-dash-v2');if(r)setData(JSON.parse(r))}catch(e){}setLoaded(true)},[]);
+  useEffect(()=>{if(loaded)try{localStorage.setItem('geo-dash-v2',JSON.stringify(data))}catch(e){}},[data,loaded]);
+  useEffect(()=>{const i=setInterval(()=>setNow(new Date()),30000);return()=>clearInterval(i)},[]);
+  useEffect(()=>{
+    const onScroll=()=>setScrolled(window.scrollY>40);
+    window.addEventListener('scroll',onScroll);return()=>window.removeEventListener('scroll',onScroll);
+  },[]);
+  useEffect(()=>{if(!pRun)return;const i=setInterval(()=>{setPSec(s=>{if(s<=0){setPBrk(b=>{if(!b){setPCnt(c=>{const nc=c+1;setData(d=>({...d,stickers:d.stickers+1,pomTotal:d.pomTotal+1}));return nc>=4?0:nc});return true}return false});return pBrk?25*60:5*60}return s-1})},1000);return()=>clearInterval(i)},[pRun,pBrk]);
+  useEffect(()=>{
+    const fetchW=async()=>{
+      let lat=-38.9516,lon=-68.0591,city='Neuquén';
+      if(navigator.geolocation){try{const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:5000}));lat=pos.coords.latitude;lon=pos.coords.longitude;city='Tu ubicación'}catch(e){}}
+      try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weathercode&timezone=America/Argentina/Buenos_Aires`);const d=await r.json();setWeather({temp:Math.round(d.current.temperature_2m),code:d.current.weathercode,city})}catch(e){setWeather({temp:'—',code:0,city})}
+    };fetchW();const i=setInterval(fetchW,600000);return()=>clearInterval(i);
+  },[]);
+
+  const up=cb=>setData(d=>cb(d));
+  const today=dateKey(now);const dayIdx=now.getDay();
+  const todayCl=CL.filter(c=>c.idx===dayIdx);
+  const isFreeDay=FREE_DAYS.includes(dayIdx);
+  const quote=QTS[now.getDate()%QTS.length];
+  const nextWeekend=(()=>{const d=now.getDay();return d===0||d===6?0:6-d})();
+  const timeStr=now.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+  const dateStr=now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+  const dateCap=dateStr.charAt(0).toUpperCase()+dateStr.slice(1);
+
+  const addTodo=()=>{if(!todoTxt.trim())return;up(d=>({...d,todos:[{id:Date.now(),text:todoTxt.trim(),cat:todoCat,done:false},...d.todos]}));setTodoTxt('')};
+  const togTodo=id=>up(d=>({...d,todos:d.todos.map(t=>t.id===id?{...t,done:!t.done}:t)}));
+  const delTodo=id=>up(d=>({...d,todos:d.todos.filter(t=>t.id!==id)}));
+  const setMood=m=>up(d=>({...d,moods:{...d.moods,[today]:m}}));
+  const setWater=n=>up(d=>({...d,water:{...d.water,[today]:n}}));
+  const togHabit=i=>up(d=>{const h=d.habits[today]||[false,false,false,false];const n=[...h];n[i]=!n[i];return{...d,habits:{...d.habits,[today]:n}}});
+  const addNote=()=>up(d=>({...d,notes:[{id:Date.now(),text:'',color:Math.floor(Math.random()*5)},...d.notes]}));
+  const updNote=(id,txt)=>up(d=>({...d,notes:d.notes.map(n=>n.id===id?{...n,text:txt}:n)}));
+  const delNote=id=>up(d=>({...d,notes:d.notes.filter(n=>n.id!==id)}));
+  const addAch=()=>{if(!achTxt.trim())return;up(d=>({...d,achievements:[{id:Date.now(),text:achTxt.trim(),date:today},...d.achievements]}));setAchTxt('')};
+  const addGrade=()=>{if(!grName||!grScore)return;up(d=>{const g={...d.grades};if(!g[grSub])g[grSub]=[];g[grSub]=[...g[grSub],{name:grName,score:+grScore,total:+grTotal}];return{...d,grades:g}});setGrName('');setGrScore('')};
+  const mpToggle=()=>{const f=ytRef.current;if(!f)return;if(!ytLoaded){f.src=f.dataset.src;setYtLoaded(true);setPlaying(true);setTimeout(()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*')}catch(e){}},2500)}else{const np=!playing;setPlaying(np);try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:np?'playVideo':'pauseVideo',args:[]}),'*')}catch(e){}}};
+  const pomToggle=()=>setPRun(r=>!r);
+  const pomReset=()=>{setPRun(false);setPBrk(false);setPSec(25*60)};
+  const pomSkip=()=>{setPRun(false);setPBrk(b=>{setPSec(!b?5*60:25*60);return!b})};
+  const goTab=t=>{setTab(t);setMobMenu(false);window.scrollTo(0,0)};
+
+  const waterN=data.water[today]||0;
+  const habitsT=data.habits[today]||[false,false,false,false];
+  const moodT=data.moods[today]||null;
+  const pm=Math.floor(pSec/60),ps=pSec%60;
+  const pTotal=pBrk?5*60:25*60;
+  const pOff=263.9*(1-pSec/pTotal);
+
+  const TABS=[{id:'home',icon:'🏠',label:'Inicio'},{id:'agenda',icon:'📅',label:'Agenda'},{id:'study',icon:'📚',label:'Study'},{id:'yo',icon:'💗',label:'Yo'}];
+
+  const renderPlanner=()=>{
+    const mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()===0?6:now.getDay()-1));
+    const days=Array.from({length:5},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
+    const START=8,END=17,CELL=52;
+    const totalH=(END-START)*CELL;
+    const SHORT={'Matemática 1':'Mate 1','Química 1':'Química 1','Intro. Geología':'Geo'};
+    return(<div className="card" style={{padding:0}}>
+      <div style={{overflowX:'auto',WebkitOverflowScrolling:'touch'}}>
+        <div style={{display:'flex',minWidth:520}}>
+          <div style={{width:52,flexShrink:0}}>
+            <div className="pl-hdr-cell" style={{height:40}}><span className="vt" style={{fontSize:12,color:'var(--txt2)'}}>Hora</span></div>
+            <div style={{position:'relative',height:totalH}}>
+              {Array.from({length:END-START},(_,i)=>(
+                <div key={i} style={{position:'absolute',top:i*CELL,height:CELL,width:'100%',display:'flex',alignItems:'flex-start',justifyContent:'center',paddingTop:4,borderBottom:'1px solid var(--bdr)',borderRight:'1px solid var(--bdr)'}}>
+                  <span className="vt" style={{fontSize:12,color:'var(--mut)'}}>{pad(START+i)}:00</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          {days.map((d,di)=>{
+            const isT=d.toDateString()===now.toDateString();
+            const dayCls=CL.filter(c=>c.idx===d.getDay());
+            const isFree=FREE_DAYS.includes(d.getDay());
+            return(
+              <div key={di} style={{flex:1,minWidth:90}}>
+                <div className="pl-hdr-cell" style={{height:40,color:isT?'var(--pink)':'var(--txt2)'}}>
+                  <span className="vt" style={{fontSize:12}}>{DSH[d.getDay()]}</span>
+                  <span style={{fontSize:14,fontWeight:700,lineHeight:1}}>{d.getDate()}</span>
+                </div>
+                <div style={{position:'relative',height:totalH,background:isT?'var(--pinkS)':isFree?'var(--lavS)':'transparent'}}>
+                  {Array.from({length:END-START},(_,i)=>(
+                    <div key={i} style={{position:'absolute',top:i*CELL,height:CELL,left:0,right:0,borderBottom:'1px solid var(--bdr)',borderRight:di<4?'1px solid var(--bdr)':'none'}}/>
+                  ))}
+                  {isFree&&<div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',textAlign:'center',zIndex:2,pointerEvents:'none'}}><div style={{fontSize:20}}>🎉</div><div style={{fontSize:12,fontWeight:600,color:'var(--mut)',whiteSpace:'nowrap'}}>Libre</div></div>}
+                  {dayCls.map((c,ci)=>{
+                    const topMin=(c.h-START)*60+c.m;
+                    const endMin=(c.eh-START)*60+c.em;
+                    const topPx=(topMin/60)*CELL;
+                    const hPx=((endMin-topMin)/60)*CELL;
+                    const label=SHORT[c.sub]||c.sub;
+                    return(
+                      <div key={ci} style={{position:'absolute',top:topPx+2,left:3,right:3,height:Math.max(hPx-4,28),background:'rgba(255,255,255,.85)',borderLeft:`3px solid ${c.clr}`,borderRadius:6,padding:'4px 5px',fontSize:12,fontWeight:700,color:c.clr,overflow:'hidden',lineHeight:1.4,zIndex:2,boxShadow:'0 1px 4px rgba(0,0,0,.08)'}}>
+                        <div style={{whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{c.icon} {label}{c.type?` (${c.type[0]})`:''}</div>
+                        <div style={{fontWeight:500,opacity:.8,fontSize:12}}>{tStr(c.h,c.m)}–{tStr(c.eh,c.em)}</div>
+                        {hPx>70&&<div style={{fontWeight:400,fontSize:12,opacity:.7}}>{c.aula}</div>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>);
+  };
+
+  if(focus)return(
+    <div className={dark?'dk':''}>
+      <div className="grain" style={{zIndex:9999}}/>
+      <div className="focus-bg"/>
+      <div className="focus-vig"/>
+      <div style={{position:'fixed',inset:0,zIndex:201,overflow:'hidden',pointerEvents:'none'}}>
+        {FSTARS.map((s,i)=><div key={i} className="h-star" style={{left:`${s.x}%`,top:`${s.y}%`,width:s.s,height:s.s,background:s.col,boxShadow:`0 0 ${s.s*3}px ${s.col}`,animation:`${s.an} ${s.dur}s ease-in-out ${s.del}s infinite`}}/>)}
+        <div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:0,height:0}}>
+          <div style={{position:'absolute',top:-9,left:-9,width:18,height:18,borderRadius:'50%',border:'1.5px solid rgba(255,200,100,.5)',boxShadow:'0 0 20px rgba(255,200,100,.15)',animation:'wpGlobeSpin 30s linear infinite'}}><div style={{position:'absolute',inset:3,borderRadius:'50%',border:'1px solid rgba(255,200,100,.3)'}}/><div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:4,height:4,borderRadius:'50%',background:'rgba(255,220,140,.6)'}}/></div>
+          {[{o:50,sz:6,d:12,c:'rgba(155,111,196,.7)'},{o:85,sz:9,d:20,c:'rgba(255,155,181,.7)'},{o:120,sz:12,d:32,c:'rgba(74,158,255,.6)',ring:true},{o:160,sz:8,d:45,c:'rgba(232,160,96,.6)'},{o:200,sz:16,d:60,c:'rgba(212,168,75,.6)',ring:true},{o:245,sz:5,d:78,c:'rgba(139,196,160,.6)'}].map((p,i)=>(
+            <div key={i} style={{display:'contents'}}>
+              <div style={{position:'absolute',top:-p.o,left:-p.o,width:p.o*2,height:p.o*2,borderRadius:'50%',border:'1px dashed rgba(255,255,255,.05)'}}/>
+              <div style={{position:'absolute',top:0,left:0,width:0,height:0,animation:`wpGlobeSpin ${p.d}s linear infinite`,animationDelay:`${-i*5}s`}}>
+                <div style={{position:'absolute',top:-p.sz/2,left:p.o-p.sz/2,width:p.sz,height:p.sz,borderRadius:'50%',border:`1.5px solid ${p.c}`,boxShadow:`0 0 ${p.sz}px ${p.c.replace(/[\d.]+\)$/,'.15)')}`,animation:`wpGlobeSpin ${p.d*.4}s linear infinite reverse`}}>
+                  {p.ring&&<div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%) rotateX(65deg)',width:p.sz*2.6,height:p.sz*2.6,borderRadius:'50%',border:`1.5px solid ${p.c}`,opacity:.5}}/>}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{position:'fixed',inset:0,zIndex:210,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:16}}>
+        <div style={{background:'#f5ede0',borderRadius:16,padding:24,boxShadow:'0 14px 50px rgba(0,0,0,.4)',maxWidth:340,width:'90%',textAlign:'center',position:'relative'}}>
+          <div className="vt" style={{fontSize:12,color:'#8a6a50',letterSpacing:4,marginBottom:4}}>study mode ✦ 2026</div>
+          <div style={{fontFamily:"'DM Serif Display',serif",fontSize:'clamp(56px,18vw,80px)',lineHeight:1,color:'#2d1c10',letterSpacing:-3}}>{timeStr}</div>
+          <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:14,color:'#6a4a30',marginBottom:12}}>{dateCap}</div>
+          {weather&&<div style={{display:'inline-flex',alignItems:'center',gap:4,background:'#e0d0b8',borderRadius:14,padding:'3px 10px',fontSize:12,fontWeight:600,color:'#3a2818',marginBottom:10}}>{WI[weather.code]||'🌡️'} {weather.temp}°C · {weather.city}</div>}
+          <div style={{width:40,height:1,background:'linear-gradient(90deg,transparent,#c9a882,transparent)',margin:'0 auto 12px'}}/>
+          <div className="vt" style={{fontSize:12,color:'#8a6a50',letterSpacing:3,marginBottom:6}}>clase de hoy</div>
+          {isFreeDay?<div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:14,color:'#8a6a50'}}>Día libre — a disfrutar 🌸✨</div>
+          :todayCl.length?todayCl.map((c,i)=><div key={i} style={{marginBottom:4}}><span style={{background:c.bg,color:c.clr,padding:'4px 10px',borderRadius:14,fontSize:12,fontWeight:700,display:'inline-block'}}>{c.icon} {c.sub}{c.type?` (${c.type})`:''}</span><div className="vt" style={{fontSize:12,color:'#8a6a50',marginTop:2}}>{tStr(c.h,c.m)}–{tStr(c.eh,c.em)} · {c.aula}</div></div>)
+          :<div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:14,color:'#8a6a50'}}>Sin clase hoy — descansá 🌸</div>}
+          <div style={{width:'100%',height:1,background:'rgba(180,140,90,.2)',margin:'14px 0'}}/>
+          <div style={{display:'flex',alignItems:'center',gap:14,justifyContent:'center'}}>
+            <div style={{width:70,height:70,position:'relative'}}>
+              <svg viewBox="0 0 96 96" style={{transform:'rotate(-90deg)',width:'100%',height:'100%'}}><circle cx="48" cy="48" r="42" fill="none" stroke="rgba(180,140,90,.2)" strokeWidth="5"/><circle cx="48" cy="48" r="42" fill="none" stroke={pBrk?'#5A9A70':'#FF9BB5'} strokeWidth="5" strokeLinecap="round" strokeDasharray="263.9" strokeDashoffset={pOff} style={{transition:'stroke-dashoffset 1s linear'}}/></svg>
+              <div style={{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}><div style={{fontFamily:"'DM Serif Display',serif",fontSize:16,color:'#2d1c10'}}>{pad(pm)}:{pad(ps)}</div><div className="vt" style={{fontSize:12,color:'#8a6a50'}}>{pBrk?'descanso':'focus'}</div></div>
+            </div>
+            <div style={{display:'flex',flexDirection:'column',gap:5}}>
+              <div className="vt" style={{fontSize:12,color:'#8a6a50',letterSpacing:3}}>pomodoro</div>
+              <div style={{display:'flex',gap:5}}>
+                <button className="btn btn-s" style={{padding:'5px 10px',fontSize:12,background:'#e0d0b8',border:'1px solid rgba(180,140,90,.35)',color:'#3a2818'}} onClick={pomToggle}>{pRun?'⏸':'▶'}</button>
+                <button className="btn btn-s" style={{padding:'5px 10px',fontSize:12,background:'#e0d0b8',border:'1px solid rgba(180,140,90,.35)',color:'#3a2818'}} onClick={pomReset}>↺</button>
+                <button className="btn btn-s" style={{padding:'5px 10px',fontSize:12,background:'#e0d0b8',border:'1px solid rgba(180,140,90,.35)',color:'#3a2818'}} onClick={pomSkip}>⏭</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button onClick={()=>setFocus(false)} style={{marginTop:20,background:'rgba(30,15,20,.6)',backdropFilter:'blur(10px)',border:'1px solid rgba(200,160,220,.2)',borderRadius:20,padding:'8px 24px',color:'rgba(220,180,240,.85)',cursor:'pointer',fontSize:13,fontFamily:"'VT323',monospace",letterSpacing:2}}>← volver al dashboard</button>
+      </div>
+    </div>
+  );
+
+  return(
+    <div className={dark?'dk':''}>
+      <div className="grain"/>
+      <div className={`nav-wrap${scrolled?' scrolled':''}`}>
+        {TABS.map(t=><button key={t.id} className={`nav-pill${tab===t.id?' on':''}`} onClick={()=>goTab(t.id)}>{t.icon} {t.label}</button>)}
+      </div>
+      <div className="nav-right">
+        <button className="nav-pill" onClick={()=>setDark(d=>!d)} style={{padding:'7px 12px'}}>{dark?'☀️':'🌙'}</button>
+        <button className="nav-pill on" onClick={()=>setFocus(true)} style={{padding:'7px 12px'}}>✦ Focus</button>
+      </div>
+      <button className={`ham-btn${mobMenu?' open':''}`} onClick={()=>setMobMenu(m=>!m)}>
+        <span/><span/><span/>
+      </button>
+      <div className={`mob-menu${mobMenu?' open':''}`}>
+        {TABS.map(t=><button key={t.id} className={`mob-pill${tab===t.id?' on':''}`} onClick={()=>goTab(t.id)}>{t.icon} {t.label}</button>)}
+        <div className="mob-extras">
+          <button className="mob-pill" onClick={()=>{setDark(d=>!d);setMobMenu(false)}} style={{padding:'10px 20px',minWidth:'auto'}}>{dark?'☀️ Día':'🌙 Noche'}</button>
+          <button className="mob-pill on" onClick={()=>{setFocus(true);setMobMenu(false)}} style={{padding:'10px 20px',minWidth:'auto'}}>✦ Focus</button>
+        </div>
+      </div>
+
+      {tab==='home'&&<div className="hero-sky" style={{background:'linear-gradient(180deg,#0e0618,#1a0e28,#2a1438,#3d1848,#5a2060,#8a4080,#c070a0)'}}>
+        {STARS.map((s,i)=><div key={i} className="h-star" style={{left:`${s.x}%`,top:`${s.y}%`,width:s.s,height:s.s,background:s.col,boxShadow:`0 0 ${s.s*3}px ${s.col}`,animation:`${s.an} ${s.dur}s ease-in-out ${s.del}s infinite`}}/>)}
+        {PETALS.map((p,i)=><div key={i} className="sakura" style={{left:`${p.x}%`,width:p.sz,height:p.sz,animation:`${p.an} ${p.dur}s ${p.del}s linear infinite`,filter:`hue-rotate(${p.hue}deg)`}}><div className="sakura-in" style={{width:'100%',height:'100%',position:'relative'}}/></div>)}
+        <div className="hero-moon"/>
+        <div className="hero-fade"/>
+        <div style={{position:'relative',zIndex:6,width:'100%',maxWidth:640,margin:'0 auto',padding:'0 20px 60px'}}>
+          <div className="vt" style={{fontSize:12,color:'rgba(255,220,240,.7)',letterSpacing:4,marginBottom:6}}>✦ geología · 1er cuatrimestre · 2026 ✦</div>
+          <div style={{fontFamily:"'DM Serif Display',serif",fontSize:'clamp(32px,8vw,64px)',lineHeight:.95,letterSpacing:-2,color:'#fff',textShadow:'0 2px 30px rgba(0,0,0,.25)'}}>mi agenda<br/><span style={{background:'linear-gradient(135deg,#FFD4E0,#E8D4FF)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>universitaria</span></div>
+          <div style={{display:'flex',gap:6,marginTop:12,flexWrap:'wrap'}}>
+            <div className="hero-pill">📅 <b>{dateCap}</b></div>
+            <div className="hero-pill">🕐 <b>{timeStr} hs</b></div>
+            {weather&&<div className="hero-pill">{WI[weather.code]||'🌡️'} <b>{weather.temp}°C · {weather.city}</b></div>}
+          </div>
+        </div>
+      </div>}
+
+      <div className="scroll-wrap" style={tab!=='home'?{paddingTop:60}:{}}>
+        {tab==='home'&&<>
+          <div style={{display:'flex',gap:8,marginBottom:14,marginTop:-10,position:'relative',zIndex:10,flexWrap:'wrap',alignItems:'center'}}>
+            <div className="sticker-badge">⭐ {data.stickers} stickers</div>
+            {weather&&<div style={{fontSize:12,color:'var(--mut)',display:'flex',alignItems:'center',gap:4}}>{WI[weather.code]||'🌡️'} {weather.temp}°C {weather.city}</div>}
+          </div>
+          <div className="card" style={{background:'linear-gradient(135deg,var(--pinkS),var(--lavS))',textAlign:'center',marginBottom:14,border:'1px solid var(--bdr)'}}>
+            <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:15,color:'var(--txt)',lineHeight:1.5}}>"{quote}"</div>
+            <div className="vt" style={{fontSize:12,color:'var(--mut)',marginTop:4}}>✦ frase del día</div>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'1fr auto',gap:12,marginBottom:14}}>
+            <div className="card">
+              <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:8}}>¿cómo estás hoy?</div>
+              <div style={{display:'flex',gap:6,flexWrap:'wrap'}}>{MOODS.map(m=><button key={m} className={`mood-btn${moodT===m?' on':''}`} onClick={()=>setMood(m)}>{m}</button>)}</div>
+            </div>
+            <div className="card" style={{textAlign:'center',minWidth:90,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}>
+              <div style={{fontFamily:"'DM Serif Display',serif",fontSize:36,lineHeight:1,background:'linear-gradient(135deg,var(--pink),var(--lav))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>{nextWeekend}</div>
+              <div className="vt" style={{fontSize:12,color:'var(--mut)'}}>p/ el finde</div>
+            </div>
+          </div>
+          <div className="sec-t">Hoy <em>{DS[dayIdx]}</em></div>
+          <div className="sec-s">{now.getDate()} de {MO[now.getMonth()]}</div>
+          {isFreeDay?<div className="free-day">
+            <div style={{fontSize:32,marginBottom:6}}>🎉</div>
+            <div style={{fontFamily:"'DM Serif Display',serif",fontSize:18,color:'var(--txt)',marginBottom:4}}>¡Día libre!</div>
+            <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:14,color:'var(--mut)'}}>Hoy no hay clase — a disfrutar y descansar ✨🌸</div>
+          </div>
+          :todayCl.length?todayCl.map((c,i)=><div key={i} className="card" style={{marginBottom:10,display:'flex',alignItems:'center',gap:12,borderLeft:`4px solid ${c.clr}`}}>
+            <div style={{width:40,height:40,borderRadius:10,background:c.bg,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{c.icon}</div>
+            <div style={{flex:1}}><div style={{fontSize:14,fontWeight:700,color:'var(--txt)'}}>{c.sub}{c.type?` (${c.type})`:''}</div><div style={{fontSize:12,color:'var(--mut)'}}>{c.aula}</div></div>
+            <div style={{textAlign:'right'}}><div style={{fontSize:14,fontWeight:700,color:'var(--txt)'}}>{tStr(c.h,c.m)}</div><div style={{fontSize:12,color:'var(--mut)'}}>{tStr(c.eh,c.em)}</div></div>
+          </div>)
+          :<div className="card" style={{textAlign:'center',marginBottom:10}}><div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)',fontSize:14}}>Sin clase hoy — descansá 🌸</div></div>}
+          <div className="sec-t" style={{marginTop:8}}>To-Do <em>List</em></div>
+          <div className="sec-s">Organizá tus pendientes</div>
+          <div className="card" style={{marginBottom:14}}>
+            <div style={{display:'flex',gap:8,marginBottom:10}}>
+              <input className="inp" placeholder="Nueva tarea..." value={todoTxt} onChange={e=>setTodoTxt(e.target.value)} onKeyDown={e=>e.key==='Enter'&&addTodo()}/>
+              <select className="inp" style={{width:'auto',minWidth:80}} value={todoCat} onChange={e=>setTodoCat(e.target.value)}>
+                <option value="general">General</option><option value="urgente">Urgente</option><option value="parcial">Parcial</option>
+              </select>
+              <button className="btn btn-p" onClick={addTodo}>+</button>
+            </div>
+            {data.todos.length===0&&<div style={{textAlign:'center',fontSize:13,color:'var(--mut)',padding:12,fontStyle:'italic'}}>Sin tareas todavía ✨</div>}
+            {data.todos.slice(0,8).map(t=><div key={t.id} className="todo-item">
+              <div className={`todo-check${t.done?' on':''}`} onClick={()=>togTodo(t.id)}>{t.done?'✓':''}</div>
+              <span style={{flex:1,textDecoration:t.done?'line-through':'none',opacity:t.done?.5:1,color:'var(--txt)'}}>{t.text}</span>
+              <span style={{fontSize:12,padding:'2px 6px',borderRadius:8,background:t.cat==='urgente'?'#FFE0E0':t.cat==='parcial'?'var(--lavL)':'var(--goldS)',color:t.cat==='urgente'?'var(--rose)':t.cat==='parcial'?'var(--lav)':'var(--gold)',fontWeight:600}} className="vt">{t.cat}</span>
+              <button onClick={()=>delTodo(t.id)} style={{background:'none',border:'none',cursor:'pointer',color:'var(--mut)',fontSize:16}}>×</button>
+            </div>)}
+            {data.todos.length>8&&<div style={{textAlign:'center',fontSize:12,color:'var(--mut)',marginTop:6}}>+{data.todos.length-8} más</div>}
+          </div>
+          <div className="sec-t">Agua <em>del día</em> 💧</div>
+          <div className="sec-s">{waterN}/8 vasos</div>
+          <div className="card" style={{marginBottom:14}}>
+            <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
+              {Array.from({length:8},(_,i)=><button key={i} className={`water-drop${i<waterN?' on':''}`} onClick={()=>setWater(i<waterN?i:i+1)}>{i<waterN?'💧':'○'}</button>)}
+            </div>
+          </div>
+        </>}
+
+        {tab==='agenda'&&<>
+          <div className="sec-t">Mis <em>Materias</em></div>
+          <div className="sec-s">Licenciatura en Geología · 1er año</div>
+          {SUBS.map((s,i)=><div key={i} className="card" style={{marginBottom:10,borderLeft:`4px solid ${s.clr}`}}>
+            <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:6}}>
+              <span style={{fontSize:22}}>{s.icon}</span>
+              <div><div style={{fontSize:15,fontWeight:700,color:'var(--txt)'}}>{s.name}</div><div style={{fontSize:12,color:'var(--mut)'}}>{s.aula}</div></div>
+            </div>
+            <div style={{fontSize:13,color:'var(--txt2)',lineHeight:1.6}}>{s.days}</div>
+            {data.grades[s.name]&&data.grades[s.name].length>0&&<div style={{marginTop:8,paddingTop:8,borderTop:'1px solid var(--bdr)'}}>
+              <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:4}}>notas</div>
+              {data.grades[s.name].map((g,gi)=><div key={gi} style={{display:'flex',justifyContent:'space-between',fontSize:13,padding:'2px 0',color:'var(--txt)'}}><span>{g.name}</span><span style={{fontWeight:700,color:g.score/g.total>=.6?'var(--sage)':'var(--rose)'}}>{g.score}/{g.total}</span></div>)}
+              <div style={{fontWeight:700,fontSize:13,marginTop:4,color:'var(--pink)'}}>Promedio: {(data.grades[s.name].reduce((a,g)=>a+g.score/g.total*10,0)/data.grades[s.name].length).toFixed(1)}</div>
+            </div>}
+          </div>)}
+          <div className="card" style={{marginBottom:14,textAlign:'center',background:'var(--card2)',border:'1px dashed var(--bdr)',padding:16}}>
+            <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:4}}>día libre</div>
+            <div style={{fontFamily:"'DM Serif Display',serif",fontSize:16,color:'var(--txt)',marginBottom:2}}>🎉 Jueves</div>
+            <div style={{fontSize:13,color:'var(--mut)',fontStyle:'italic'}}>Sin clase — a disfrutar</div>
+          </div>
+          <div className="sec-t" style={{marginTop:8}}>Agenda <em>Semanal</em></div>
+          <div className="sec-s">Vista de la semana · horario Argentina</div>
+          {renderPlanner()}
+          <div className="sec-t" style={{marginTop:18}}>Fechas de <em>Parciales</em></div>
+          <div className="sec-s">Todavía no hay fechas confirmadas</div>
+          <div className="card" style={{textAlign:'center',marginBottom:14}}>
+            <div style={{fontSize:36,marginBottom:8}}>📋</div>
+            <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)',fontSize:14}}>Cuando salgan las fechas,<br/>las cargamos acá ✨</div>
+          </div>
+        </>}
+
+        {tab==='study'&&<>
+          <div className="sec-t">Modo <em>Study</em> 📚</div>
+          <div className="sec-s">Pomodoro · Hábitos · Notas</div>
+          <div className="card" style={{marginBottom:14,display:'flex',alignItems:'center',gap:20,flexWrap:'wrap',justifyContent:'center'}}>
+            <div style={{width:100,height:100,position:'relative',flexShrink:0}}>
+              <svg viewBox="0 0 96 96" style={{transform:'rotate(-90deg)',width:'100%',height:'100%'}}><circle cx="48" cy="48" r="42" className="pom-ring-bg"/><circle cx="48" cy="48" r="42" className="pom-ring-fg" style={{stroke:pBrk?'var(--sage)':'var(--pink)',strokeDasharray:263.9,strokeDashoffset:pOff}}/></svg>
+              <div style={{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}><div style={{fontFamily:"'DM Serif Display',serif",fontSize:22,color:'var(--txt)'}}>{pad(pm)}:{pad(ps)}</div><div className="vt" style={{fontSize:12,color:'var(--mut)'}}>{pBrk?'descanso':'focus'}</div></div>
+            </div>
+            <div>
+              <div style={{fontFamily:"'DM Serif Display',serif",fontSize:17,color:'var(--txt)',marginBottom:4}}>Pomodoro Timer</div>
+              <div style={{fontSize:13,color:'var(--mut)',marginBottom:10,lineHeight:1.5}}>25 min focus · 5 min descanso</div>
+              <div style={{display:'flex',gap:6,flexWrap:'wrap'}}>
+                <button className="btn btn-p" onClick={pomToggle}>{pRun?'⏸ Pausar':'▶ Iniciar'}</button>
+                <button className="btn btn-s" onClick={pomReset}>↺ Reset</button>
+                <button className="btn btn-s" onClick={pomSkip}>⏭ Saltar</button>
+              </div>
+              <div style={{fontSize:12,color:'var(--mut)',marginTop:8}}>Sesiones hoy: <b style={{color:'var(--pink)'}}>{pCnt}</b>/4 · Total: <b style={{color:'var(--lav)'}}>{data.pomTotal}</b></div>
+            </div>
+          </div>
+          <div className="sec-t">Hábitos <em>del día</em></div>
+          <div className="sec-s">Marcá lo que cumpliste hoy</div>
+          <div className="card" style={{marginBottom:14}}>
+            {HABITS_DEF.map((h,i)=><div key={i} className="habit-row">
+              <div className={`habit-check${habitsT[i]?' on':''}`} onClick={()=>togHabit(i)}>{habitsT[i]?'✓':''}</div>
+              <span style={{fontSize:14,flex:1,color:'var(--txt)'}}>{h}</span>
+              {habitsT[i]&&<span style={{fontSize:13,color:'var(--sage)'}}>✓</span>}
+            </div>)}
+            <div style={{textAlign:'center',marginTop:10,fontSize:13,color:'var(--mut)'}}>
+              {habitsT.filter(Boolean).length}/4 {habitsT.every(Boolean)&&'🎉 ¡Día perfecto!'}
+            </div>
+          </div>
+          <div className="sec-t">Cargar <em>Nota</em></div>
+          <div className="sec-s">Registrá tus calificaciones</div>
+          <div className="card" style={{marginBottom:14}}>
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginBottom:8}}>
+              <select className="inp" value={grSub} onChange={e=>setGrSub(e.target.value)}>{SUBS.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}</select>
+              <input className="inp" placeholder="Ej: Parcial 1" value={grName} onChange={e=>setGrName(e.target.value)}/>
+              <input className="inp" placeholder="Nota" type="number" value={grScore} onChange={e=>setGrScore(e.target.value)}/>
+              <input className="inp" placeholder="Sobre (10)" type="number" value={grTotal} onChange={e=>setGrTotal(e.target.value)}/>
+            </div>
+            <button className="btn btn-p" style={{width:'100%'}} onClick={addGrade}>Guardar nota</button>
+          </div>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+            <div className="sec-t">Notas <em>Rápidas</em> 📝</div>
+            <button className="btn btn-s" onClick={addNote} style={{fontSize:13}}>+ Nota</button>
+          </div>
+          <div className="sec-s">Escribí lo que necesites</div>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,marginBottom:14}}>
+            {data.notes.map(n=><div key={n.id} className="note-card" style={{background:NC[n.color]}}>
+              <button onClick={()=>delNote(n.id)} style={{position:'absolute',top:6,right:8,background:'none',border:'none',cursor:'pointer',fontSize:16,opacity:.5,color:'#3A2030'}}>×</button>
+              <textarea placeholder="Escribí acá..." value={n.text} onChange={e=>updNote(n.id,e.target.value)}/>
+            </div>)}
+          </div>
+        </>}
+
+        {tab==='yo'&&<>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+            <div className="sec-t">Sobre <em>Mí</em> 💗</div>
+            <div className="sticker-badge">⭐ {data.stickers}</div>
+          </div>
+          <div className="sec-s">Tu espacio personal</div>
+          <div className="card" style={{marginBottom:14,textAlign:'center'}}>
+            <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:8}}>mood de hoy</div>
+            {moodT?<div style={{fontSize:48}}>{moodT}</div>:<div style={{fontStyle:'italic',color:'var(--mut)',fontSize:13}}>Todavía no elegiste 💭</div>}
+            <div style={{display:'flex',gap:6,justifyContent:'center',marginTop:10,flexWrap:'wrap'}}>{MOODS.map(m=><button key={m} className={`mood-btn${moodT===m?' on':''}`} onClick={()=>setMood(m)} style={{width:34,height:34,fontSize:16}}>{m}</button>)}</div>
+          </div>
+          <div className="card" style={{marginBottom:14}}>
+            <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:8}}>últimos moods</div>
+            <div style={{display:'flex',gap:10,flexWrap:'wrap'}}>
+              {Object.entries(data.moods).slice(-7).reverse().map(([d,m])=><div key={d} style={{textAlign:'center'}}><div style={{fontSize:22}}>{m}</div><div style={{fontSize:12,color:'var(--mut)'}}>{d.slice(5)}</div></div>)}
+              {Object.keys(data.moods).length===0&&<div style={{fontSize:13,color:'var(--mut)',fontStyle:'italic'}}>Sin registros aún</div>}
+            </div>
+          </div>
+          <div className="sec-t">Me re fue <em>bien en...</em> 🌟</div>
+          <div className="sec-s">Anotá tus logros y momentos copados</div>
+          <div className="card" style={{marginBottom:14}}>
+            <div style={{display:'flex',gap:8,marginBottom:10}}>
+              <input className="inp" placeholder="Hoy aprobé el TP de mate 🎉" value={achTxt} onChange={e=>setAchTxt(e.target.value)} onKeyDown={e=>e.key==='Enter'&&addAch()}/>
+              <button className="btn btn-p" onClick={addAch}>+</button>
+            </div>
+            {data.achievements.length===0&&<div style={{textAlign:'center',fontSize:13,color:'var(--mut)',fontStyle:'italic',padding:8}}>Acá van tus logros ✨</div>}
+            {data.achievements.slice(0,10).map(a=><div key={a.id} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 0',borderBottom:'1px solid var(--bdr)',fontSize:13}}>
+              <span>🌟</span><span style={{flex:1,color:'var(--txt)'}}>{a.text}</span><span style={{fontSize:12,color:'var(--mut)'}}>{a.date.slice(5)}</span>
+            </div>)}
+          </div>
+          <div className="sec-t">Mis <em>Stats</em></div>
+          <div className="sec-s">Tu progreso este cuatrimestre</div>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:10,marginBottom:14}}>
+            {[{n:data.pomTotal,l:'Pomodoros',e:'🍅'},{n:data.stickers,l:'Stickers',e:'⭐'},{n:data.achievements.length,l:'Logros',e:'🌟'}].map((s,i)=><div key={i} className="card" style={{textAlign:'center',padding:12}}>
+              <div style={{fontSize:22}}>{s.e}</div>
+              <div style={{fontFamily:"'DM Serif Display',serif",fontSize:24,color:'var(--pink)'}}>{s.n}</div>
+              <div className="vt" style={{fontSize:12,color:'var(--mut)'}}>{s.l}</div>
+            </div>)}
+          </div>
+          {Object.keys(data.grades).length>0&&<>
+            <div className="sec-t">Promedio <em>General</em></div>
+            <div className="sec-s">Calculado con tus notas cargadas</div>
+            <div className="card" style={{textAlign:'center',marginBottom:14}}>
+              {(()=>{let total=0,count=0;Object.values(data.grades).forEach(gs=>gs.forEach(g=>{total+=g.score/g.total*10;count++}));const avg=count?total/count:0;return<><div style={{fontFamily:"'DM Serif Display',serif",fontSize:48,background:'linear-gradient(135deg,var(--pink),var(--lav))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>{avg.toFixed(1)}</div><div className="vt" style={{fontSize:12,color:'var(--mut)'}}>{count} notas cargadas</div></>})()}
+            </div>
+          </>}
+        </>}
+      </div>
+
+      <div className="music-float">
+        <div className={`vinyl${playing?' spin':''}`}/>
+        <div style={{flex:1,minWidth:0}}>
+          <div style={{fontSize:12,fontWeight:600,color:'#fff',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>lofi hip hop radio ✦</div>
+          <div className={`eq${playing?' on':''}`} style={{display:'flex',alignItems:'flex-end',gap:2,height:12,marginTop:2}}><span/><span/><span/><span/></div>
+        </div>
+        <button onClick={mpToggle} style={{width:32,height:32,borderRadius:'50%',background:'linear-gradient(135deg,#FF9BB5,#C4A0E8)',border:'none',color:'#fff',fontSize:12,cursor:'pointer',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center'}}>{playing?'⏸':'▶'}</button>
+      </div>
+      <div style={{position:'fixed',width:1,height:1,overflow:'hidden',opacity:0,bottom:0,left:0}}>
+        <iframe ref={ytRef} src="about:blank" data-src="https://www.youtube.com/embed/jfKfPfyJRdk?enablejsapi=1&autoplay=1&controls=0&rel=0&iv_load_policy=3&modestbranding=1" allow="autoplay; encrypted-media" width="1" height="1"/>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+</body>
+</html>
