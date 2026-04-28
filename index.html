@@ -105,6 +105,112 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .g-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.12)}
 .user-bar{display:flex;align-items:center;gap:8px;padding:4px 12px;border-radius:20px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glassBdr);font-size:12px;color:var(--txt);cursor:pointer}
 .user-bar img{width:24px;height:24px;border-radius:50%}
+.kb-grid{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px}
+.kb-col{flex:0 0 280px;min-width:280px;scroll-snap-align:start;background:var(--card);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--bdr)}
+@media(min-width:760px){.kb-col{flex:1 1 200px;min-width:200px}}
+.kb-col-hd{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px;border-bottom:1px solid var(--bdr);margin-bottom:4px}
+.kb-col-hd-l{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--txt)}
+.kb-col-hd-l .vt{font-size:12px;letter-spacing:1.5px}
+.kb-cnt{background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--glassBdr);border-radius:12px;padding:1px 8px;font-size:12px;font-weight:700;color:var(--mut);font-family:'VT323',monospace;letter-spacing:1px}
+.kb-card{background:var(--card2);border-radius:10px;padding:10px;cursor:pointer;border-left:3px solid var(--bdr);position:relative;transition:.18s;user-select:none}
+.kb-card:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.kb-card.drag{opacity:.4}
+.kb-col.drop-on{background:var(--pinkS);border-color:var(--pink)}
+.kb-card-t{font-size:13px;font-weight:600;color:var(--txt);line-height:1.35;margin-bottom:4px;word-wrap:break-word;overflow-wrap:break-word}
+.kb-card.done .kb-card-t{text-decoration:line-through;opacity:.55}
+.kb-meta{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px}
+.kb-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:10px;font-size:12px;font-weight:600;line-height:1.3;border:1px solid transparent;white-space:nowrap}
+.kb-chip-mat{font-weight:700}
+.kb-chip-tag{background:var(--lavS);color:var(--lav);border-color:var(--lavL);font-family:'VT323',monospace;letter-spacing:1px;text-transform:lowercase;font-size:12px}
+.kb-chip-date{background:var(--goldS);color:var(--gold);font-family:'VT323',monospace;letter-spacing:1px}
+.kb-chip-date.overdue{background:#FFE0E0;color:var(--rose)}
+.kb-chip-date.today{background:var(--pinkS);color:var(--pink);box-shadow:0 0 0 1.5px var(--pink) inset}
+.kb-prio{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;box-shadow:0 0 0 2px var(--card2)}
+.kb-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px dashed var(--bdr)}
+.kb-arrow{width:26px;height:26px;border-radius:8px;border:1px solid var(--bdr);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;transition:.15s}
+.kb-arrow:hover:not(:disabled){border-color:var(--pink);color:var(--pink);background:var(--pinkS)}
+.kb-arrow:disabled{opacity:.3;cursor:not-allowed}
+.kb-sub-bar{height:4px;background:var(--bdr);border-radius:2px;margin-top:6px;overflow:hidden}
+.kb-sub-bar-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));border-radius:2px;transition:width .3s}
+.kb-empty{text-align:center;padding:18px 8px;font-size:12px;color:var(--mut);font-style:italic;font-family:'Playfair Display',serif}
+.modal-bg{position:fixed;inset:0;background:rgba(20,10,30,.55);backdrop-filter:blur(8px);z-index:300;display:flex;align-items:center;justify-content:center;padding:14px;animation:modalIn .2s ease}
+@keyframes modalIn{from{opacity:0}to{opacity:1}}
+.modal-card{background:var(--card);border-radius:18px;padding:18px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);border:1px solid var(--bdr);animation:modalSlide .25s ease}
+@keyframes modalSlide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bdr)}
+.modal-x{background:none;border:none;font-size:20px;color:var(--mut);cursor:pointer;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.modal-x:hover{background:var(--pinkS);color:var(--pink)}
+.modal-fld{margin-bottom:10px}
+.modal-fld-l{font-family:'VT323',monospace;font-size:12px;letter-spacing:1.5px;color:var(--mut);text-transform:uppercase;margin-bottom:4px;display:block}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.modal-row{grid-template-columns:1fr}}
+.tag-input-wrap{display:flex;flex-wrap:wrap;gap:4px;border:1.5px solid var(--bdr);border-radius:10px;padding:6px;background:var(--card);min-height:40px;align-items:center}
+.tag-input-wrap:focus-within{border-color:var(--pink)}
+.tag-chip{display:inline-flex;align-items:center;gap:4px;background:var(--lavS);color:var(--lav);border:1px solid var(--lavL);border-radius:10px;padding:2px 4px 2px 8px;font-size:12px;font-weight:600;font-family:'VT323',monospace;letter-spacing:1px;text-transform:lowercase}
+.tag-chip-x{background:none;border:none;cursor:pointer;color:var(--lav);font-size:14px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;border-radius:6px;line-height:1}
+.tag-chip-x:hover{background:var(--lavL)}
+.tag-input-wrap input{flex:1;border:none;outline:none;background:transparent;font-size:13px;color:var(--txt);min-width:80px;padding:4px 6px;font-family:'Inter',sans-serif}
+.tag-suggest{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag-suggest-chip{background:var(--card2);border:1px dashed var(--bdr);color:var(--mut);font-family:'VT323',monospace;font-size:12px;letter-spacing:1px;padding:2px 8px;border-radius:10px;cursor:pointer;transition:.15s;text-transform:lowercase}
+.tag-suggest-chip:hover{border-style:solid;border-color:var(--pink);color:var(--pink);background:var(--pinkS)}
+.subtask-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--bdr);font-size:13px}
+.subtask-row:last-child{border-bottom:none}
+.subtask-row input[type=text]{flex:1;border:none;background:transparent;outline:none;color:var(--txt);font-family:'Inter',sans-serif;font-size:13px;padding:2px}
+.kb-prio-pill{display:inline-flex;align-items:center;gap:4px;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--bdr);background:var(--card);color:var(--mut);font-family:'VT323',monospace;letter-spacing:1px;transition:.15s}
+.kb-prio-pill.on{transform:scale(1.04)}
+.kb-stat{text-align:center;padding:10px}
+.kb-stat-n{font-family:'DM Serif Display',serif;font-size:24px;line-height:1}
+.kb-stat-l{font-family:'VT323',monospace;font-size:12px;color:var(--mut);letter-spacing:1.5px;margin-top:2px}
+.alert-card{background:linear-gradient(135deg,#FFE8E8,#FFF0F4);border:1.5px solid #FFB0B0;border-radius:14px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:.2s}
+.dk .alert-card{background:linear-gradient(135deg,#3a1820,#2a1430);border-color:#6a3050}
+.alert-card:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(208,80,106,.2)}
+.kb-event-pl{position:absolute;left:3px;right:3px;background:var(--evtBg);border:1.5px dashed var(--lav);border-radius:6px;padding:3px 5px;font-size:12px;font-weight:600;color:var(--lav);overflow:hidden;line-height:1.3;z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.kb-day-chip{display:inline-block;background:var(--lavS);color:var(--lav);border:1px solid var(--lavL);border-radius:6px;padding:1px 4px;font-size:12px;font-weight:600;margin:1px;line-height:1.2;font-family:'VT323',monospace;letter-spacing:1px}
+.streak-flame{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#FFB888,#FF7090);color:#fff;padding:3px 10px;border-radius:14px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(255,120,140,.3)}
+.dk .streak-flame{background:linear-gradient(135deg,#FFA070,#E05080)}
+.kb-col-edit-input{flex:1;border:1.5px solid var(--pink);border-radius:8px;padding:4px 8px;font-size:13px;font-weight:700;color:var(--txt);background:var(--card);outline:none;font-family:'Inter',sans-serif;min-width:0}
+.kb-col-icon-btn{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--bdr);background:var(--card);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.kb-col-icon-btn:hover{border-color:var(--pink);background:var(--pinkS)}
+.kb-col-color-dot{width:24px;height:24px;border-radius:50%;cursor:pointer;flex-shrink:0;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--bdr);transition:.15s}
+.kb-col-color-dot.on{box-shadow:0 0 0 2px var(--txt);transform:scale(1.15)}
+.kb-add-col{flex:0 0 240px;min-width:240px;border:2px dashed var(--bdr);border-radius:14px;background:transparent;cursor:pointer;color:var(--mut);font-family:'Inter',sans-serif;font-size:14px;display:flex;align-items:center;justify-content:center;padding:20px;transition:.2s;min-height:120px}
+@media(min-width:760px){.kb-add-col{flex:1 1 200px;min-width:200px}}
+.kb-add-col:hover{border-color:var(--pink);color:var(--pink);background:var(--pinkS)}
+.kb-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tmpl-card{background:var(--card2);border:1.5px solid var(--bdr);border-radius:12px;padding:12px;cursor:pointer;transition:.2s;text-align:left}
+.tmpl-card:hover{border-color:var(--pink);transform:translateY(-1px);box-shadow:0 4px 14px rgba(255,155,181,.15)}
+.tmpl-card-t{font-weight:700;font-size:14px;color:var(--txt);margin-bottom:4px}
+.tmpl-card-s{font-size:12px;color:var(--mut);line-height:1.4}
+.month-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.month-nav-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--bdr);background:var(--card);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--txt2)}
+.month-nav-btn:hover{border-color:var(--pink);background:var(--pinkS);color:var(--pink)}
+.month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:var(--bdr);border:1px solid var(--bdr);border-radius:10px;overflow:hidden}
+.month-dh{background:var(--pinkS);padding:6px 4px;text-align:center;font-family:'VT323',monospace;font-size:12px;color:var(--txt2);font-weight:700;letter-spacing:1.5px}
+.month-cell{background:var(--card);min-height:78px;padding:5px;font-size:12px;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:2px;transition:.15s;overflow:hidden}
+@media(min-width:600px){.month-cell{min-height:90px}}
+.month-cell:hover{background:var(--pinkS)}
+.month-cell.other{opacity:.35;background:var(--card2)}
+.month-cell.today{background:var(--pinkS);box-shadow:inset 0 0 0 2px var(--pink)}
+.month-cell.free{background:var(--lavS)}
+.month-num{font-weight:700;font-size:13px;color:var(--txt);line-height:1}
+.month-cell.today .month-num{color:var(--pink)}
+.month-class-dots{display:flex;gap:2px;flex-wrap:wrap}
+.month-dot{width:5px;height:5px;border-radius:50%;display:inline-block}
+.month-task{background:var(--lavS);color:var(--lav);border:1px solid var(--lavL);border-radius:5px;padding:1px 4px;font-size:12px;font-weight:600;line-height:1.2;font-family:'VT323',monospace;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.month-task.overdue{background:#FFE0E0;color:var(--rose);border-color:#FFB0B0}
+.month-task.done{opacity:.5;text-decoration:line-through}
+.month-more{font-size:12px;color:var(--mut);font-style:italic}
+.toggle-btns{display:inline-flex;background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:2px;gap:2px}
+.toggle-btn{border:none;background:transparent;padding:5px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer;font-family:'Inter',sans-serif;transition:.2s}
+.toggle-btn.on{background:var(--card);color:var(--pink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.progress-bar{height:6px;background:var(--bdr);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress-bar-fill{height:100%;border-radius:3px;transition:width .4s}
+.notif-banner{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);cursor:pointer;padding:4px 10px;border-radius:10px;background:var(--card2);border:1px dashed var(--bdr);font-family:'VT323',monospace;letter-spacing:1px}
+.notif-banner:hover{border-color:var(--pink);color:var(--pink)}
+@media(max-width:600px){.kb-arrow{width:30px;height:30px}.modal-card{padding:14px}.month-cell{min-height:62px;font-size:11px;padding:3px}.month-num{font-size:12px}.month-task{font-size:10px;padding:0 3px}}
+@media(min-width:900px){.scroll-wrap{max-width:920px}}
+.modal-card{padding:18px;max-width:540px}
+@media(min-width:768px){.modal-card{padding:22px;max-width:580px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -150,7 +256,41 @@ const DSH=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 const pad=n=>String(n).padStart(2,'0');
 const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const tStr=(h,m)=>`${pad(h)}:${pad(m)}`;
-const DEF={todos:[],notes:[],moods:{},habits:{},water:{},grades:{},achievements:[],stickers:0,pomTotal:0};
+const DEF={todos:[],notes:[],moods:{},habits:{},water:{},grades:{},achievements:[],stickers:0,pomTotal:0,tasks:[],taskStreak:0,lastTaskDoneDate:null,kanbanCols:[]};
+const TASK_TYPES=[
+  {id:'parcial',label:'Parcial',icon:'📝'},
+  {id:'tp',label:'TP',icon:'📄'},
+  {id:'tarea',label:'Tarea',icon:'✏️'},
+  {id:'final',label:'Final',icon:'🎯'},
+  {id:'lectura',label:'Lectura',icon:'📖'},
+  {id:'estudio',label:'Estudio',icon:'📚'},
+  {id:'otro',label:'Otro',icon:'✨'}
+];
+const PRIORITIES=[
+  {id:'low',label:'Baja',clr:'#5A9A70',bg:'#EDFAF2'},
+  {id:'med',label:'Media',clr:'#D4A040',bg:'#FFF4D8'},
+  {id:'high',label:'Alta',clr:'#D0506A',bg:'#FFE0E0'}
+];
+const DEFAULT_COLS=[
+  {id:'todo',label:'Por Hacer',icon:'📋',accent:'#C4A0E8'},
+  {id:'doing',label:'Haciendo',icon:'⚡',accent:'#D4A040'},
+  {id:'done',label:'Listo',icon:'✅',accent:'#5A9A70'}
+];
+const RECURRENCES=[
+  {id:'none',label:'No repetir',icon:'·'},
+  {id:'daily',label:'Cada día',icon:'🔁'},
+  {id:'weekly',label:'Cada semana',icon:'📅'},
+  {id:'biweekly',label:'Cada 2 semanas',icon:'📅'},
+  {id:'monthly',label:'Cada mes',icon:'📆'}
+];
+const COL_PALETTE=['#FF9BB5','#C4A0E8','#D4A040','#5A9A70','#D0506A','#7BB6E0'];
+const TASK_TEMPLATES=[
+  {id:'parcial',label:'Preparar parcial',icon:'📝',data:{type:'parcial',priority:'high',subtaskTexts:['Leer apuntes y bibliografía','Hacer resumen propio','Resolver ejercicios/cuestionarios','Repaso la noche anterior']}},
+  {id:'tp',label:'Hacer TP',icon:'📄',data:{type:'tp',priority:'med',subtaskTexts:['Leer la consigna','Investigar fuentes','Hacer borrador','Revisar y corregir','Entregar']}},
+  {id:'final',label:'Estudiar final',icon:'🎯',data:{type:'final',priority:'high',subtaskTexts:['Resumen completo de la materia','Hacer fichas/flashcards','Simulacro de examen','Repaso de errores','Repaso final']}},
+  {id:'lectura',label:'Lectura del libro',icon:'📖',data:{type:'lectura',priority:'low',subtaskTexts:['Lectura inicial','Subrayar conceptos clave','Anotar preguntas','Resumen final']}},
+  {id:'estudio',label:'Sesión de estudio',icon:'📚',data:{type:'estudio',priority:'med',subtaskTexts:['Repasar apuntes','Hacer ejercicios','Releer conceptos difíciles']}}
+];
 const NC=['#FFD4E0','#E8D4FF','#D4F0E0','#FFF4D8','#D4E8FF'];
 const NC_DK=['#2A1430','#201438','#142018','#2A2018','#141830'];
 const WI={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌧️',61:'🌧️',63:'🌧️',80:'🌦️',95:'⛈️'};
@@ -174,6 +314,8 @@ function App(){
   const [pRun,setPRun]=useState(false);
   const [pBrk,setPBrk]=useState(false);
   const [pCnt,setPCnt]=useState(0);
+  const [pStartAt,setPStartAt]=useState(null);
+  const [notifPerm,setNotifPerm]=useState(typeof Notification!=='undefined'?Notification.permission:'default');
   const [playing,setPlaying]=useState(false);
   const [ytLoaded,setYtLoaded]=useState(false);
   const [todoTxt,setTodoTxt]=useState('');
@@ -185,6 +327,17 @@ function App(){
   const [grTotal,setGrTotal]=useState('10');
   const [weather,setWeather]=useState(null);
   const [saving,setSaving]=useState(false);
+  const [taskModal,setTaskModal]=useState(null);
+  const [taskFilter,setTaskFilter]=useState('all');
+  const [taskSearch,setTaskSearch]=useState('');
+  const [quickTask,setQuickTask]=useState('');
+  const [tagDraft,setTagDraft]=useState('');
+  const [dragId,setDragId]=useState(null);
+  const [dropCol,setDropCol]=useState(null);
+  const [agendaView,setAgendaView]=useState('week');
+  const [monthDate,setMonthDate]=useState(new Date());
+  const [kbEdit,setKbEdit]=useState(false);
+  const [showTmpl,setShowTmpl]=useState(false);
   const ytRef=useRef(null);
   const saveTimer=useRef(null);
 
@@ -225,7 +378,48 @@ function App(){
     const onScroll=()=>setScrolled(window.scrollY>40);
     window.addEventListener('scroll',onScroll);return()=>window.removeEventListener('scroll',onScroll);
   },[]);
-  useEffect(()=>{if(!pRun)return;const i=setInterval(()=>{setPSec(s=>{if(s<=0){setPBrk(b=>{if(!b){setPCnt(c=>{const nc=c+1;setData(d=>({...d,stickers:d.stickers+1,pomTotal:d.pomTotal+1}));return nc>=4?0:nc});return true}return false});return pBrk?25*60:5*60}return s-1})},1000);return()=>clearInterval(i)},[pRun,pBrk]);
+  useEffect(()=>{
+    if(!pRun||pStartAt===null)return;
+    let killed=false;
+    const playBeep=()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();const o=ctx.createOscillator();const g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(.18,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.6);o.start();o.stop(ctx.currentTime+.6);setTimeout(()=>ctx.close(),700)}catch(e){}};
+    const tick=()=>{
+      if(killed)return;
+      const remaining=Math.max(0,Math.ceil((pStartAt-Date.now())/1000));
+      setPSec(remaining);
+      if(remaining<=0){
+        killed=true;
+        const wasFocus=!pBrk;
+        if(wasFocus){
+          setPCnt(c=>{const nc=c+1;return nc>=4?0:nc});
+          setData(d=>({...d,stickers:d.stickers+1,pomTotal:d.pomTotal+1}));
+        }
+        const newBrk=wasFocus;
+        const newDur=newBrk?5*60:25*60;
+        setPBrk(newBrk);
+        setPSec(newDur);
+        setPStartAt(Date.now()+newDur*1000);
+        playBeep();
+        if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
+          try{new Notification(wasFocus?'🍅 Pomodoro completo':'📚 De vuelta a estudiar',{body:wasFocus?'Hora de descansar 5 minutos ✨':'25 minutos de focus 💪',silent:false,tag:'pomodoro',icon:'data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><text x=\"50\" y=\"75\" font-size=\"80\" text-anchor=\"middle\">🌸</text></svg>'})}catch(e){}
+        }
+      }
+    };
+    tick();
+    const i=setInterval(tick,500);
+    return()=>{killed=true;clearInterval(i)};
+  },[pRun,pStartAt,pBrk]);
+  useEffect(()=>{
+    const onVis=()=>{if(!document.hidden&&pRun&&pStartAt!==null)setPSec(Math.max(0,Math.ceil((pStartAt-Date.now())/1000)))};
+    document.addEventListener('visibilitychange',onVis);
+    window.addEventListener('focus',onVis);
+    return()=>{document.removeEventListener('visibilitychange',onVis);window.removeEventListener('focus',onVis)};
+  },[pRun,pStartAt]);
+  useEffect(()=>{
+    const baseTitle='Mi Agenda Universitaria';
+    if(pRun)document.title=`${pad(Math.floor(pSec/60))}:${pad(pSec%60)} ${pBrk?'☕':'📚'} · ${baseTitle}`;
+    else document.title=baseTitle;
+    return()=>{document.title=baseTitle};
+  },[pSec,pRun,pBrk]);
   useEffect(()=>{
     const fetchW=async()=>{
       let lat=-38.9516,lon=-68.0591,city='Neuquén';
@@ -255,10 +449,188 @@ function App(){
   const delNote=id=>up(d=>({...d,notes:d.notes.filter(n=>n.id!==id)}));
   const addAch=()=>{if(!achTxt.trim())return;up(d=>({...d,achievements:[{id:Date.now(),text:achTxt.trim(),date:today},...d.achievements]}));setAchTxt('')};
   const addGrade=()=>{if(!grName||!grScore)return;up(d=>{const g={...d.grades};if(!g[grSub])g[grSub]=[];g[grSub]=[...g[grSub],{name:grName,score:+grScore,total:+grTotal}];return{...d,grades:g}});setGrName('');setGrScore('')};
+
+  const newTaskTpl=()=>({id:Date.now()+Math.random(),title:'',desc:'',status:'todo',sub:'',type:'tarea',priority:'med',dueDate:'',dueTime:'',tags:[],subtasks:[],recurrence:'none',createdAt:Date.now(),completedAt:null,_isNew:true});
+  const openNewTask=(preset={})=>setTaskModal({...newTaskTpl(),...preset,_isNew:true});
+  const openEditTask=t=>setTaskModal({...t,_isNew:false});
+  const closeTaskModal=()=>{setTaskModal(null);setTagDraft('')};
+  const cols=(data.kanbanCols&&data.kanbanCols.length>=2)?data.kanbanCols:DEFAULT_COLS;
+  const isDoneCol=cid=>cols[cols.length-1]?.id===cid;
+  const nextRecurrence=(date,type)=>{
+    if(!date||!type||type==='none')return null;
+    const d=new Date(date+'T12:00:00');
+    if(type==='daily')d.setDate(d.getDate()+1);
+    else if(type==='weekly')d.setDate(d.getDate()+7);
+    else if(type==='biweekly')d.setDate(d.getDate()+14);
+    else if(type==='monthly')d.setMonth(d.getMonth()+1);
+    else return null;
+    return dateKey(d);
+  };
+  const updateStreak=d=>{
+    const today=dateKey(new Date());
+    const last=d.lastTaskDoneDate;
+    if(last===today)return d;
+    const ydate=new Date();ydate.setDate(ydate.getDate()-1);
+    const yKey=dateKey(ydate);
+    const newStreak=last===yKey?(d.taskStreak||0)+1:1;
+    return{...d,taskStreak:newStreak,lastTaskDoneDate:today};
+  };
+  const cloneRecurringTask=src=>({
+    ...src,
+    id:Date.now()+Math.random()+1,
+    status:cols[0].id,
+    completedAt:null,
+    createdAt:Date.now(),
+    subtasks:(src.subtasks||[]).map(s=>({id:Date.now()+Math.random(),text:s.text,done:false}))
+  });
+  const saveTask=()=>{
+    if(!taskModal||!taskModal.title.trim())return;
+    const t={...taskModal};const isNew=t._isNew;delete t._isNew;
+    up(d=>{
+      const prev=isNew?null:d.tasks.find(x=>x.id===t.id);
+      const wasDone=prev?isDoneCol(prev.status):false;
+      const isDone=isDoneCol(t.status);
+      const today=dateKey(new Date());
+      const onTime=isDone&&!wasDone&&(!t.dueDate||t.dueDate>=today);
+      if(isDone&&!wasDone)t.completedAt=Date.now();
+      if(!isDone)t.completedAt=null;
+      let result={
+        ...d,
+        tasks:isNew?[t,...d.tasks]:d.tasks.map(x=>x.id===t.id?t:x),
+        stickers:isDone&&!wasDone?d.stickers+1:d.stickers
+      };
+      if(onTime)result=updateStreak(result);
+      if(isDone&&!wasDone&&t.recurrence&&t.recurrence!=='none'){
+        const nd=nextRecurrence(t.dueDate||today,t.recurrence);
+        if(nd){
+          const next={...cloneRecurringTask(t),dueDate:nd};
+          result.tasks=[next,...result.tasks];
+        }
+      }
+      return result;
+    });
+    closeTaskModal();
+  };
+  const delTask=id=>{up(d=>({...d,tasks:d.tasks.filter(t=>t.id!==id)}));closeTaskModal()};
+  const moveTask=(id,dir)=>{
+    const cur=(data.tasks||[]).find(t=>t.id===id);if(!cur)return;
+    const idx=cols.findIndex(c=>c.id===cur.status);
+    const ni=Math.max(0,Math.min(cols.length-1,idx+dir));
+    if(cols[ni].id!==cur.status)setTaskStatus(id,cols[ni].id);
+  };
+  const setTaskStatus=(id,ns)=>{
+    up(d=>{
+      const cur=d.tasks.find(t=>t.id===id);if(!cur||cur.status===ns)return d;
+      const wasDone=isDoneCol(cur.status),isDone=isDoneCol(ns);
+      const today=dateKey(new Date());
+      const onTime=isDone&&!wasDone&&(!cur.dueDate||cur.dueDate>=today);
+      let result={
+        ...d,
+        tasks:d.tasks.map(t=>t.id===id?{...t,status:ns,completedAt:isDone&&!wasDone?Date.now():(isDone?t.completedAt:null)}:t),
+        stickers:isDone&&!wasDone?d.stickers+1:d.stickers
+      };
+      if(onTime)result=updateStreak(result);
+      if(isDone&&!wasDone&&cur.recurrence&&cur.recurrence!=='none'){
+        const nd=nextRecurrence(cur.dueDate||today,cur.recurrence);
+        if(nd){
+          const next={...cloneRecurringTask(cur),dueDate:nd};
+          result.tasks=[next,...result.tasks];
+        }
+      }
+      return result;
+    });
+  };
+  const ensureCustomCols=d=>(!d.kanbanCols||d.kanbanCols.length<2)?{...d,kanbanCols:DEFAULT_COLS.map(c=>({...c}))}:d;
+  const addCol=()=>{
+    if(cols.length>=5)return;
+    up(d=>{
+      d=ensureCustomCols(d);
+      const id='col_'+Date.now();
+      return{...d,kanbanCols:[...d.kanbanCols,{id,label:'Nueva',icon:'📌',accent:COL_PALETTE[d.kanbanCols.length%COL_PALETTE.length]}]};
+    });
+  };
+  const updCol=(idx,changes)=>up(d=>{d=ensureCustomCols(d);return{...d,kanbanCols:d.kanbanCols.map((c,i)=>i===idx?{...c,...changes}:c)}});
+  const delCol=idx=>{
+    if(cols.length<=2)return;
+    up(d=>{
+      d=ensureCustomCols(d);
+      const removed=d.kanbanCols[idx];
+      const fallbackId=d.kanbanCols[idx===0?1:0].id;
+      return{
+        ...d,
+        kanbanCols:d.kanbanCols.filter((c,i)=>i!==idx),
+        tasks:(d.tasks||[]).map(t=>t.status===removed.id?{...t,status:fallbackId}:t)
+      };
+    });
+  };
+  const resetCols=()=>{
+    if(!confirm('¿Volver a las 3 columnas por defecto? Las tareas en columnas custom se mueven a "Por Hacer".'))return;
+    up(d=>{const ids=DEFAULT_COLS.map(c=>c.id);return{...d,kanbanCols:[],tasks:(d.tasks||[]).map(t=>ids.includes(t.status)?t:{...t,status:'todo'})}});
+  };
+  const createFromTemplate=tmpl=>{
+    const t=newTaskTpl();
+    t.title='';
+    Object.assign(t,{type:tmpl.data.type,priority:tmpl.data.priority,subtasks:tmpl.data.subtaskTexts.map(text=>({id:Date.now()+Math.random(),text,done:false}))});
+    setTaskModal(t);
+    setShowTmpl(false);
+  };
+  const computedStreak=(()=>{
+    const last=data.lastTaskDoneDate;if(!last)return 0;
+    const today=dateKey(new Date());
+    const ydate=new Date();ydate.setDate(ydate.getDate()-1);
+    const yKey=dateKey(ydate);
+    return(last===today||last===yKey)?(data.taskStreak||0):0;
+  })();
+  const addTagToTask=tag=>{
+    const t=tag.trim().toLowerCase();if(!t||!taskModal)return;
+    if(taskModal.tags.includes(t))return;
+    setTaskModal({...taskModal,tags:[...taskModal.tags,t]});setTagDraft('');
+  };
+  const rmTagFromTask=tag=>setTaskModal({...taskModal,tags:taskModal.tags.filter(t=>t!==tag)});
+  const addSubtask=()=>setTaskModal({...taskModal,subtasks:[...taskModal.subtasks,{id:Date.now()+Math.random(),text:'',done:false}]});
+  const updSubtask=(id,upd)=>setTaskModal({...taskModal,subtasks:taskModal.subtasks.map(s=>s.id===id?{...s,...upd}:s)});
+  const delSubtask=id=>setTaskModal({...taskModal,subtasks:taskModal.subtasks.filter(s=>s.id!==id)});
+  const togSubtaskInList=(taskId,subId)=>up(d=>({...d,tasks:d.tasks.map(t=>t.id===taskId?{...t,subtasks:t.subtasks.map(s=>s.id===subId?{...s,done:!s.done}:s)}:t)}));
+  const addQuickTask=()=>{
+    if(!quickTask.trim())return;
+    const t={...newTaskTpl(),title:quickTask.trim()};delete t._isNew;
+    up(d=>({...d,tasks:[t,...d.tasks]}));setQuickTask('');
+  };
+  const allTags=Array.from(new Set((data.tasks||[]).flatMap(t=>t.tags||[])));
+  const tagSuggestions=allTags.filter(t=>!taskModal?.tags?.includes(t)&&(tagDraft===''||t.includes(tagDraft.toLowerCase()))).slice(0,8);
+  const subBy=name=>SUBS.find(s=>s.name===name);
+  const fmtDateShort=ds=>{if(!ds)return '';const [y,m,d]=ds.split('-').map(Number);return `${d} ${MO[m-1].slice(0,3).toLowerCase()}`};
+  const taskDateStatus=ds=>{if(!ds)return null;const td=dateKey(now);if(ds<td)return 'overdue';if(ds===td)return 'today';return 'upcoming'};
+  const taskMatchesFilter=t=>{
+    if(taskFilter!=='all'&&t.sub!==taskFilter)return false;
+    if(taskSearch){const q=taskSearch.toLowerCase();if(!t.title.toLowerCase().includes(q)&&!(t.desc||'').toLowerCase().includes(q)&&!(t.tags||[]).some(tg=>tg.includes(q)))return false}
+    return true;
+  };
+  const tasksByStatus=s=>(data.tasks||[]).filter(t=>t.status===s&&taskMatchesFilter(t)).sort((a,b)=>{
+    const da=a.dueDate||'9999';const db=b.dueDate||'9999';
+    if(da!==db)return da<db?-1:1;
+    const po={high:0,med:1,low:2};return (po[a.priority]||1)-(po[b.priority]||1);
+  });
+  const tasksOverdue=(data.tasks||[]).filter(t=>!isDoneCol(t.status)&&t.dueDate&&t.dueDate<dateKey(now));
+  const tasksToday=(data.tasks||[]).filter(t=>!isDoneCol(t.status)&&t.dueDate===dateKey(now));
+  const tasksTomorrow=(()=>{const tm=new Date(now);tm.setDate(tm.getDate()+1);const tk=dateKey(tm);return(data.tasks||[]).filter(t=>!isDoneCol(t.status)&&t.dueDate===tk)})();
+  const tasksUpcoming=(data.tasks||[]).filter(t=>{if(isDoneCol(t.status)||!t.dueDate)return false;const td=dateKey(now);const wk=new Date(now);wk.setDate(wk.getDate()+7);return t.dueDate>td&&t.dueDate<=dateKey(wk)}).sort((a,b)=>a.dueDate<b.dueDate?-1:1);
+  const tasksDoneThisWeek=(()=>{const wk=new Date(now);wk.setDate(wk.getDate()-7);const wkT=wk.getTime();return(data.tasks||[]).filter(t=>isDoneCol(t.status)&&t.completedAt&&t.completedAt>=wkT).length})();
+  const onDragStart=(e,id)=>{setDragId(id);e.dataTransfer.effectAllowed='move'};
+  const onDragOver=(e,col)=>{e.preventDefault();e.dataTransfer.dropEffect='move';if(dropCol!==col)setDropCol(col)};
+  const onDragLeave=()=>setDropCol(null);
+  const onDrop=(e,col)=>{e.preventDefault();if(dragId!=null)setTaskStatus(dragId,col);setDragId(null);setDropCol(null)};
   const mpToggle=()=>{const f=ytRef.current;if(!f)return;if(!ytLoaded){f.src=f.dataset.src;setYtLoaded(true);setPlaying(true);setTimeout(()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*')}catch(e){}},2500)}else{const np=!playing;setPlaying(np);try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:np?'playVideo':'pauseVideo',args:[]}),'*')}catch(e){}}};
-  const pomToggle=()=>setPRun(r=>!r);
-  const pomReset=()=>{setPRun(false);setPBrk(false);setPSec(25*60)};
-  const pomSkip=()=>{setPRun(false);setPBrk(b=>{setPSec(!b?5*60:25*60);return!b})};
+  const pomToggle=()=>{
+    if(pRun){setPRun(false);setPStartAt(null)}
+    else{
+      if(typeof Notification!=='undefined'&&Notification.permission==='default')Notification.requestPermission().then(p=>setNotifPerm(p)).catch(()=>{});
+      setPStartAt(Date.now()+pSec*1000);
+      setPRun(true);
+    }
+  };
+  const pomReset=()=>{setPRun(false);setPStartAt(null);setPBrk(false);setPSec(25*60)};
+  const pomSkip=()=>{setPRun(false);setPStartAt(null);setPBrk(b=>{setPSec(!b?5*60:25*60);return!b})};
   const goTab=t=>{setTab(t);setMobMenu(false);window.scrollTo(0,0)};
 
   const waterN=data.water[today]||0;
@@ -268,7 +640,7 @@ function App(){
   const pTotal=pBrk?5*60:25*60;
   const pOff=263.9*(1-pSec/pTotal);
 
-  const TABS=[{id:'home',icon:'🏠',label:'Inicio'},{id:'agenda',icon:'📅',label:'Agenda'},{id:'study',icon:'📚',label:'Study'},{id:'yo',icon:'💗',label:'Yo'}];
+  const TABS=[{id:'home',icon:'🏠',label:'Inicio'},{id:'agenda',icon:'📅',label:'Agenda'},{id:'tareas',icon:'📋',label:'Tareas'},{id:'study',icon:'📚',label:'Study'},{id:'yo',icon:'💗',label:'Yo'}];
 
   const renderPlanner=()=>{
     const mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()===0?6:now.getDay()-1));
@@ -293,6 +665,10 @@ function App(){
             const isT=d.toDateString()===now.toDateString();
             const dayCls=CL.filter(c=>c.idx===d.getDay());
             const isFr=FREE_DAYS.includes(d.getDay());
+            const dKey=dateKey(d);
+            const dayTasks=(data.tasks||[]).filter(t=>t.dueDate===dKey&&!isDoneCol(t.status));
+            const timedTasks=dayTasks.filter(t=>t.dueTime);
+            const untimedTasks=dayTasks.filter(t=>!t.dueTime);
             return(
               <div key={di} style={{flex:1,minWidth:90}}>
                 <div className="pl-hdr-cell" style={{height:40,color:isT?'var(--pink)':'var(--txt2)'}}>
@@ -303,7 +679,7 @@ function App(){
                   {Array.from({length:END-START},(_,i)=>(
                     <div key={i} style={{position:'absolute',top:i*CELL,height:CELL,left:0,right:0,borderBottom:'1px solid var(--bdr)',borderRight:di<4?'1px solid var(--bdr)':'none'}}/>
                   ))}
-                  {isFr&&<div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',textAlign:'center',zIndex:2,pointerEvents:'none'}}><div style={{fontSize:20}}>🎉</div><div style={{fontSize:12,fontWeight:600,color:'var(--mut)',whiteSpace:'nowrap'}}>Libre</div></div>}
+                  {isFr&&untimedTasks.length===0&&!timedTasks.length&&<div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',textAlign:'center',zIndex:2,pointerEvents:'none'}}><div style={{fontSize:20}}>🎉</div><div style={{fontSize:12,fontWeight:600,color:'var(--mut)',whiteSpace:'nowrap'}}>Libre</div></div>}
                   {dayCls.map((c,ci)=>{
                     const topMin=(c.h-START)*60+c.m;
                     const endMin=(c.eh-START)*60+c.em;
@@ -318,12 +694,88 @@ function App(){
                       </div>
                     );
                   })}
+                  {timedTasks.map((t,ti)=>{
+                    const [h,m]=t.dueTime.split(':').map(Number);
+                    if(h<START||h>=END)return null;
+                    const topPx=((h-START)*60+m)/60*CELL;
+                    const sub=subBy(t.sub);const acc=sub?sub.clr:'var(--lav)';
+                    return(
+                      <div key={'tk'+t.id} className="kb-event-pl" onClick={()=>openEditTask(t)} style={{top:topPx+2,height:26,borderColor:acc,color:acc,cursor:'pointer'}}>
+                        <div style={{whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>📌 {t.title}</div>
+                      </div>
+                    );
+                  })}
+                  {untimedTasks.length>0&&<div style={{position:'absolute',bottom:4,left:3,right:3,zIndex:2}}>
+                    {untimedTasks.slice(0,3).map(t=><div key={'utk'+t.id} className="kb-day-chip" onClick={()=>openEditTask(t)} style={{cursor:'pointer',display:'block',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>📌 {t.title}</div>)}
+                    {untimedTasks.length>3&&<div className="kb-day-chip" style={{display:'block'}}>+{untimedTasks.length-3} más</div>}
+                  </div>}
                 </div>
               </div>
             );
           })}
         </div>
       </div>
+    </div>);
+  };
+
+  const renderMonthView=()=>{
+    const year=monthDate.getFullYear(),month=monthDate.getMonth();
+    const firstDay=new Date(year,month,1);
+    const startOff=firstDay.getDay();
+    const daysIn=new Date(year,month+1,0).getDate();
+    const cells=[];
+    for(let i=0;i<startOff;i++){const d=new Date(year,month,-startOff+i+1);cells.push({date:d,other:true})}
+    for(let i=1;i<=daysIn;i++)cells.push({date:new Date(year,month,i),other:false});
+    while(cells.length%7!==0){const last=cells[cells.length-1].date;const next=new Date(last);next.setDate(next.getDate()+1);cells.push({date:next,other:true})}
+    const todayKey=dateKey(now);
+    const goPrev=()=>setMonthDate(new Date(year,month-1,1));
+    const goNext=()=>setMonthDate(new Date(year,month+1,1));
+    const goToday=()=>setMonthDate(new Date());
+    return(<div>
+      <div className="month-nav">
+        <div style={{display:'flex',gap:6,alignItems:'center'}}>
+          <button className="month-nav-btn" onClick={goPrev}>‹</button>
+          <button className="month-nav-btn" onClick={goNext}>›</button>
+          <button className="btn btn-s" onClick={goToday} style={{padding:'6px 12px',fontSize:12}}>Hoy</button>
+        </div>
+        <div style={{fontFamily:"'DM Serif Display',serif",fontSize:18,color:'var(--txt)',textTransform:'capitalize'}}>{MO[month]} <em style={{color:'var(--pink)',fontStyle:'italic'}}>{year}</em></div>
+        <div style={{width:34}}/>
+      </div>
+      <div className="month-grid">
+        {DSH.map(d=><div key={d} className="month-dh">{d}</div>)}
+        {cells.map((c,i)=>{
+          const k=dateKey(c.date);
+          const dayTks=(data.tasks||[]).filter(t=>t.dueDate===k);
+          const dayCls=c.other?[]:CL.filter(cl=>cl.idx===c.date.getDay());
+          const isToday=k===todayKey;
+          const isFr=!c.other&&FREE_DAYS.includes(c.date.getDay());
+          return(
+            <div key={i} className={`month-cell${c.other?' other':''}${isToday?' today':''}${isFr?' free':''}`}
+              onClick={()=>!c.other&&openNewTask({dueDate:k})}>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+                <div className="month-num">{c.date.getDate()}</div>
+                {dayCls.length>0&&<div className="month-class-dots">{dayCls.slice(0,3).map((cl,ci)=><span key={ci} style={{background:cl.clr}} className="month-dot"/>)}</div>}
+              </div>
+              {dayTks.slice(0,3).map(t=>{
+                const sub=subBy(t.sub);
+                const isDone=isDoneCol(t.status);
+                const isOver=!isDone&&t.dueDate&&t.dueDate<todayKey;
+                const bg=sub?sub.clr+'22':null;const cl=sub?sub.clr:null;
+                return(
+                  <div key={t.id} className={`month-task${isOver?' overdue':''}${isDone?' done':''}`}
+                    onClick={e=>{e.stopPropagation();openEditTask(t)}}
+                    style={sub&&!isOver?{background:bg,color:cl,borderColor:cl+'44'}:{}} title={t.title}>
+                    {sub?sub.icon:'📌'} {t.title}
+                  </div>
+                );
+              })}
+              {dayTks.length>3&&<div className="month-more">+{dayTks.length-3}</div>}
+              {isFr&&dayTks.length===0&&<div style={{fontSize:11,color:'var(--mut)',fontStyle:'italic',marginTop:'auto'}}>🎉 libre</div>}
+            </div>
+          );
+        })}
+      </div>
+      <div style={{fontSize:12,color:'var(--mut)',marginTop:8,fontStyle:'italic',textAlign:'center'}}>Tip: tocá un día para crear tarea ✨</div>
     </div>);
   };
 
@@ -456,8 +908,46 @@ function App(){
         {tab==='home'&&<>
           <div style={{display:'flex',gap:8,marginBottom:14,marginTop:-10,position:'relative',zIndex:10,flexWrap:'wrap',alignItems:'center'}}>
             <div className="sticker-badge">⭐ {data.stickers} stickers</div>
+            {computedStreak>0&&<div className="streak-flame">🔥 {computedStreak} {computedStreak===1?'día':'días'}</div>}
             {weather&&<div style={{fontSize:12,color:'var(--mut)',display:'flex',alignItems:'center',gap:4}}>{WI[weather.code]||'🌡️'} {weather.temp}°C {weather.city}</div>}
           </div>
+          {tasksOverdue.length>0&&<div className="alert-card" onClick={()=>goTab('tareas')}>
+            <div style={{fontSize:24}}>⚠️</div>
+            <div style={{flex:1}}>
+              <div style={{fontSize:13,fontWeight:700,color:'var(--rose)'}}>Tenés {tasksOverdue.length} {tasksOverdue.length===1?'tarea vencida':'tareas vencidas'}</div>
+              <div style={{fontSize:12,color:'var(--mut)'}}>{tasksOverdue.slice(0,2).map(t=>t.title).join(' · ')}{tasksOverdue.length>2?`...`:''}</div>
+            </div>
+            <div style={{fontSize:18,color:'var(--rose)'}}>→</div>
+          </div>}
+          {tasksTomorrow.length>0&&<div className="card" style={{marginBottom:14,background:'linear-gradient(135deg,var(--lavS),var(--pinkS))',border:'1px solid var(--lavL)'}}>
+            <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
+              <div className="vt" style={{fontSize:12,color:'var(--lav)',letterSpacing:2}}>🔔 mañana</div>
+              <div style={{fontSize:12,color:'var(--mut)'}}>{tasksTomorrow.length}</div>
+            </div>
+            {tasksTomorrow.slice(0,3).map(t=>{const sub=subBy(t.sub);return(
+              <div key={t.id} onClick={()=>openEditTask(t)} style={{display:'flex',alignItems:'center',gap:8,padding:'4px 0',cursor:'pointer',fontSize:13}}>
+                <div style={{width:6,height:6,borderRadius:'50%',background:PRIORITIES.find(p=>p.id===t.priority)?.clr||'var(--mut)',flexShrink:0}}/>
+                <span style={{flex:1,color:'var(--txt)'}}>{t.title}</span>
+                {sub&&<span style={{fontSize:14,color:sub.clr}}>{sub.icon}</span>}
+                {t.dueTime&&<span className="vt" style={{fontSize:12,color:'var(--mut)'}}>{t.dueTime}</span>}
+              </div>
+            )})}
+          </div>}
+          {tasksToday.length>0&&<div className="card" style={{marginBottom:14,background:'linear-gradient(135deg,var(--pinkS),var(--goldS))',border:'1.5px solid var(--pink)'}}>
+            <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
+              <div className="vt" style={{fontSize:12,color:'var(--pink)',letterSpacing:2}}>📌 para hoy</div>
+              <div style={{fontSize:12,color:'var(--mut)'}}>{tasksToday.length}</div>
+            </div>
+            {tasksToday.slice(0,4).map(t=>{const sub=subBy(t.sub);return(
+              <div key={t.id} onClick={()=>openEditTask(t)} style={{display:'flex',alignItems:'center',gap:8,padding:'4px 0',cursor:'pointer',fontSize:13}}>
+                <div style={{width:6,height:6,borderRadius:'50%',background:PRIORITIES.find(p=>p.id===t.priority)?.clr||'var(--mut)',flexShrink:0}}/>
+                <span style={{flex:1,color:'var(--txt)'}}>{t.title}</span>
+                {sub&&<span style={{fontSize:12,color:sub.clr,fontWeight:700}}>{sub.icon}</span>}
+                {t.dueTime&&<span className="vt" style={{fontSize:12,color:'var(--mut)'}}>{t.dueTime}</span>}
+              </div>
+            )})}
+            {tasksToday.length>4&&<div style={{textAlign:'center',fontSize:12,color:'var(--mut)',marginTop:4}}>+{tasksToday.length-4} más</div>}
+          </div>}
           <div className="card" style={{background:'linear-gradient(135deg,var(--pinkS),var(--lavS))',textAlign:'center',marginBottom:14,border:'1px solid var(--bdr)'}}>
             <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:15,color:'var(--txt)',lineHeight:1.5}}>"{quote}"</div>
             <div className="vt" style={{fontSize:12,color:'var(--mut)',marginTop:4}}>✦ frase del día</div>
@@ -504,6 +994,28 @@ function App(){
             </div>)}
             {data.todos.length>8&&<div style={{textAlign:'center',fontSize:12,color:'var(--mut)',marginTop:6}}>+{data.todos.length-8} más</div>}
           </div>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:8}}>
+            <div className="sec-t">Tareas <em>de la facu</em> 📋</div>
+            <button className="btn btn-s" onClick={()=>goTab('tareas')} style={{fontSize:12,padding:'6px 12px'}}>Ver kanban →</button>
+          </div>
+          <div className="sec-s">Quick-add: tirá una tarea acá y editala después</div>
+          <div className="card" style={{marginBottom:14}}>
+            <div style={{display:'flex',gap:8,marginBottom:tasksUpcoming.length>0?10:0}}>
+              <input className="inp" placeholder="Estudiar parcial mate..." value={quickTask} onChange={e=>setQuickTask(e.target.value)} onKeyDown={e=>e.key==='Enter'&&addQuickTask()}/>
+              <button className="btn btn-p" onClick={addQuickTask}>+</button>
+            </div>
+            {tasksUpcoming.length>0&&<>
+              <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:6,letterSpacing:1.5}}>próximos 7 días</div>
+              {tasksUpcoming.slice(0,5).map(t=>{const sub=subBy(t.sub);return(
+                <div key={t.id} onClick={()=>openEditTask(t)} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 0',borderBottom:'1px solid var(--bdr)',cursor:'pointer',fontSize:13}}>
+                  <div style={{width:6,height:6,borderRadius:'50%',background:PRIORITIES.find(p=>p.id===t.priority)?.clr||'var(--mut)',flexShrink:0}}/>
+                  <span style={{flex:1,color:'var(--txt)'}}>{t.title}</span>
+                  {sub&&<span style={{fontSize:14}}>{sub.icon}</span>}
+                  <span className="vt" style={{fontSize:12,color:'var(--gold)',background:'var(--goldS)',padding:'1px 6px',borderRadius:6,letterSpacing:1}}>{fmtDateShort(t.dueDate)}</span>
+                </div>
+              )})}
+            </>}
+          </div>
           <div className="sec-t">Agua <em>del día</em> 💧</div>
           <div className="sec-s">{waterN}/8 vasos</div>
           <div className="card" style={{marginBottom:14}}>
@@ -516,32 +1028,184 @@ function App(){
         {tab==='agenda'&&<>
           <div className="sec-t">Mis <em>Materias</em></div>
           <div className="sec-s">Licenciatura en Geología · 1er año</div>
-          {SUBS.map((s,i)=><div key={i} className="card" style={{marginBottom:10,borderLeft:`4px solid ${s.clr}`}}>
-            <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:6}}>
-              <span style={{fontSize:22}}>{s.icon}</span>
-              <div><div style={{fontSize:15,fontWeight:700,color:'var(--txt)'}}>{s.name}</div><div style={{fontSize:12,color:'var(--mut)'}}>{s.aula}</div></div>
-            </div>
-            <div style={{fontSize:13,color:'var(--txt2)',lineHeight:1.6}}>{s.days}</div>
-            {data.grades[s.name]&&data.grades[s.name].length>0&&<div style={{marginTop:8,paddingTop:8,borderTop:'1px solid var(--bdr)'}}>
-              <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:4}}>notas</div>
-              {data.grades[s.name].map((g,gi)=><div key={gi} style={{display:'flex',justifyContent:'space-between',fontSize:13,padding:'2px 0',color:'var(--txt)'}}><span>{g.name}</span><span style={{fontWeight:700,color:g.score/g.total>=.6?'var(--sage)':'var(--rose)'}}>{g.score}/{g.total}</span></div>)}
-              <div style={{fontWeight:700,fontSize:13,marginTop:4,color:'var(--pink)'}}>Promedio: {(data.grades[s.name].reduce((a,g)=>a+g.score/g.total*10,0)/data.grades[s.name].length).toFixed(1)}</div>
-            </div>}
-          </div>)}
+          {SUBS.map((s,i)=>{
+            const subTasks=(data.tasks||[]).filter(t=>t.sub===s.name);
+            const subDone=subTasks.filter(t=>isDoneCol(t.status)).length;
+            const subTotal=subTasks.length;
+            const pct=subTotal>0?Math.round(subDone/subTotal*100):0;
+            return(
+            <div key={i} className="card" style={{marginBottom:10,borderLeft:`4px solid ${s.clr}`}}>
+              <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:6}}>
+                <span style={{fontSize:22}}>{s.icon}</span>
+                <div style={{flex:1}}><div style={{fontSize:15,fontWeight:700,color:'var(--txt)'}}>{s.name}</div><div style={{fontSize:12,color:'var(--mut)'}}>{s.aula}</div></div>
+              </div>
+              <div style={{fontSize:13,color:'var(--txt2)',lineHeight:1.6}}>{s.days}</div>
+              {subTotal>0&&<div style={{marginTop:8}}>
+                <div style={{display:'flex',justifyContent:'space-between',fontSize:12,color:'var(--mut)'}} className="vt"><span>tareas</span><span>{subDone}/{subTotal} · {pct}%</span></div>
+                <div className="progress-bar"><div className="progress-bar-fill" style={{width:pct+'%',background:s.clr}}/></div>
+              </div>}
+              {data.grades[s.name]&&data.grades[s.name].length>0&&<div style={{marginTop:8,paddingTop:8,borderTop:'1px solid var(--bdr)'}}>
+                <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:4}}>notas</div>
+                {data.grades[s.name].map((g,gi)=><div key={gi} style={{display:'flex',justifyContent:'space-between',fontSize:13,padding:'2px 0',color:'var(--txt)'}}><span>{g.name}</span><span style={{fontWeight:700,color:g.score/g.total>=.6?'var(--sage)':'var(--rose)'}}>{g.score}/{g.total}</span></div>)}
+                <div style={{fontWeight:700,fontSize:13,marginTop:4,color:'var(--pink)'}}>Promedio: {(data.grades[s.name].reduce((a,g)=>a+g.score/g.total*10,0)/data.grades[s.name].length).toFixed(1)}</div>
+              </div>}
+            </div>);
+          })}
           <div className="card" style={{marginBottom:14,textAlign:'center',background:'var(--card2)',border:'1px dashed var(--bdr)',padding:16}}>
             <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:4}}>día libre</div>
             <div style={{fontFamily:"'DM Serif Display',serif",fontSize:16,color:'var(--txt)',marginBottom:2}}>🎉 Jueves</div>
             <div style={{fontSize:13,color:'var(--mut)',fontStyle:'italic'}}>Sin clase — a disfrutar</div>
           </div>
-          <div className="sec-t" style={{marginTop:8}}>Agenda <em>Semanal</em></div>
-          <div className="sec-s">Vista de la semana · horario Argentina</div>
-          {renderPlanner()}
-          <div className="sec-t" style={{marginTop:18}}>Fechas de <em>Parciales</em></div>
-          <div className="sec-s">Todavía no hay fechas confirmadas</div>
-          <div className="card" style={{textAlign:'center',marginBottom:14}}>
-            <div style={{fontSize:36,marginBottom:8}}>📋</div>
-            <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)',fontSize:14}}>Cuando salgan las fechas,<br/>las cargamos acá ✨</div>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',marginTop:8,gap:8,flexWrap:'wrap'}}>
+            <div>
+              <div className="sec-t">Mi <em>Calendario</em></div>
+              <div className="sec-s">{agendaView==='week'?'Vista de la semana · horario Argentina':'Vista mensual · todos los eventos'}</div>
+            </div>
+            <div className="toggle-btns">
+              <button className={`toggle-btn${agendaView==='week'?' on':''}`} onClick={()=>setAgendaView('week')}>📅 Semanal</button>
+              <button className={`toggle-btn${agendaView==='month'?' on':''}`} onClick={()=>setAgendaView('month')}>🗓️ Mensual</button>
+            </div>
           </div>
+          {agendaView==='week'?renderPlanner():renderMonthView()}
+          <div className="sec-t" style={{marginTop:18}}>Fechas de <em>Parciales</em></div>
+          <div className="sec-s">Cargá los parciales como tareas y aparecerán acá</div>
+          {(()=>{
+            const parciales=(data.tasks||[]).filter(t=>t.type==='parcial'&&t.dueDate&&!isDoneCol(t.status)).sort((a,b)=>a.dueDate<b.dueDate?-1:1);
+            if(parciales.length===0)return(<div className="card" style={{textAlign:'center',marginBottom:14}}>
+              <div style={{fontSize:36,marginBottom:8}}>📋</div>
+              <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)',fontSize:14}}>Cuando salgan las fechas,<br/>las cargás como tarea tipo "Parcial" ✨</div>
+            </div>);
+            return parciales.map(p=>{const sub=subBy(p.sub);const overdue=p.dueDate<dateKey(now);return(
+              <div key={p.id} className="card" style={{marginBottom:8,display:'flex',alignItems:'center',gap:12,borderLeft:`4px solid ${sub?sub.clr:'var(--rose)'}`,cursor:'pointer'}} onClick={()=>openEditTask(p)}>
+                <div style={{fontSize:22}}>{sub?sub.icon:'📝'}</div>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:14,fontWeight:700,color:'var(--txt)'}}>{p.title}</div>
+                  {sub&&<div style={{fontSize:12,color:sub.clr}}>{sub.name}</div>}
+                </div>
+                <div style={{textAlign:'right'}}>
+                  <div className="vt" style={{fontSize:12,color:overdue?'var(--rose)':'var(--gold)',background:overdue?'#FFE0E0':'var(--goldS)',padding:'2px 8px',borderRadius:8,letterSpacing:1}}>{fmtDateShort(p.dueDate)}{p.dueTime?` ${p.dueTime}`:''}</div>
+                </div>
+              </div>
+            )});
+          })()}
+        </>}
+
+        {tab==='tareas'&&<>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:8,gap:8,flexWrap:'wrap'}}>
+            <div>
+              <div className="sec-t">Mis <em>Tareas</em> 📋</div>
+              <div className="sec-s">{kbEdit?'Modo edición · renombrá, agregá o quitá columnas':'Tu kanban personal · arrastrá o usá las flechas'}</div>
+            </div>
+            <div className="kb-toolbar">
+              <button className="btn btn-s" onClick={()=>setShowTmpl(true)} style={{fontSize:13}}>📥 Template</button>
+              <button className={`btn ${kbEdit?'btn-p':'btn-s'}`} onClick={()=>setKbEdit(e=>!e)} style={{fontSize:13}}>{kbEdit?'✓ Listo':'🎨 Editar cols'}</button>
+              <button className="btn btn-p" onClick={()=>openNewTask()}>+ Nueva</button>
+            </div>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(110px,1fr))',gap:8,marginBottom:12}}>
+            {[
+              {n:tasksByStatus(cols[0].id).length,l:cols[0].label,c:cols[0].accent},
+              {n:cols[1]?tasksByStatus(cols[1].id).length:0,l:cols[1]?cols[1].label:'-',c:cols[1]?cols[1].accent:'var(--mut)'},
+              {n:tasksDoneThisWeek,l:'Hechas (7d)',c:'var(--sage)'},
+              {n:tasksOverdue.length,l:'Vencidas',c:'var(--rose)'},
+              {n:computedStreak,l:'🔥 Racha',c:'#FF7090'}
+            ].map((s,i)=><div key={i} className="card kb-stat" style={{padding:8}}>
+              <div className="kb-stat-n" style={{color:s.c}}>{s.n}</div>
+              <div className="kb-stat-l">{s.l}</div>
+            </div>)}
+          </div>
+          <div className="card" style={{marginBottom:12,padding:10}}>
+            <div style={{display:'flex',gap:6,flexWrap:'wrap',alignItems:'center'}}>
+              <input className="inp" placeholder="🔍 Buscar..." value={taskSearch} onChange={e=>setTaskSearch(e.target.value)} style={{flex:'1 1 140px',minWidth:0}}/>
+              <select className="inp" value={taskFilter} onChange={e=>setTaskFilter(e.target.value)} style={{flex:'0 0 auto',width:'auto',minWidth:130}}>
+                <option value="all">Todas las materias</option>
+                {SUBS.map(s=><option key={s.name} value={s.name}>{s.icon} {s.name}</option>)}
+              </select>
+              {(taskSearch||taskFilter!=='all')&&<button className="btn btn-s" onClick={()=>{setTaskSearch('');setTaskFilter('all')}} style={{padding:'8px 12px',fontSize:12}}>Limpiar</button>}
+              {kbEdit&&data.kanbanCols&&data.kanbanCols.length>0&&<button className="btn btn-s" onClick={resetCols} style={{padding:'8px 12px',fontSize:12}}>↺ Reset cols</button>}
+            </div>
+          </div>
+          <div className="kb-grid">
+            {cols.map((st,colIdx)=>{
+              const tks=tasksByStatus(st.id);
+              return(
+                <div key={st.id} className={`kb-col${dropCol===st.id?' drop-on':''}`}
+                  onDragOver={e=>onDragOver(e,st.id)} onDragLeave={onDragLeave} onDrop={e=>onDrop(e,st.id)}>
+                  <div className="kb-col-hd">
+                    {kbEdit?<>
+                      <div style={{display:'flex',alignItems:'center',gap:6,flex:1,minWidth:0}}>
+                        <button className="kb-col-icon-btn" onClick={()=>{const i=prompt('Emoji o ícono:',st.icon);if(i!==null)updCol(colIdx,{icon:i.slice(0,2)})}}>{st.icon}</button>
+                        <input className="kb-col-edit-input" value={st.label} onChange={e=>updCol(colIdx,{label:e.target.value})} maxLength={20}/>
+                      </div>
+                      <div style={{display:'flex',gap:4,alignItems:'center'}}>
+                        <div style={{display:'flex',gap:3}}>{COL_PALETTE.slice(0,4).map(c=><div key={c} className={`kb-col-color-dot${st.accent===c?' on':''}`} style={{background:c}} onClick={()=>updCol(colIdx,{accent:c})}/>)}</div>
+                        {cols.length>2&&<button className="kb-col-icon-btn" onClick={()=>{if(confirm(`¿Borrar columna "${st.label}"? Las tareas se mueven a "${cols[colIdx===0?1:0].label}"`))delCol(colIdx)}} style={{color:'var(--rose)'}}>🗑</button>}
+                      </div>
+                    </>:<>
+                      <div className="kb-col-hd-l"><span style={{fontSize:14}}>{st.icon}</span><span className="vt" style={{color:st.accent}}>{st.label}</span></div>
+                      <div className="kb-cnt">{tks.length}</div>
+                    </>}
+                  </div>
+                  {!kbEdit&&tks.length===0&&<div className="kb-empty">Sin tareas acá ✨</div>}
+                  {!kbEdit&&tks.map(t=>{
+                    const sub=subBy(t.sub);
+                    const accent=sub?sub.clr:st.accent;
+                    const prio=PRIORITIES.find(p=>p.id===t.priority);
+                    const dStat=taskDateStatus(t.dueDate);
+                    const subDone=t.subtasks?t.subtasks.filter(s=>s.done).length:0;
+                    const subTotal=t.subtasks?t.subtasks.length:0;
+                    const subPct=subTotal>0?(subDone/subTotal*100):0;
+                    const stIdx=cols.findIndex(c=>c.id===t.status);
+                    const isDoneStatus=isDoneCol(t.status);
+                    return(
+                      <div key={t.id} className={`kb-card${isDoneStatus?' done':''}${dragId===t.id?' drag':''}`}
+                        draggable onDragStart={e=>onDragStart(e,t.id)} onDragEnd={()=>setDragId(null)}
+                        onClick={()=>openEditTask(t)}
+                        style={{borderLeftColor:accent}}>
+                        <div style={{display:'flex',alignItems:'flex-start',gap:6}}>
+                          {prio&&<div className="kb-prio" style={{background:prio.clr,marginTop:5}} title={`Prioridad ${prio.label}`}/>}
+                          <div className="kb-card-t" style={{flex:1}}>{t.title}</div>
+                          {t.recurrence&&t.recurrence!=='none'&&<span title={RECURRENCES.find(r=>r.id===t.recurrence)?.label} style={{fontSize:13,marginTop:1}}>🔁</span>}
+                        </div>
+                        {t.desc&&<div style={{fontSize:12,color:'var(--mut)',marginTop:2,maxHeight:32,overflow:'hidden',lineHeight:1.3}}>{t.desc}</div>}
+                        <div className="kb-meta">
+                          {sub&&<span className="kb-chip kb-chip-mat" style={{background:sub.clr+'22',color:sub.clr,borderColor:sub.clr+'44'}}>{sub.icon} {sub.name}</span>}
+                          {t.type&&t.type!=='tarea'&&<span className="kb-chip" style={{background:'var(--card)',color:'var(--mut)',borderColor:'var(--bdr)',fontSize:12}}>{TASK_TYPES.find(x=>x.id===t.type)?.icon}</span>}
+                          {t.dueDate&&<span className={`kb-chip kb-chip-date${dStat==='overdue'?' overdue':''}${dStat==='today'?' today':''}`}>📅 {fmtDateShort(t.dueDate)}{t.dueTime?` ${t.dueTime}`:''}</span>}
+                          {(t.tags||[]).slice(0,3).map(tg=><span key={tg} className="kb-chip kb-chip-tag">#{tg}</span>)}
+                          {(t.tags||[]).length>3&&<span className="kb-chip kb-chip-tag">+{t.tags.length-3}</span>}
+                        </div>
+                        {subTotal>0&&<>
+                          <div style={{display:'flex',justifyContent:'space-between',fontSize:12,color:'var(--mut)',marginTop:6}} className="vt"><span>subtareas</span><span>{subDone}/{subTotal}</span></div>
+                          <div className="kb-sub-bar"><div className="kb-sub-bar-fill" style={{width:subPct+'%'}}/></div>
+                        </>}
+                        <div className="kb-actions" onClick={e=>e.stopPropagation()}>
+                          <button className="kb-arrow" onClick={()=>moveTask(t.id,-1)} disabled={stIdx===0} title="Mover a la izquierda">←</button>
+                          <span className="vt" style={{fontSize:12,color:'var(--mut)'}}>{cols[stIdx]?.label}</span>
+                          <button className="kb-arrow" onClick={()=>moveTask(t.id,1)} disabled={stIdx===cols.length-1} title="Mover a la derecha">→</button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {kbEdit&&<div style={{textAlign:'center',padding:16,fontSize:12,color:'var(--mut)',fontStyle:'italic'}}>{tks.length} {tks.length===1?'tarea':'tareas'}</div>}
+                </div>
+              );
+            })}
+            {kbEdit&&cols.length<5&&<button className="kb-add-col" onClick={addCol}>+ Agregar columna</button>}
+          </div>
+          {(data.tasks||[]).length===0&&<div className="card" style={{textAlign:'center',marginTop:14,padding:24}}>
+            <div style={{fontSize:40,marginBottom:8}}>🌸</div>
+            <div style={{fontFamily:"'DM Serif Display',serif",fontSize:18,color:'var(--txt)',marginBottom:4}}>Empezá a organizarte</div>
+            <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)',fontSize:14,marginBottom:12}}>Tirá tu primer parcial, TP o tarea acá ✨</div>
+            <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
+              <button className="btn btn-p" onClick={()=>openNewTask()}>+ Crear primera tarea</button>
+              <button className="btn btn-s" onClick={()=>setShowTmpl(true)}>📥 Desde template</button>
+            </div>
+          </div>}
+          {notifPerm==='default'&&<div style={{textAlign:'center',marginTop:14}}>
+            <div className="notif-banner" onClick={()=>{if(typeof Notification!=='undefined')Notification.requestPermission().then(p=>setNotifPerm(p))}}>🔔 activá las notis del navegador</div>
+          </div>}
+          <div style={{height:20}}/>
         </>}
 
         {tab==='study'&&<>
@@ -647,6 +1311,140 @@ function App(){
           </>}
         </>}
       </div>
+
+      {taskModal&&<div className="modal-bg" onClick={closeTaskModal}>
+        <div className="modal-card" onClick={e=>e.stopPropagation()}>
+          <div className="modal-hd">
+            <div>
+              <div className="vt" style={{fontSize:12,color:'var(--mut)',letterSpacing:2}}>{taskModal._isNew?'nueva tarea':'editar tarea'}</div>
+              <div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:'var(--txt)',lineHeight:1.1,marginTop:2}}>{taskModal._isNew?'Crear':'Editando'} <em style={{color:'var(--pink)'}}>tarea</em></div>
+            </div>
+            <button className="modal-x" onClick={closeTaskModal}>×</button>
+          </div>
+          <div className="modal-fld">
+            <label className="modal-fld-l">Título *</label>
+            <input className="inp" placeholder="Ej: Estudiar parcial mate cap 1-3" value={taskModal.title} onChange={e=>setTaskModal({...taskModal,title:e.target.value})} autoFocus={taskModal._isNew}/>
+          </div>
+          <div className="modal-fld">
+            <label className="modal-fld-l">Descripción</label>
+            <textarea className="inp" placeholder="Detalles, links, recordatorios..." value={taskModal.desc} onChange={e=>setTaskModal({...taskModal,desc:e.target.value})} style={{minHeight:60,resize:'vertical',fontFamily:'Inter,sans-serif'}}/>
+          </div>
+          <div className="modal-row">
+            <div className="modal-fld">
+              <label className="modal-fld-l">Materia</label>
+              <select className="inp" value={taskModal.sub} onChange={e=>setTaskModal({...taskModal,sub:e.target.value})}>
+                <option value="">— Sin materia —</option>
+                {SUBS.map(s=><option key={s.name} value={s.name}>{s.icon} {s.name}</option>)}
+              </select>
+            </div>
+            <div className="modal-fld">
+              <label className="modal-fld-l">Tipo</label>
+              <select className="inp" value={taskModal.type} onChange={e=>setTaskModal({...taskModal,type:e.target.value})}>
+                {TASK_TYPES.map(tt=><option key={tt.id} value={tt.id}>{tt.icon} {tt.label}</option>)}
+              </select>
+            </div>
+          </div>
+          <div className="modal-row">
+            <div className="modal-fld">
+              <label className="modal-fld-l">Fecha</label>
+              <input className="inp" type="date" value={taskModal.dueDate} onChange={e=>setTaskModal({...taskModal,dueDate:e.target.value})}/>
+            </div>
+            <div className="modal-fld">
+              <label className="modal-fld-l">Hora (opcional)</label>
+              <input className="inp" type="time" value={taskModal.dueTime} onChange={e=>setTaskModal({...taskModal,dueTime:e.target.value})}/>
+            </div>
+          </div>
+          <div className="modal-fld">
+            <label className="modal-fld-l">Estado</label>
+            <div style={{display:'flex',gap:6,flexWrap:'wrap'}}>
+              {cols.map(s=>{const on=taskModal.status===s.id;return(
+                <button key={s.id} className="kb-prio-pill" onClick={()=>setTaskModal({...taskModal,status:s.id})}
+                  style={{borderColor:on?s.accent:'var(--bdr)',color:on?'#fff':'var(--mut)',background:on?s.accent:'var(--card)'}}>
+                  {s.icon} {s.label}
+                </button>
+              )})}
+            </div>
+          </div>
+          <div className="modal-fld">
+            <label className="modal-fld-l">Prioridad</label>
+            <div style={{display:'flex',gap:6,flexWrap:'wrap'}}>
+              {PRIORITIES.map(p=>{const on=taskModal.priority===p.id;return(
+                <button key={p.id} className="kb-prio-pill" onClick={()=>setTaskModal({...taskModal,priority:p.id})}
+                  style={{borderColor:on?p.clr:'var(--bdr)',color:on?'#fff':'var(--mut)',background:on?p.clr:'var(--card)'}}>
+                  ● {p.label}
+                </button>
+              )})}
+            </div>
+          </div>
+          <div className="modal-fld">
+            <label className="modal-fld-l">Repetir 🔁</label>
+            <select className="inp" value={taskModal.recurrence||'none'} onChange={e=>setTaskModal({...taskModal,recurrence:e.target.value})}>
+              {RECURRENCES.map(r=><option key={r.id} value={r.id}>{r.icon} {r.label}</option>)}
+            </select>
+            {taskModal.recurrence&&taskModal.recurrence!=='none'&&<div style={{fontSize:12,color:'var(--mut)',marginTop:4,fontStyle:'italic'}}>Cuando la marqués como hecha, se crea automáticamente la siguiente ✨</div>}
+          </div>
+          <div className="modal-fld">
+            <label className="modal-fld-l">Tags (estilo Notion)</label>
+            <div className="tag-input-wrap">
+              {taskModal.tags.map(tg=><span key={tg} className="tag-chip">#{tg}<button className="tag-chip-x" onClick={()=>rmTagFromTask(tg)}>×</button></span>)}
+              <input placeholder={taskModal.tags.length===0?'Escribí un tag y Enter...':'+ tag'} value={tagDraft} onChange={e=>setTagDraft(e.target.value)}
+                onKeyDown={e=>{
+                  if(e.key==='Enter'||e.key===','){e.preventDefault();addTagToTask(tagDraft)}
+                  else if(e.key==='Backspace'&&tagDraft===''&&taskModal.tags.length>0){rmTagFromTask(taskModal.tags[taskModal.tags.length-1])}
+                }}/>
+            </div>
+            {tagSuggestions.length>0&&<div className="tag-suggest">
+              {tagSuggestions.map(tg=><span key={tg} className="tag-suggest-chip" onClick={()=>addTagToTask(tg)}>#{tg}</span>)}
+            </div>}
+          </div>
+          <div className="modal-fld">
+            <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:4}}>
+              <label className="modal-fld-l" style={{margin:0}}>Subtareas</label>
+              <button className="btn btn-s" onClick={addSubtask} style={{fontSize:12,padding:'4px 10px'}}>+ subtarea</button>
+            </div>
+            {taskModal.subtasks.length===0&&<div style={{fontSize:12,color:'var(--mut)',fontStyle:'italic',padding:'4px 0'}}>Dividí la tarea en pasos chiquitos ✨</div>}
+            {taskModal.subtasks.map(s=>(
+              <div key={s.id} className="subtask-row">
+                <div className={`todo-check${s.done?' on':''}`} onClick={()=>updSubtask(s.id,{done:!s.done})}>{s.done?'✓':''}</div>
+                <input type="text" placeholder="Subtarea..." value={s.text} onChange={e=>updSubtask(s.id,{text:e.target.value})} style={{textDecoration:s.done?'line-through':'none',opacity:s.done?.5:1}}/>
+                <button onClick={()=>delSubtask(s.id)} style={{background:'none',border:'none',cursor:'pointer',color:'var(--mut)',fontSize:16}}>×</button>
+              </div>
+            ))}
+          </div>
+          <div style={{display:'flex',gap:8,marginTop:14,justifyContent:'space-between',alignItems:'center'}}>
+            {!taskModal._isNew?<button className="btn btn-s" onClick={()=>{if(confirm('¿Borrar esta tarea?'))delTask(taskModal.id)}} style={{color:'var(--rose)',borderColor:'var(--rose)'}}>🗑 Borrar</button>:<span/>}
+            <div style={{display:'flex',gap:8}}>
+              <button className="btn btn-s" onClick={closeTaskModal}>Cancelar</button>
+              <button className="btn btn-p" onClick={saveTask} disabled={!taskModal.title.trim()} style={{opacity:taskModal.title.trim()?1:.5}}>{taskModal._isNew?'Crear':'Guardar'}</button>
+            </div>
+          </div>
+        </div>
+      </div>}
+
+      {showTmpl&&<div className="modal-bg" onClick={()=>setShowTmpl(false)}>
+        <div className="modal-card" onClick={e=>e.stopPropagation()}>
+          <div className="modal-hd">
+            <div>
+              <div className="vt" style={{fontSize:12,color:'var(--mut)',letterSpacing:2}}>elegí un template</div>
+              <div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:'var(--txt)',lineHeight:1.1,marginTop:2}}>Templates <em style={{color:'var(--pink)'}}>rápidos</em> 📥</div>
+            </div>
+            <button className="modal-x" onClick={()=>setShowTmpl(false)}>×</button>
+          </div>
+          <div style={{fontSize:13,color:'var(--mut)',marginBottom:12,fontStyle:'italic'}}>Cada template ya viene con subtareas predefinidas. Después podés ajustar todo.</div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:8}}>
+            {TASK_TEMPLATES.map(tmpl=>(
+              <div key={tmpl.id} className="tmpl-card" onClick={()=>createFromTemplate(tmpl)}>
+                <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:6}}>
+                  <span style={{fontSize:22}}>{tmpl.icon}</span>
+                  <div className="tmpl-card-t">{tmpl.label}</div>
+                </div>
+                <div className="tmpl-card-s">{tmpl.data.subtaskTexts.length} subtareas · {PRIORITIES.find(p=>p.id===tmpl.data.priority)?.label}</div>
+                <div style={{marginTop:6,fontSize:12,color:'var(--mut)',fontStyle:'italic',lineHeight:1.4}}>{tmpl.data.subtaskTexts.slice(0,2).join(' · ')}{tmpl.data.subtaskTexts.length>2?'...':''}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>}
 
       <div className="music-float">
         <div className={`vinyl${playing?' spin':''}`}/>
