@@ -4,18 +4,25 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Mi Agenda Universitaria</title>
+<meta name="theme-color" content="#26384E"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Mi Agenda"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="./icons/icon-192.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=VT323&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#FFF6F0;--card:#FFFAF8;--card2:#FFF0F3;--txt:#3A2030;--txt2:#5A3848;--mut:#7A5868;--pink:#FF9BB5;--pinkL:#FFD4E0;--pinkS:#FFF0F4;--lav:#C4A0E8;--lavL:#E8D4FF;--lavS:#F3EDFF;--gold:#D4A040;--goldS:#FFF4D8;--sage:#5A9A70;--sageS:#EDFAF2;--rose:#D0506A;--bdr:#E8C8D0;--glass:rgba(255,255,255,.55);--glassBdr:rgba(255,200,220,.4);--glassSh:0 4px 20px rgba(200,120,160,.12);--evtBg:rgba(255,255,255,.85);--evtTxt:inherit;--waterOn:#D4EEFF;--waterOnBdr:#6090C0;--paperBg:#f5ede0;--paperTxt:#2d1c10;--paperMut:#8a6a50;--paperMut2:#6a4a30;--paperBtn:#e0d0b8;--paperBtnBdr:rgba(180,140,90,.35);--paperBtnTxt:#3a2818;--paperLine:rgba(180,140,90,.2);--paperLine2:#c9a882}
+:root{--bg:#F7F2E8;--card:#FFFCF5;--card2:#F0E9DC;--txt:#2F2B2A;--txt2:#514A46;--mut:#7A716B;--pink:#8E4B62;--pinkL:#E8CBD3;--pinkS:#F8ECEF;--lav:#5F628A;--lavL:#D8DAEA;--lavS:#F0F1F8;--gold:#A77A2E;--goldS:#F8F0DA;--sage:#4F8065;--sageS:#EAF3ED;--rose:#B64A5F;--bdr:#DDD2C2;--glass:rgba(255,252,245,.78);--glassBdr:rgba(120,100,85,.2);--glassSh:0 4px 20px rgba(70,50,35,.1);--evtBg:rgba(255,252,245,.92);--evtTxt:inherit;--waterOn:#D9EAF2;--waterOnBdr:#527E95;--paperBg:#f5ede0;--paperTxt:#2d1c10;--paperMut:#8a6a50;--paperMut2:#6a4a30;--paperBtn:#e0d0b8;--paperBtnBdr:rgba(180,140,90,.35);--paperBtnTxt:#3a2818;--paperLine:rgba(180,140,90,.2);--paperLine2:#c9a882}
 .dk{--bg:#12081A;--card:#1C1028;--card2:#241432;--txt:#F0E4F8;--txt2:#D0B8E0;--mut:#A888B8;--bdr:#3A2050;--pinkS:#2A1430;--lavL:#201438;--lavS:#1C1030;--goldS:#2A2018;--sageS:#142018;--glass:rgba(30,16,40,.7);--glassBdr:rgba(155,111,196,.3);--glassSh:0 4px 20px rgba(100,50,140,.2);--evtBg:rgba(28,16,40,.9);--evtTxt:#E0D0F0;--waterOn:#1a3040;--waterOnBdr:#4080A0;--paperBg:#1C1028;--paperTxt:#F0E4F8;--paperMut:#A888B8;--paperMut2:#9878A8;--paperBtn:rgba(60,30,80,.6);--paperBtnBdr:rgba(155,111,196,.3);--paperBtnTxt:#D0B8E0;--paperLine:rgba(155,111,196,.2);--paperLine2:rgba(155,111,196,.4)}
-html,body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+html,body{font-family:'Inter',sans-serif;background-color:var(--bg);background-image:linear-gradient(rgba(82,112,150,.075) 1px,transparent 1px),linear-gradient(90deg,transparent 58px,rgba(164,75,88,.12) 58px,rgba(164,75,88,.12) 60px,transparent 60px);background-size:100% 28px,100% 100%;background-attachment:fixed;color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
-.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 2px 16px rgba(0,0,0,.05);transition:background .3s,box-shadow .3s}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:16px;box-shadow:0 3px 12px rgba(65,48,35,.06);transition:background .3s,box-shadow .3s}
 .sec-t{font-family:'DM Serif Display',serif;font-size:20px;color:var(--txt);margin-bottom:4px}
 .sec-t em{font-style:italic;color:var(--pink)}
 .sec-s{font-size:12px;color:var(--mut);margin-bottom:12px}
@@ -36,21 +43,26 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .nav-pill.on{border-color:var(--pink);color:var(--pink);box-shadow:0 4px 20px rgba(255,155,181,.2),inset 0 0 12px rgba(255,155,181,.06)}
 .nav-pill.on::after{content:'';position:absolute;top:2px;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,155,181,.6),transparent)}
 .nav-right{position:fixed;top:10px;right:16px;z-index:101;display:flex;gap:6px;align-items:center}
-@media(max-width:640px){.nav-wrap{display:none}.nav-right{display:none}}
+@media(max-width:900px){.nav-wrap{display:none}.nav-right{display:none}}
 .ham-btn{display:none;position:fixed;top:12px;right:14px;z-index:200;width:40px;height:40px;border-radius:14px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glassBdr);box-shadow:var(--glassSh);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
 .ham-btn span{display:block;width:18px;height:2px;background:var(--txt);border-radius:2px;transition:.2s}
 .ham-btn.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
 .ham-btn.open span:nth-child(2){opacity:0}
 .ham-btn.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
-@media(max-width:640px){.ham-btn{display:flex}}
-.mob-menu{display:none;position:fixed;inset:0;z-index:190;background:var(--glass);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.mob-menu.open{display:flex}
-.mob-pill{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glassBdr);border-radius:28px;padding:12px 36px;font-size:16px;font-weight:600;color:var(--txt);cursor:pointer;transition:.2s;box-shadow:var(--glassSh);min-width:200px;text-align:center}
+@media(max-width:900px){.ham-btn{display:flex}}
+.more-wrap{position:relative}.more-menu{position:absolute;top:calc(100% + 8px);right:0;width:210px;background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:7px;box-shadow:0 12px 28px rgba(45,32,24,.18);display:flex;flex-direction:column;gap:4px}.more-item{border:none;background:transparent;border-radius:8px;padding:9px 10px;text-align:left;color:var(--txt);font:600 13px 'Inter',sans-serif;cursor:pointer}.more-item:hover,.more-item.on{background:var(--pinkS);color:var(--pink)}
+@media(min-width:901px) and (max-width:1200px){.nav-wrap{padding-left:175px;padding-right:255px;gap:4px}.nav-pill{padding:7px 10px;font-size:12px}.nav-right .user-bar .logout-label{display:none}}
+.mob-menu{display:flex;position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);z-index:190;background:rgba(255,252,245,.97);backdrop-filter:blur(24px);border-left:1px solid var(--bdr);box-shadow:-18px 0 40px rgba(45,32,24,.18);flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;transform:translateX(110%);transition:transform .28s ease;pointer-events:none;overflow-y:auto;padding:72px 18px 28px}
+.dk .mob-menu{background:rgba(24,14,34,.98)}
+.mob-menu.open{transform:translateX(0);pointer-events:auto}
+.mob-pill{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;color:var(--txt);cursor:pointer;transition:.2s;box-shadow:none;min-width:0;width:100%;text-align:left}
 .mob-pill.on{border-color:var(--pink);color:var(--pink);box-shadow:0 4px 24px rgba(255,155,181,.25)}
-.mob-extras{display:flex;gap:8px;margin-top:10px}
-.hero-sky{height:380px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.mob-extras{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.hero-sky{height:330px;position:relative;overflow:hidden;display:flex;align-items:flex-end;background:#25243F!important;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(35,30,55,.16)}
+.hero-sky::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:28px 28px;z-index:1;pointer-events:none}
+.hero-sky::after{content:'FACULTAD · APUNTES · ORGANIZACIÓN';position:absolute;right:34px;top:78px;border:2px solid rgba(232,203,211,.72);color:#F0D9E0;padding:7px 12px;border-radius:4px;font-family:'VT323',monospace;letter-spacing:2px;font-size:14px;transform:rotate(-3deg);opacity:.72;z-index:3}
 @media(max-width:480px){.hero-sky{height:300px}}
-.hero-fade{position:absolute;bottom:0;left:0;right:0;height:130px;background:linear-gradient(0deg,var(--bg),transparent);pointer-events:none;z-index:5}
+.hero-fade{display:none}
 .h-star{position:absolute;border-radius:50%;background:#fff}
 @keyframes twA{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
 @keyframes twB{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.15;transform:scale(.7)}}
@@ -65,7 +77,7 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 @keyframes moonF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .hero-moon{position:absolute;top:50px;right:50px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0e8,#f0d0b0,#e0b890);box-shadow:0 0 40px rgba(255,200,160,.4),0 0 80px rgba(255,180,140,.15);animation:moonF 8s ease-in-out infinite;z-index:2}
 @media(max-width:480px){.hero-moon{width:30px;height:30px;top:55px;right:20px}}
-.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(20,10,30,.55);backdrop-filter:blur(12px);border:1px solid rgba(200,160,220,.3);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;color:#F0E0F8;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(20,18,42,.55);backdrop-filter:blur(12px);border:1px solid rgba(232,203,211,.3);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;color:#F5ECF2;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .pom-ring-bg{fill:none;stroke:var(--bdr);stroke-width:6}
 .pom-ring-fg{fill:none;stroke:var(--pink);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
 .focus-bg{position:fixed;inset:0;background:linear-gradient(160deg,#0c0814,#12091e,#1a0e2a,#0e0a1c);z-index:200}
@@ -103,8 +115,9 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .login-card{background:#f5ede0;border-radius:20px;padding:36px 32px;box-shadow:0 14px 50px rgba(0,0,0,.4);max-width:360px;width:100%}
 .g-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #ddd;border-radius:12px;padding:10px 24px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:#333;cursor:pointer;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .g-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.12)}
-.user-bar{display:flex;align-items:center;gap:8px;padding:4px 12px;border-radius:20px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glassBdr);font-size:12px;color:var(--txt);cursor:pointer}
+.user-bar{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:20px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glassBdr);font-size:12px;color:var(--txt);cursor:pointer}
 .user-bar img{width:24px;height:24px;border-radius:50%}
+.logout-mark{font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:700;line-height:1;color:var(--txt2)}
 .kb-grid{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px}
 .kb-col{flex:0 0 280px;min-width:280px;scroll-snap-align:start;background:var(--card);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--bdr)}
 @media(min-width:760px){.kb-col{flex:1 1 200px;min-width:200px}}
@@ -207,10 +220,313 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .progress-bar-fill{height:100%;border-radius:3px;transition:width .4s}
 .notif-banner{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);cursor:pointer;padding:4px 10px;border-radius:10px;background:var(--card2);border:1px dashed var(--bdr);font-family:'VT323',monospace;letter-spacing:1px}
 .notif-banner:hover{border-color:var(--pink);color:var(--pink)}
+.custom-sub-grid{display:grid;grid-template-columns:64px minmax(180px,2fr) 90px minmax(150px,1fr) auto;gap:8px;align-items:end}
+.custom-class-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end}
+.grade-edit-grid{display:grid;grid-template-columns:minmax(120px,1fr) minmax(120px,1.5fr) 70px 70px auto;gap:6px;align-items:center;margin-bottom:7px}
+.journey{position:relative;padding-left:34px;margin:18px 0 30px}
+.journey::before{content:'';position:absolute;left:12px;top:10px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(var(--pink),var(--lav),var(--sage))}
+.journey-year{position:relative;margin-bottom:16px}
+.journey-dot{position:absolute;left:-30px;top:18px;width:20px;height:20px;border-radius:50%;background:var(--card);border:4px solid var(--pink);box-shadow:0 0 0 4px var(--bg)}
+.journey-subject{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--bdr)}
+.journey-subject input{flex:1;border:none;background:transparent;outline:none;color:var(--txt);font:13px 'Inter',sans-serif;min-width:0}
+.cork-board{background-color:#b97843;background-image:radial-gradient(circle at 20% 30%,rgba(255,226,183,.24) 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(90,43,18,.18) 0 1px,transparent 2px),radial-gradient(circle at 42% 78%,rgba(255,235,202,.18) 0 1.5px,transparent 2.5px),linear-gradient(115deg,rgba(255,255,255,.04),rgba(75,34,13,.08));background-size:17px 19px,23px 21px,29px 31px,100% 100%;border:10px solid #714124;border-radius:18px;padding:22px;box-shadow:inset 0 0 28px rgba(70,30,10,.28),0 10px 30px rgba(50,20,8,.2);position:relative;overflow:hidden}
+.cork-board::before{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,218,170,.2)}
+.cork-head{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:2;margin-bottom:14px;flex-wrap:wrap}
+.cork-title{font-family:'DM Serif Display',serif;font-size:22px;color:#fff8ec;text-shadow:0 2px 3px rgba(65,28,8,.45)}
+.sticky-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;position:relative;z-index:2;margin-bottom:18px}
+.cork-sticky{min-height:150px;padding:25px 14px 14px;box-shadow:0 7px 14px rgba(65,28,8,.28);position:relative;transform:rotate(var(--rot));transition:transform .2s}
+.cork-sticky:hover{transform:rotate(0deg) translateY(-2px)}
+.cork-pin{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb4c6,#b73b5b 60%,#77223b);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.cork-sticky textarea{width:100%;min-height:100px;resize:vertical;border:none;outline:none;background:transparent;color:#3b2a24;font-family:'Playfair Display',serif;font-size:15px;line-height:1.5}
+.draw-card{position:relative;z-index:2;background:rgba(255,249,238,.94);border-radius:14px;padding:12px;box-shadow:0 8px 20px rgba(65,28,8,.3)}
+.draw-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.draw-color{width:26px;height:26px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.draw-color.on{border-color:#fff;box-shadow:0 0 0 2px #3d2a24}
+.draw-canvas{width:100%;height:440px;display:block;border:1px dashed rgba(91,55,35,.35);border-radius:10px;background:rgba(255,255,255,.28);touch-action:none;cursor:crosshair}
+.postit-preview{height:72px;border:1px dashed rgba(70,45,30,.22);border-radius:8px;margin-top:8px;background:rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;color:#755c50;font-size:12px;font-style:italic}
+.note-modal-card{max-width:920px!important;width:min(94vw,920px);max-height:92vh;overflow-y:auto}
+.notebook-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:24px}
+.notebook-cover{min-height:180px;border-radius:10px 18px 18px 10px;padding:20px 18px 16px 28px;color:#fff;position:relative;cursor:pointer;box-shadow:inset 10px 0 0 rgba(0,0,0,.12),0 8px 18px rgba(55,40,30,.16);transition:.2s;overflow:hidden}
+.notebook-cover:hover{transform:translateY(-3px)}
+.notebook-cover::before{content:'';position:absolute;left:14px;top:0;bottom:0;border-left:2px dashed rgba(255,255,255,.28)}
+.notebook-editor{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:start}
+.page-list{position:sticky;top:68px;background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:12px}
+.page-list-item{display:flex;align-items:center;gap:6px;padding:8px;border-radius:8px;cursor:pointer;color:var(--txt2);font-size:13px}
+.page-list-item.on{background:var(--pinkS);color:var(--pink);font-weight:700}
+.notebook-paper{background-color:#fffdf7;background-image:linear-gradient(rgba(80,115,160,.11) 1px,transparent 1px),linear-gradient(90deg,transparent 46px,rgba(185,80,90,.14) 46px,rgba(185,80,90,.14) 48px,transparent 48px);background-size:100% 27px,100% 100%;border:1px solid #ded4c5;border-radius:8px;padding:22px 22px 24px 62px;box-shadow:0 7px 20px rgba(65,48,35,.1);min-height:320px}
+.notebook-paper textarea{width:100%;min-height:210px;border:none;outline:none;background:transparent;resize:vertical;color:#2f2b2a;font:15px/27px 'Inter',sans-serif}
+.library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:20px}
+.resource-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:14px;box-shadow:0 3px 10px rgba(60,45,30,.06);display:flex;flex-direction:column;gap:8px}
+.library-add-grid{display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.5fr) minmax(140px,1fr) auto;gap:8px;align-items:end}
+.widget-toggle{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bdr)}
+.widget-switch{width:44px;height:24px;border-radius:14px;background:var(--bdr);border:none;position:relative;cursor:pointer;transition:.2s;flex-shrink:0}
+.widget-switch::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;left:3px;top:3px;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:.2s}
+.widget-switch.on{background:var(--sage)}.widget-switch.on::after{left:23px}
+.save-indicator{position:fixed;top:12px;left:14px;z-index:205;display:flex;align-items:center;gap:6px;background:rgba(255,252,245,.92);backdrop-filter:blur(12px);border:1px solid var(--bdr);border-radius:18px;padding:7px 11px;font-size:12px;font-weight:600;color:var(--txt2);box-shadow:0 3px 12px rgba(50,35,25,.12)}
+.save-indicator.saving{color:var(--gold)}.save-indicator.error{color:var(--rose);border-color:var(--rose)}.save-indicator.preview{color:var(--gold);border-color:var(--gold)}
+.academic-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 12px}
+.academic-main-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:16px;box-shadow:0 3px 12px rgba(65,48,35,.06);min-height:150px;display:flex;flex-direction:column}
+.home-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:20px 0 10px}
+.home-section-head h2{font-family:'DM Serif Display',serif;font-size:24px;color:var(--txt);margin:0}.home-section-head h2 em{color:var(--pink);font-weight:400}.home-section-head span{font-size:12px;color:var(--mut)}
+.today-calendar-wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;margin-bottom:16px}
+.tearoff{position:relative;background:#fffdf7;border:1px solid var(--bdr);border-radius:12px;box-shadow:0 5px 16px rgba(65,48,35,.09);overflow:hidden;text-align:center;min-height:244px}
+.tearoff-rings{height:22px;display:flex;align-items:center;justify-content:space-around;padding:0 20px;background:var(--pinkS);border-bottom:1px dashed var(--pinkL)}
+.tearoff-rings i{width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--bdr);box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+.tearoff-month{padding-top:16px;color:var(--pink);font:700 12px 'JetBrains Mono',monospace;letter-spacing:3px;text-transform:uppercase}
+.tearoff-number{font-family:'DM Serif Display',serif;font-size:88px;line-height:.95;color:var(--txt);margin:4px 0}
+.tearoff-weekday{font-family:'DM Serif Display',serif;font-size:21px;color:var(--txt2);font-style:italic;text-transform:capitalize}
+.tearoff-year{margin-top:7px;color:var(--mut);font:600 11px 'JetBrains Mono',monospace;letter-spacing:2px}
+.today-agenda{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:16px;box-shadow:0 3px 12px rgba(65,48,35,.06);min-height:244px}
+.today-agenda-list{display:grid;gap:8px;margin-top:12px}
+.today-agenda-item{display:flex;align-items:center;gap:10px;border:1px solid var(--bdr);border-radius:10px;padding:10px;background:rgba(255,253,247,.72);min-width:0}
+.today-agenda-time{width:78px;flex-shrink:0;color:var(--txt2);font:600 11px 'JetBrains Mono',monospace}.today-agenda-copy{min-width:0;flex:1}.today-agenda-copy b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--txt)}.today-agenda-copy span{display:block;margin-top:2px;font-size:11px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-month-calendar{margin-bottom:18px;background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:14px;box-shadow:0 3px 12px rgba(65,48,35,.06)}
+@media(max-width:620px){.academic-summary{grid-template-columns:1fr}.today-calendar-wrap{grid-template-columns:1fr}.tearoff{min-height:225px}.tearoff-number{font-size:76px}.home-section-head{align-items:start;flex-direction:column;gap:2px}}
+@media(max-width:760px){.notebook-editor{grid-template-columns:1fr}.page-list{position:static}.notebook-paper{padding-left:50px}.library-add-grid{grid-template-columns:1fr 1fr}.library-add-grid>button{grid-column:1/-1}}
+@media(max-width:480px){.library-add-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.cork-board{padding:14px;border-width:7px}.draw-canvas{height:360px}.sticky-grid{grid-template-columns:1fr}.journey{padding-left:30px}}
+@media(max-width:700px){.custom-sub-grid,.custom-class-grid{grid-template-columns:1fr 1fr}.custom-sub-grid>button,.custom-class-grid>button{grid-column:1/-1}.custom-sub-grid>button,.custom-class-grid>button{width:100%}}
+@media(max-width:600px){.grade-edit-grid{grid-template-columns:1fr 1fr}.grade-edit-grid>div{grid-column:1/-1}.grade-edit-grid>button{grid-column:1/-1;width:100%}}
+@media(max-width:430px){.custom-sub-grid,.custom-class-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.kb-arrow{width:30px;height:30px}.modal-card{padding:14px}.month-cell{min-height:62px;font-size:11px;padding:3px}.month-num{font-size:12px}.month-task{font-size:10px;padding:0 3px}}
 @media(min-width:900px){.scroll-wrap{max-width:920px}}
 .modal-card{padding:18px;max-width:540px}
 @media(min-width:768px){.modal-card{padding:22px;max-width:580px}}
+
+/* ── Sistema visual · cuaderno universitario ─────────────────────────── */
+:root{
+  --bg:#F3EFE5;--card:#FCF9F1;--card2:#EAE4D8;
+  --txt:#222A37;--txt2:#4A5059;--mut:#78746C;
+  --pink:#865160;--pinkL:#D8BFC5;--pinkS:#F2E7E8;
+  --lav:#3F536D;--lavL:#C8D0D8;--lavS:#E8EDF1;
+  --gold:#A47B39;--goldS:#F2E8D1;
+  --sage:#6C826D;--sageS:#E6EDE5;--rose:#A34750;
+  --bdr:#D8D0C2;--glass:rgba(252,249,241,.94);
+  --glassBdr:rgba(61,72,86,.18);--glassSh:0 3px 12px rgba(47,42,35,.08);
+  --evtBg:rgba(252,249,241,.96);--waterOn:#DDE8EA;--waterOnBdr:#526F78;
+  --paperBg:#F2EBDD;--paperTxt:#272D38;--paperMut:#756F66;
+  --paperMut2:#575D64;--paperBtn:#E4DDCF;--paperBtnBdr:#CFC5B5;
+  --paperBtnTxt:#29313D;--paperLine:rgba(75,104,130,.13);--paperLine2:#A98556
+}
+.dk{
+  --bg:#171C25;--card:#202733;--card2:#29313D;--txt:#EEE9DE;--txt2:#D0C9BC;
+  --mut:#9B978F;--bdr:#3A4654;--pink:#C68B9A;--pinkS:#362A31;--pinkL:#684753;
+  --lav:#A9B8CA;--lavL:#4B5A6C;--lavS:#273341;--gold:#D1AD6B;--goldS:#382F22;
+  --sage:#A1B69F;--sageS:#26342C;--glass:rgba(27,34,45,.94);
+  --glassBdr:rgba(217,224,227,.16);--glassSh:0 3px 14px rgba(0,0,0,.25);
+  --paperBg:#202733;--paperTxt:#EEE9DE;--paperMut:#A9A397;--paperMut2:#CCC3B3;
+  --paperBtn:#303A47;--paperBtnBdr:#455261;--paperBtnTxt:#EEE9DE;
+  --paperLine:rgba(159,181,202,.12);--paperLine2:#8E7858
+}
+html,body{
+  background-color:var(--bg);
+  background-image:linear-gradient(rgba(67,94,119,.09) 1px,transparent 1px),linear-gradient(90deg,transparent 70px,rgba(134,81,96,.17) 70px,rgba(134,81,96,.17) 72px,transparent 72px);
+  background-size:100% 30px,100% 100%;
+  font-family:'IBM Plex Sans',sans-serif
+}
+.grain{opacity:.025}
+.vt{font-family:'IBM Plex Mono',monospace!important;font-size:9px;line-height:1.35;font-weight:600;letter-spacing:1.45px;text-transform:uppercase}
+body,button,input,select,textarea,.btn,.inp,.nav-pill,.mob-pill,.more-item,.user-bar{font-family:'IBM Plex Sans',sans-serif!important}
+[style*="DM Serif Display"],[style*="Playfair Display"],.sec-t,.home-section-head h2,.tearoff-number,.tearoff-weekday,.kb-stat-n{font-family:'Libre Baskerville',serif!important}
+.sec-t,.home-section-head h2{letter-spacing:-.45px}
+.sec-t{font-size:22px}.sec-s{font-size:13px;line-height:1.45}
+.card,.academic-main-card,.today-agenda,.home-month-calendar,.resource-card,.page-list{
+  background-color:var(--card);border:1px solid var(--bdr);border-radius:9px;
+  box-shadow:0 4px 14px rgba(50,44,34,.055)
+}
+.card:hover,.resource-card:hover{box-shadow:0 6px 18px rgba(50,44,34,.075)}
+.btn{border-radius:7px;letter-spacing:.01em}.btn-p{background:var(--pink);box-shadow:0 3px 0 #643B47;color:#fff}.btn-p:hover{box-shadow:0 4px 0 #643B47}
+.btn-s{background:var(--card);backdrop-filter:none;border-color:var(--bdr)}
+.inp{border:1px solid var(--bdr);border-radius:7px;background:rgba(252,249,241,.76);box-shadow:inset 0 1px 2px rgba(58,47,35,.035)}
+.dk .inp{background:rgba(32,39,51,.8)}
+.inp:focus{border-color:var(--lav);box-shadow:0 0 0 3px var(--lavS)}
+
+.nav-wrap{top:8px;padding:0 16px;gap:5px}
+.nav-wrap.scrolled{top:0;padding-top:8px;padding-bottom:8px;background:var(--glass);backdrop-filter:blur(12px);box-shadow:0 2px 0 rgba(46,56,69,.08)}
+.nav-pill{
+  background:var(--card);backdrop-filter:none;border:1px solid var(--bdr);border-radius:8px 8px 4px 4px;
+  padding:8px 14px;box-shadow:0 2px 5px rgba(45,39,32,.06);color:var(--txt2)
+}
+.nav-pill::before,.nav-pill.on::after{display:none}.nav-pill:hover{border-color:var(--lav);color:var(--lav)}
+.nav-pill.on{background:var(--lav);border-color:var(--lav);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.nav-right{top:8px}.nav-right .nav-pill{border-radius:8px}.user-bar{border-radius:8px;background:var(--card);backdrop-filter:none}
+.save-indicator{top:10px;border-radius:7px;background:var(--card);backdrop-filter:none;border-left:4px solid var(--sage);box-shadow:0 2px 8px rgba(45,39,32,.08)}
+.save-indicator.preview{border-color:var(--gold)}
+.ham-btn{border-radius:8px;background:var(--card);backdrop-filter:none}
+.mob-menu{background:var(--card);backdrop-filter:none;border-left:4px solid var(--lav)}
+.dk .mob-menu{background:var(--card)}
+.mob-pill{border-radius:7px;background:transparent}.mob-pill.on{background:var(--lav);border-color:var(--lav);color:#fff;box-shadow:none}
+.more-menu{border-radius:8px}.more-item{border-radius:5px}.more-item:hover,.more-item.on{background:var(--lavS);color:var(--lav)}
+
+.hero-sky{
+  height:340px;background:var(--coverColor,#26384E)!important;border-bottom:8px solid var(--coverAccent,#C1A476);
+  box-shadow:0 10px 22px rgba(32,42,56,.16)
+}
+.hero-sky::before{
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(10,20,32,.18),transparent 18%);
+  background-size:30px 30px,30px 30px,100% 100%
+}
+.hero-sky::after{
+  content:attr(data-cover-label);right:38px;top:76px;
+  border:1px solid rgba(238,228,207,.72);color:#EEE4D1;border-radius:2px;
+  font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:1.8px;
+  transform:rotate(-2deg);opacity:.8
+}
+.h-star{opacity:.45!important}.sakura{filter:saturate(.35) sepia(.25)!important;opacity:.62}.hero-moon{background:#E9DDC4;box-shadow:0 0 0 5px rgba(233,221,196,.12),0 0 34px rgba(233,221,196,.24)}
+.hero-pill{background:rgba(20,31,44,.68);backdrop-filter:none;border-color:rgba(237,227,207,.3);color:#F4EEDF;box-shadow:none;border-radius:6px}
+
+.scroll-wrap{max-width:980px}.home-section-head{padding-bottom:7px;border-bottom:1px solid var(--bdr);margin-top:24px}.home-section-head h2{font-size:25px}.home-section-head span{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.academic-main-card{position:relative;overflow:hidden;border-top-width:3px!important;min-height:158px}.academic-main-card::after{content:'';position:absolute;left:0;right:0;bottom:30px;border-bottom:1px solid rgba(67,94,119,.08);box-shadow:0 30px 0 rgba(67,94,119,.08);pointer-events:none}
+.sticker-badge{background:var(--goldS);border-radius:6px;border-color:#D9C49C;color:#815D24}
+.streak-flame{border-radius:6px!important}
+.tearoff{border-radius:8px;background:var(--card);box-shadow:0 5px 0 #D4CBBC,0 9px 16px rgba(50,44,34,.07)}
+.tearoff-rings{background:var(--lavS);border-color:var(--lavL)}.tearoff-rings i{background:#9A958C;border-color:#77736C;box-shadow:inset 0 0 0 2px var(--card)}
+.tearoff-month{color:var(--pink)}.tearoff-number{color:var(--txt)}
+.today-agenda-item{border-radius:6px;background:rgba(255,255,255,.3)}
+.home-month-calendar{padding:13px}.month-nav-btn{border-radius:5px}.month-grid{gap:1px;background:var(--bdr);border:1px solid var(--bdr);border-radius:6px;overflow:hidden}.month-dh{background:var(--lav);color:#fff}.month-cell{border-radius:0}.month-cell.today{background:var(--goldS);box-shadow:inset 0 0 0 2px var(--gold)}.month-cell.today .month-num{color:#76531E}.month-cell.free{background:var(--sageS)}
+.note-card{border-radius:4px;box-shadow:1px 4px 9px rgba(56,45,31,.12)}
+.mood-btn,.water-drop,.habit-check{border-radius:7px}.mood-btn.on{border-color:var(--pink);background:var(--pinkS);box-shadow:0 2px 0 var(--pinkL)}
+.todo-check{border-radius:3px}.todo-check.on{background:var(--lav);border-color:var(--lav)}
+.habit-check.on,.kb-sub-bar-fill{background:var(--sage)}
+.free-day{background:var(--sageS);border-color:var(--sage);border-radius:8px}
+.alert-card{background:#F5E4E2;border:1px solid #D6A7A5;border-left:4px solid var(--rose);border-radius:8px}.dk .alert-card{background:#35272B;border-color:#73464D}
+
+.kb-col{border-radius:8px;background:rgba(252,249,241,.72)}.kb-card{border-radius:5px;background:var(--card);box-shadow:0 2px 5px rgba(52,45,35,.05)}.kb-cnt,.kb-chip,.kb-arrow,.kb-prio-pill{border-radius:5px}.kb-chip-tag,.kb-chip-date,.kb-cnt,.kb-stat-l{font-family:'IBM Plex Mono',monospace;letter-spacing:.15px}.kb-col.drop-on{background:var(--lavS);border-color:var(--lav)}
+.pl-hdr-cell{background:var(--lav);color:#fff}.kb-event-pl{border-radius:4px}.kb-day-chip{border-radius:3px;font-family:'IBM Plex Sans',sans-serif;letter-spacing:0}
+.modal-card{border-radius:10px;border-top:5px solid var(--lav)}
+.cork-board{background-color:#AD7C52;border-color:#574333;border-radius:9px;box-shadow:inset 0 0 24px rgba(64,40,24,.25),0 8px 20px rgba(50,38,28,.12)}
+.cork-sticky{box-shadow:2px 5px 10px rgba(64,40,24,.22)}.draw-card{border-radius:6px}
+.notebook-cover{border-radius:4px 12px 12px 4px;box-shadow:inset 10px 0 0 rgba(0,0,0,.15),2px 7px 12px rgba(55,45,35,.13)}
+.notebook-paper{border-radius:4px}.resource-card{border-top:3px solid var(--lav)}
+.widget-switch{border-radius:4px}.widget-switch::after{border-radius:3px}.widget-switch.on{background:var(--sage)}
+.music-float{background:#222C3A;border:1px solid #3B4A5E;border-radius:8px;box-shadow:0 6px 18px rgba(20,25,34,.24)}
+
+/* Retazos de hoja: resúmenes del Inicio, no superficies de trabajo */
+.academic-main-card,.today-agenda{
+  isolation:isolate;border:0!important;border-radius:0!important;
+  background-color:var(--card);
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 28px,rgba(65,91,116,.09) 29px,transparent 30px);
+  clip-path:polygon(0 7px,3% 4px,7% 7px,12% 3px,18% 6px,24% 2px,31% 6px,38% 3px,45% 7px,52% 3px,59% 6px,66% 2px,73% 6px,81% 3px,88% 7px,94% 3px,100% 6px,99.4% 96%,94% 98%,88% 96%,82% 99%,75% 96%,68% 98%,61% 95%,54% 98%,47% 96%,40% 99%,33% 96%,26% 98%,18% 95%,11% 98%,5% 96%,.5% 99%);
+  filter:drop-shadow(1px 5px 5px rgba(48,41,32,.11));box-shadow:none;
+  padding:22px 19px 24px
+}
+.academic-main-card:nth-child(1){transform:rotate(-.16deg)}.academic-main-card:nth-child(2){transform:rotate(.13deg)}
+.academic-main-card::before,.today-agenda::before{
+  content:'';position:absolute;z-index:3;top:1px;left:50%;width:70px;height:17px;
+  transform:translateX(-50%) rotate(-1.5deg);background:rgba(198,170,119,.48);
+  border-left:1px dashed rgba(117,89,49,.2);border-right:1px dashed rgba(117,89,49,.2);
+  box-shadow:0 1px 2px rgba(70,52,32,.08);pointer-events:none
+}
+.academic-main-card:nth-child(2)::before{transform:translateX(-50%) rotate(1.2deg);background:rgba(154,169,151,.48)}
+.academic-main-card::after{z-index:-1;left:0;right:0;bottom:34px;border-color:rgba(65,91,116,.08);box-shadow:0 30px 0 rgba(65,91,116,.08)}
+.academic-main-card>*{position:relative;z-index:1}
+.today-agenda{position:relative;overflow:hidden;transform:rotate(.08deg);min-height:248px}
+.today-agenda::after{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:47px;border-left:1px solid rgba(134,81,96,.13);pointer-events:none}
+.today-agenda>*{position:relative;z-index:1}
+.today-agenda-item{background:rgba(252,249,241,.72);border-radius:2px;border-top:0;border-right:0;border-bottom:1px dashed var(--bdr)}
+.tearoff{
+  border:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% 96%,95% 98%,89% 96%,83% 99%,76% 96%,70% 98%,63% 95%,56% 98%,49% 96%,42% 99%,35% 96%,28% 98%,21% 95%,14% 98%,7% 96%,0 99%);
+  filter:drop-shadow(1px 5px 5px rgba(48,41,32,.12));box-shadow:none
+}
+.dk .academic-main-card,.dk .today-agenda{background-color:var(--card);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 28px,rgba(169,184,202,.08) 29px,transparent 30px)}
+.dk .today-agenda-item{background:rgba(32,39,51,.72)}
+
+/* El mismo escritorio de estudio en todas las vistas */
+html,body{overflow-x:clip}
+.card,.resource-card,.kb-col,.page-list,.home-month-calendar{
+  border-radius:0;
+  background-color:var(--card)!important;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,rgba(65,91,116,.075) 30px)!important;
+  clip-path:polygon(0 4px,5% 2px,11% 4px,18% 1px,25% 4px,33% 2px,41% 4px,49% 1px,57% 4px,65% 2px,73% 4px,81% 1px,89% 4px,95% 2px,100% 4px,99.7% 97%,94% 99%,88% 97%,82% 99%,75% 97%,68% 99%,61% 97%,54% 99%,47% 97%,40% 99%,33% 97%,26% 99%,19% 97%,12% 99%,6% 97%,.3% 99%);
+  box-shadow:none;filter:drop-shadow(1px 4px 4px rgba(48,41,32,.09));
+  padding-top:19px;padding-bottom:20px
+}
+.card>*:not(.modal-overlay),.resource-card>*,.kb-col>*,.page-list>*,.home-month-calendar>*{position:relative;z-index:1}
+.card::before,.resource-card::before,.page-list::before,.home-month-calendar::before{
+  content:'';position:absolute;top:2px;left:50%;z-index:3;width:58px;height:13px;
+  transform:translateX(-50%) rotate(-1deg);background:rgba(193,164,118,.32);
+  border-left:1px dashed rgba(117,89,49,.14);border-right:1px dashed rgba(117,89,49,.14);pointer-events:none
+}
+.card:nth-of-type(even)::before,.resource-card:nth-of-type(even)::before{transform:translateX(-50%) rotate(1deg);background:rgba(145,164,148,.3)}
+.academic-main-card,.today-agenda{padding-top:22px;padding-bottom:24px}
+.academic-main-card::before,.today-agenda::before{height:17px;width:70px;background:rgba(198,170,119,.48)}
+.home-month-calendar{position:relative;padding:22px 15px 24px}.home-month-calendar::before{background:rgba(101,116,138,.28)}
+
+.kb-grid{gap:13px;padding-top:5px}.kb-col{position:relative;padding:20px 12px 22px;filter:drop-shadow(1px 4px 4px rgba(48,41,32,.08))}
+.kb-col::before{content:'';position:absolute;top:3px;left:18px;width:32px;height:8px;border-top:2px solid var(--bdr);border-bottom:2px solid var(--bdr);transform:rotate(-2deg);opacity:.75}
+.kb-card{
+  border:1px solid var(--bdr);border-radius:0;background-color:var(--card);
+  background-image:linear-gradient(90deg,rgba(134,81,96,.1) 1px,transparent 1px),repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(65,91,116,.07) 25px);
+  background-size:100% 100%,100% 25px;box-shadow:1px 3px 5px rgba(48,41,32,.07)
+}
+.kb-card:hover{box-shadow:1px 5px 8px rgba(48,41,32,.11)}
+.kb-stat{clip-path:polygon(0 3px,12% 1px,25% 3px,38% 1px,51% 3px,64% 1px,77% 3px,90% 1px,100% 3px,100% 97%,88% 99%,74% 97%,60% 99%,46% 97%,32% 99%,17% 97%,0 99%);padding:15px 8px!important}
+.kb-stat::before{display:none}
+.kb-add-col{border-radius:0;background:rgba(252,249,241,.44);border-style:dashed}
+
+.inp{
+  border:0;border-bottom:1px solid var(--bdr);border-left:3px solid rgba(63,83,109,.18);
+  border-radius:1px;background-color:rgba(252,249,241,.68);box-shadow:none;padding-top:10px;padding-bottom:9px
+}
+.dk .inp{background-color:rgba(32,39,51,.68)}
+.inp:focus{border-bottom-color:var(--lav);border-left-color:var(--lav);box-shadow:0 2px 0 var(--lavS)}
+.modal-card{
+  border:0;border-top:8px solid var(--lav);border-radius:2px;
+  background-color:var(--card);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,rgba(65,91,116,.07) 30px);
+  box-shadow:2px 16px 45px rgba(25,31,40,.3)
+}
+.modal-card::before{content:'';display:block;width:78px;height:18px;margin:-28px auto 12px;background:rgba(198,170,119,.56);transform:rotate(-1deg)}
+.modal-fld-l{font-family:'IBM Plex Mono',monospace!important;letter-spacing:1.15px}
+.tmpl-card{border-radius:0;background:var(--card);box-shadow:1px 3px 6px rgba(48,41,32,.07)}
+
+.journey .card{transform:rotate(-.08deg)}.journey>div:nth-child(even) .card{transform:rotate(.1deg)}
+.journey-dot{background:var(--card);box-shadow:0 0 0 4px var(--bg)}
+.resource-card{position:relative;border-top:0;padding:23px 16px 22px}.resource-card::before{background:rgba(101,116,138,.3)}
+.library-add-grid{background:var(--card);padding:14px;border-left:3px solid var(--lav);filter:drop-shadow(1px 3px 4px rgba(48,41,32,.07))}
+.widget-toggle{border-bottom-style:dashed}.widget-switch{border-radius:2px}.widget-switch::after{border-radius:1px}
+.custom-sub-grid,.custom-class-grid,.grade-edit-grid{position:relative}
+.pl-hdr-cell{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:100% 15px}
+.month-nav{padding:2px 3px 11px}.month-grid{filter:drop-shadow(1px 3px 3px rgba(48,41,32,.07))}
+.draw-card{border-radius:1px;background:var(--card)}
+.page-list{position:sticky;padding-top:22px}.page-list::before{background:rgba(101,116,138,.28)}
+.notebook-paper{filter:drop-shadow(1px 5px 5px rgba(48,41,32,.1));box-shadow:none}
+.dk .card,.dk .resource-card,.dk .kb-col,.dk .page-list,.dk .home-month-calendar,.dk .modal-card{
+  background-color:var(--card)!important;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,rgba(169,184,202,.07) 30px)!important;
+  filter:drop-shadow(1px 4px 4px rgba(0,0,0,.2))
+}
+.dk .kb-card{background-color:var(--card);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(169,184,202,.06) 25px)}
+.section-save-status{
+  position:sticky;top:58px;z-index:30;display:flex;align-items:center;gap:10px;margin:2px 0 18px;
+  padding:10px 14px;background:var(--sageS);color:var(--sage);border-left:4px solid var(--sage);
+  font:600 12px 'IBM Plex Sans',sans-serif;box-shadow:1px 4px 9px rgba(48,41,32,.1);
+  clip-path:polygon(0 3px,8% 1px,17% 3px,26% 1px,35% 3px,44% 1px,53% 3px,62% 1px,71% 3px,80% 1px,89% 3px,100% 1px,100% 97%,88% 99%,75% 97%,62% 99%,49% 97%,36% 99%,23% 97%,10% 99%,0 97%)
+}
+.section-save-status::before{content:'✓';display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid currentColor;flex-shrink:0;font-weight:700}
+.section-save-status.saving{background:var(--goldS);color:var(--gold);border-color:var(--gold)}.section-save-status.saving::before{content:'…'}
+.section-save-status.error{background:#F5E4E2;color:var(--rose);border-color:var(--rose)}.section-save-status.error::before{content:'!'}
+.section-save-status.preview{background:var(--goldS);color:var(--gold);border-color:var(--gold)}.section-save-status.preview::before{content:'👀';font-size:12px}
+@media(max-width:900px){.section-save-status{top:62px}}
+.setup-modal{max-width:780px!important}.setup-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:4px 0 18px}.setup-step{height:5px;background:var(--bdr)}.setup-step.on{background:var(--lav)}
+.setup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.setup-row{display:grid;grid-template-columns:110px minmax(150px,1fr) 105px 105px minmax(120px,1fr) auto;gap:7px;align-items:end;padding:9px 0;border-bottom:1px dashed var(--bdr)}
+.setup-subject-row{display:grid;grid-template-columns:72px minmax(160px,1fr) 70px minmax(140px,1fr) auto;gap:7px;align-items:end;padding:9px 0;border-bottom:1px dashed var(--bdr)}
+.setup-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:12px;border-top:1px dashed var(--bdr)}
+.archive-preview-card{max-width:860px!important;max-height:min(88vh,820px);overflow:auto}
+.archive-preview-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 18px}
+.archive-preview-stat{padding:12px 10px;border:1px solid var(--bdr);background:var(--lavS);text-align:center}
+.archive-preview-stat strong{display:block;font-family:'Libre Baskerville',serif;font-size:22px;color:var(--lav)}
+.archive-preview-stat span{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.archive-preview-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}
+.archive-preview-section{border-top:1px dashed var(--bdr);padding-top:12px;margin-top:12px}
+.archive-preview-subject{padding:10px 0;border-bottom:1px dashed var(--bdr)}
+.archive-preview-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--bdr);font-size:12px}
+.archive-empty{padding:16px 10px;text-align:center;color:var(--mut);font-style:italic;font-family:'Libre Baskerville',serif;font-size:12px}
+@media(max-width:720px){.setup-grid{grid-template-columns:1fr}.setup-row,.setup-subject-row{grid-template-columns:1fr 1fr}.setup-row>button,.setup-subject-row>button{grid-column:1/-1}.setup-actions{align-items:stretch;flex-direction:column}.setup-actions>div{display:flex;gap:7px}.setup-actions .btn{flex:1}}
+@media(max-width:720px){.archive-preview-grid{grid-template-columns:1fr}.archive-preview-stats{grid-template-columns:repeat(2,1fr)}}
+
+@media(min-width:901px) and (max-width:1200px){.nav-pill{padding:8px 9px}}
+@media(max-width:900px){.hero-sky{border-bottom-width:6px}}
+@media(max-width:480px){.hero-sky{height:300px}.hero-sky::after{display:none}.save-indicator{font-size:10px;padding:6px 8px}.home-section-head h2{font-size:23px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -231,32 +547,39 @@ firebase.initializeApp({
 });
 const auth=firebase.auth();
 const db=firebase.firestore();
+const storage=firebase.storage();
 const googleProvider=new firebase.auth.GoogleAuthProvider();
+const IS_PREVIEW=new URLSearchParams(window.location.search).get('preview')==='1';
 
 const CL=[
-  {day:'Lunes',idx:1,h:8,m:0,eh:12,em:0,sub:'Matemática 1',type:'',aula:'Aula 1',icon:'📐',clr:'#FF9BB5',bg:'#FFF0F4'},
-  {day:'Lunes',idx:1,h:14,m:0,eh:16,em:0,sub:'Química 1',type:'',aula:'Aula 1',icon:'🧪',clr:'#C4A0E8',bg:'#F3EDFF'},
-  {day:'Martes',idx:2,h:8,m:0,eh:12,em:0,sub:'Intro. Geología',type:'Teorías',aula:'Aula 1',icon:'🪨',clr:'#8BC4A0',bg:'#EDFAF2'},
-  {day:'Miércoles',idx:3,h:8,m:30,eh:10,em:30,sub:'Química 1',type:'',aula:'Aula 5/6',icon:'🧪',clr:'#C4A0E8',bg:'#F3EDFF'},
-  {day:'Miércoles',idx:3,h:12,m:0,eh:16,em:0,sub:'Matemática 1',type:'',aula:'Aula 13',icon:'📐',clr:'#FF9BB5',bg:'#FFF0F4'},
-  {day:'Viernes',idx:5,h:8,m:30,eh:12,em:30,sub:'Intro. Geología',type:'Prácticas',aula:'Aula 1',icon:'🪨',clr:'#8BC4A0',bg:'#EDFAF2'},
+  {day:'Lunes',idx:1,h:8,m:0,eh:12,em:0,sub:'Matemática 1',type:'',aula:'Aula 1',icon:'📐',clr:'#8B5966',bg:'#F2E7E8'},
+  {day:'Lunes',idx:1,h:14,m:0,eh:16,em:0,sub:'Química 1',type:'',aula:'Aula 1',icon:'🧪',clr:'#65748A',bg:'#E8EDF1'},
+  {day:'Martes',idx:2,h:8,m:0,eh:12,em:0,sub:'Intro. Geología',type:'Teorías',aula:'Aula 1',icon:'🪨',clr:'#708574',bg:'#E6EDE5'},
+  {day:'Miércoles',idx:3,h:8,m:30,eh:10,em:30,sub:'Química 1',type:'',aula:'Aula 5/6',icon:'🧪',clr:'#65748A',bg:'#E8EDF1'},
+  {day:'Miércoles',idx:3,h:12,m:0,eh:16,em:0,sub:'Matemática 1',type:'',aula:'Aula 13',icon:'📐',clr:'#8B5966',bg:'#F2E7E8'},
+  {day:'Viernes',idx:5,h:8,m:30,eh:12,em:30,sub:'Intro. Geología',type:'Prácticas',aula:'Aula 1',icon:'🪨',clr:'#708574',bg:'#E6EDE5'},
 ];
 const FREE_DAYS=[4];
 const SUBS=[
-  {name:'Matemática 1',icon:'📐',clr:'#FF9BB5',days:'Lun 08–12 · Mié 12–16',aula:'Aula 1 / Aula 13'},
-  {name:'Química 1',icon:'🧪',clr:'#C4A0E8',days:'Lun 14–16 · Mié 08:30–10:30',aula:'Aula 1 / Aula 5/6'},
-  {name:'Intro. Geología',icon:'🪨',clr:'#8BC4A0',days:'Mar 08–12 (T) · Vie 08:30–12:30 (P)',aula:'Aula 1'},
+  {name:'Matemática 1',icon:'📐',clr:'#8B5966',days:'Lun 08–12 · Mié 12–16',aula:'Aula 1 / Aula 13'},
+  {name:'Química 1',icon:'🧪',clr:'#65748A',days:'Lun 14–16 · Mié 08:30–10:30',aula:'Aula 1 / Aula 5/6'},
+  {name:'Intro. Geología',icon:'🪨',clr:'#708574',days:'Mar 08–12 (T) · Vie 08:30–12:30 (P)',aula:'Aula 1'},
 ];
 const QTS=["Vos podés con todo 💪","Un paso a la vez, siempre avanzás ✨","Hoy es un buen día para aprender algo nuevo 🌱","La constancia vence al talento 🔥","Confiá en tu proceso 🌸","Dale que falta menos 💖","Tu esfuerzo de hoy es tu éxito de mañana 🌟","Sos más capaz de lo que pensás 💎"];
 const MOODS=['😊','😌','😴','😰','🥳','😢','💪','🤯'];
 const HABITS_DEF=['Estudié','Fui a clase','Tomé agua','Hice ejercicio'];
+const PROFILE_DEF={degree:'Licenciatura en Geología',year:'1er año',term:'1er cuatrimestre',yearLabel:'2026',scheduleLabel:'horario Argentina'};
+const COVER_DEF={title:'mi agenda',subtitle:'universitaria',label:'FACULTAD / APUNTES / ORGANIZACIÓN',color:'#26384E',accent:'#C1A476'};
 const MO=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const DS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const DSH=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 const pad=n=>String(n).padStart(2,'0');
 const dateKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const tStr=(h,m)=>`${pad(h)}:${pad(m)}`;
-const DEF={todos:[],notes:[],moods:{},habits:{},water:{},grades:{},achievements:[],stickers:0,pomTotal:0,tasks:[],taskStreak:0,lastTaskDoneDate:null,kanbanCols:[]};
+const WIDGET_DEFS=[{id:'academicSummary',label:'Próxima clase y próximo evento',icon:'🎯'},{id:'todayCalendar',label:'Calendario de hoy',icon:'📆'},{id:'fullCalendar',label:'Calendario mensual completo',icon:'🗓️'},{id:'alerts',label:'Avisos y vencimientos',icon:'🔔'},{id:'quote',label:'Frase del día',icon:'✦'},{id:'mood',label:'Mood y cuenta al finde',icon:'😊'},{id:'today',label:'Clases de hoy',icon:'📅'},{id:'todo',label:'To-Do rápido',icon:'✓'},{id:'facultyTasks',label:'Tareas de la facultad',icon:'📋'},{id:'water',label:'Agua del día',icon:'💧'},{id:'journey',label:'Progreso de trayectoria',icon:'🎓'},{id:'resources',label:'Bibliografía destacada',icon:'📚'}];
+const DEFAULT_WIDGETS=Object.fromEntries(WIDGET_DEFS.map(w=>[w.id,true]));
+const DEF={todos:[],notes:[],moods:{},habits:{},water:{},grades:{},achievements:[],stickers:0,pomTotal:0,tasks:[],taskStreak:0,lastTaskDoneDate:null,kanbanCols:[],profile:PROFILE_DEF,cover:COVER_DEF,subjects:SUBS,classes:CL,freeDays:FREE_DAYS,habitLabels:HABITS_DEF,journeyYears:[],boardNotes:[],boardStrokes:[],notebooks:[],pdfs:[],bibliography:[],dashboardWidgets:DEFAULT_WIDGETS,onboardingComplete:false,semesterArchives:[],dataVersion:2};
+const normalizeData=saved=>({...DEF,...(saved||{}),profile:{...PROFILE_DEF,...(saved?.profile||{})},cover:{...COVER_DEF,...(saved?.cover||{})},subjects:Array.isArray(saved?.subjects)?saved.subjects:SUBS,classes:Array.isArray(saved?.classes)?saved.classes:CL,semesterArchives:Array.isArray(saved?.semesterArchives)?saved.semesterArchives:[],dataVersion:2});
 const TASK_TYPES=[
   {id:'parcial',label:'Parcial',icon:'📝'},
   {id:'tp',label:'TP',icon:'📄'},
@@ -272,9 +595,9 @@ const PRIORITIES=[
   {id:'high',label:'Alta',clr:'#D0506A',bg:'#FFE0E0'}
 ];
 const DEFAULT_COLS=[
-  {id:'todo',label:'Por Hacer',icon:'📋',accent:'#C4A0E8'},
-  {id:'doing',label:'Haciendo',icon:'⚡',accent:'#D4A040'},
-  {id:'done',label:'Listo',icon:'✅',accent:'#5A9A70'}
+  {id:'todo',label:'Por Hacer',icon:'📋',accent:'#65748A'},
+  {id:'doing',label:'Haciendo',icon:'⚡',accent:'#A47B39'},
+  {id:'done',label:'Listo',icon:'✅',accent:'#708574'}
 ];
 const RECURRENCES=[
   {id:'none',label:'No repetir',icon:'·'},
@@ -283,7 +606,9 @@ const RECURRENCES=[
   {id:'biweekly',label:'Cada 2 semanas',icon:'📅'},
   {id:'monthly',label:'Cada mes',icon:'📆'}
 ];
-const COL_PALETTE=['#FF9BB5','#C4A0E8','#D4A040','#5A9A70','#D0506A','#7BB6E0'];
+const COL_PALETTE=['#8B5966','#65748A','#A47B39','#708574','#A34750','#526F78'];
+const CORK_NOTE_COLORS=['#FFF1A8','#FFD3E0','#D8C8FF','#CDEFD7','#D5E9FF'];
+const SUBJECT_ICONS=['📐','🧪','🪨','📚','🧮','🔬','🧬','🌍','💻','📊','📈','⚖️','🧠','🗺️','🏛️','✏️','📝','🔭','🌱','🗣️','🎨','🎵','💡','⚙️'];
 const TASK_TEMPLATES=[
   {id:'parcial',label:'Preparar parcial',icon:'📝',data:{type:'parcial',priority:'high',subtaskTexts:['Leer apuntes y bibliografía','Hacer resumen propio','Resolver ejercicios/cuestionarios','Repaso la noche anterior']}},
   {id:'tp',label:'Hacer TP',icon:'📄',data:{type:'tp',priority:'med',subtaskTexts:['Leer la consigna','Investigar fuentes','Hacer borrador','Revisar y corregir','Entregar']}},
@@ -299,15 +624,55 @@ const mkStars=(n=100)=>{const a=['twA','twB','twC'];return Array.from({length:n}
 const mkPetals=(n=18)=>{const a=['skA','skB','skC'];return Array.from({length:n},()=>({x:Math.random()*100,sz:8+Math.random()*10,dur:6+Math.random()*8,del:Math.random()*12,an:a[Math.floor(Math.random()*3)],hue:-10+Math.random()*20}))};
 const STARS=mkStars();const PETALS=mkPetals();const FSTARS=mkStars(120);
 
+function DrawingBoard({strokes,onChange}){
+  const canvasRef=useRef(null);
+  const currentRef=useRef(null);
+  const drawingRef=useRef(false);
+  const [color,setColor]=useState('#3B2A24');
+  const [width,setWidth]=useState(4);
+  const [erase,setErase]=useState(false);
+  const palette=['#3B2A24','#C43E61','#7353A6','#2F7B57','#2D6FA8'];
+  const render=useCallback(()=>{
+    const canvas=canvasRef.current;if(!canvas)return;
+    const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+    const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);ctx.lineCap='round';ctx.lineJoin='round';
+    (strokes||[]).forEach(st=>{
+      const pts=st.points||[];if(!pts.length)return;
+      ctx.globalCompositeOperation=st.erase?'destination-out':'source-over';ctx.strokeStyle=st.color||'#3B2A24';ctx.fillStyle=st.color||'#3B2A24';
+      if(pts.length===1){ctx.beginPath();ctx.arc(pts[0][0]*rect.width,pts[0][1]*rect.height,(st.width||4)/2,0,Math.PI*2);ctx.fill();return}
+      for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];ctx.beginPath();ctx.lineWidth=(st.width||4)*(.65+(b[2]||.5));ctx.moveTo(a[0]*rect.width,a[1]*rect.height);ctx.lineTo(b[0]*rect.width,b[1]*rect.height);ctx.stroke()}
+    });ctx.globalCompositeOperation='source-over';
+  },[strokes]);
+  useEffect(()=>{render();const ro=new ResizeObserver(render);if(canvasRef.current)ro.observe(canvasRef.current);return()=>ro.disconnect()},[render]);
+  const point=e=>{const r=canvasRef.current.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,e.pressure||.5]};
+  const start=e=>{e.preventDefault();canvasRef.current.setPointerCapture(e.pointerId);drawingRef.current=true;currentRef.current={id:'stroke_'+Date.now(),color,width:erase?width*4:width,erase,points:[point(e)]}};
+  const move=e=>{if(!drawingRef.current||!currentRef.current)return;e.preventDefault();const p=point(e),pts=currentRef.current.points,last=pts[pts.length-1];if(Math.hypot(p[0]-last[0],p[1]-last[1])<.002)return;pts.push(p);const canvas=canvasRef.current,r=canvas.getBoundingClientRect(),ctx=canvas.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation=currentRef.current.erase?'destination-out':'source-over';ctx.strokeStyle=currentRef.current.color;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=currentRef.current.width*(.65+(p[2]||.5));ctx.beginPath();ctx.moveTo(last[0]*r.width,last[1]*r.height);ctx.lineTo(p[0]*r.width,p[1]*r.height);ctx.stroke();ctx.globalCompositeOperation='source-over'};
+  const end=e=>{if(!drawingRef.current||!currentRef.current)return;drawingRef.current=false;try{canvasRef.current.releasePointerCapture(e.pointerId)}catch(_){}let next=[...(strokes||[]),currentRef.current];let count=next.reduce((n,s)=>n+(s.points||[]).length,0);while(count>8000&&next.length>1){count-=(next[0].points||[]).length;next.shift()}currentRef.current=null;onChange(next)};
+  return <div className="draw-card">
+    <div className="draw-tools">
+      <span className="vt" style={{fontSize:12,color:'#6d5448',marginRight:3}}>Apple Pencil</span>
+      {palette.map(c=><button key={c} className={`draw-color${!erase&&color===c?' on':''}`} style={{background:c}} onClick={()=>{setColor(c);setErase(false)}} aria-label={`Color ${c}`}/>)}
+      <select className="inp" value={width} onChange={e=>setWidth(+e.target.value)} style={{width:'auto',minWidth:105}}><option value="2">Fino</option><option value="4">Medio</option><option value="7">Grueso</option></select>
+      <button className={`btn ${erase?'btn-p':'btn-s'}`} onClick={()=>setErase(v=>!v)}>⌫ Borrador</button>
+      <button className="btn btn-s" onClick={()=>onChange((strokes||[]).slice(0,-1))} disabled={!strokes?.length}>↶ Deshacer</button>
+      <button className="btn btn-s" onClick={()=>{if(strokes?.length&&confirm('¿Borrar todo el dibujo?'))onChange([])}} disabled={!strokes?.length} style={{color:'var(--rose)'}}>Limpiar</button>
+    </div>
+    <canvas ref={canvasRef} className="draw-canvas" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end}/>
+  </div>;
+}
+
 function App(){
-  const [user,setUser]=useState(null);
-  const [authLoading,setAuthLoading]=useState(true);
+  const [user,setUser]=useState(IS_PREVIEW?{uid:'preview',displayName:'Vista previa',photoURL:null}:null);
+  const [authLoading,setAuthLoading]=useState(!IS_PREVIEW);
   const [tab,setTab]=useState('home');
   const [dark,setDark]=useState(false);
   const [focus,setFocus]=useState(false);
   const [mobMenu,setMobMenu]=useState(false);
+  const [moreMenu,setMoreMenu]=useState(false);
   const [scrolled,setScrolled]=useState(false);
-  const [data,setData]=useState(DEF);
+  const [data,setData]=useState(()=>normalizeData(IS_PREVIEW?{onboardingComplete:true}:null));
   const [loaded,setLoaded]=useState(false);
   const [now,setNow]=useState(new Date());
   const [pSec,setPSec]=useState(25*60);
@@ -327,6 +692,7 @@ function App(){
   const [grTotal,setGrTotal]=useState('10');
   const [weather,setWeather]=useState(null);
   const [saving,setSaving]=useState(false);
+  const [saveError,setSaveError]=useState(false);
   const [taskModal,setTaskModal]=useState(null);
   const [taskFilter,setTaskFilter]=useState('all');
   const [taskSearch,setTaskSearch]=useState('');
@@ -338,10 +704,26 @@ function App(){
   const [monthDate,setMonthDate]=useState(new Date());
   const [kbEdit,setKbEdit]=useState(false);
   const [showTmpl,setShowTmpl]=useState(false);
+  const [openBoardNoteId,setOpenBoardNoteId]=useState(null);
+  const [activeNotebookId,setActiveNotebookId]=useState(null);
+  const [activePageId,setActivePageId]=useState(null);
+  const [uploadingPdf,setUploadingPdf]=useState(false);
+  const [bibTitle,setBibTitle]=useState('');
+  const [bibUrl,setBibUrl]=useState('');
+  const [bibSub,setBibSub]=useState('');
+  const [onboardingOpen,setOnboardingOpen]=useState(false);
+  const [onboardingStep,setOnboardingStep]=useState(0);
+  const [onboardingDraft,setOnboardingDraft]=useState(null);
+  const [semesterModal,setSemesterModal]=useState(false);
+  const [semesterPreviewId,setSemesterPreviewId]=useState(null);
+  const [semesterDraft,setSemesterDraft]=useState({term:'',year:'',yearLabel:'',keepSubjects:true});
+  const [deferredInstall,setDeferredInstall]=useState(null);
   const ytRef=useRef(null);
   const saveTimer=useRef(null);
+  const backupInputRef=useRef(null);
 
   useEffect(()=>{
+    if(IS_PREVIEW)return;
     const unsub=auth.onAuthStateChanged(u=>{setUser(u);setAuthLoading(false)});
     return()=>unsub();
   },[]);
@@ -349,11 +731,13 @@ function App(){
   const logout=()=>auth.signOut();
 
   useEffect(()=>{
-    if(!user){setLoaded(false);setData(DEF);return}
+    if(IS_PREVIEW){setLoaded(true);return}
+    if(!user){setLoaded(false);setData(normalizeData(null));return}
     const loadData=async()=>{
       try{
         const doc=await db.collection('users').doc(user.uid).get();
-        if(doc.exists)setData({...DEF,...doc.data()});
+        if(doc.exists)setData(normalizeData(doc.data()));
+        else setData(normalizeData(null));
       }catch(e){console.error('Load error:',e)}
       setLoaded(true);
     };
@@ -361,16 +745,30 @@ function App(){
   },[user]);
 
   useEffect(()=>{
-    if(!loaded||!user)return;
+    if(IS_PREVIEW||!loaded||!user)return;
     if(saveTimer.current)clearTimeout(saveTimer.current);
     saveTimer.current=setTimeout(()=>{
-      setSaving(true);
+      setSaving(true);setSaveError(false);
       db.collection('users').doc(user.uid).set(data,{merge:true})
         .then(()=>setSaving(false))
-        .catch(e=>{console.error('Save error:',e);setSaving(false)});
+        .catch(e=>{console.error('Save error:',e);setSaving(false);setSaveError(true)});
     },1500);
     return()=>{if(saveTimer.current)clearTimeout(saveTimer.current)};
   },[data,loaded,user]);
+
+  useEffect(()=>{
+    if(!loaded||!user||data.onboardingComplete===true||onboardingOpen)return;
+    const subjects=(data.subjects||[]).map(s=>({...s,id:s.id||'sub_'+Date.now()+Math.random()}));
+    setOnboardingDraft({profile:{...PROFILE_DEF,...data.profile},cover:{...COVER_DEF,...data.cover},subjects,classes:(data.classes||[]).map(c=>({...c,id:c.id||'cl_'+Date.now()+Math.random()})),events:[]});
+    setOnboardingStep(0);setOnboardingOpen(true);
+  },[loaded,user,data.onboardingComplete,onboardingOpen]);
+
+  useEffect(()=>{
+    const onInstall=e=>{e.preventDefault();setDeferredInstall(e)};
+    window.addEventListener('beforeinstallprompt',onInstall);
+    if('serviceWorker' in navigator&&!IS_PREVIEW)navigator.serviceWorker.register('./sw.js').catch(e=>console.error('Service worker:',e));
+    return()=>window.removeEventListener('beforeinstallprompt',onInstall);
+  },[]);
 
   useEffect(()=>{document.documentElement.className=dark?'dk':''},[dark]);
   useEffect(()=>{const i=setInterval(()=>setNow(new Date()),30000);return()=>clearInterval(i)},[]);
@@ -429,9 +827,66 @@ function App(){
   },[]);
 
   const up=cb=>setData(d=>cb(d));
+  const startOnboarding=()=>{
+    setOnboardingDraft({
+      profile:{...PROFILE_DEF,...(data.profile||{})},cover:{...COVER_DEF,...(data.cover||{})},
+      subjects:(data.subjects||[]).map(s=>({...s,id:s.id||'sub_'+Date.now()+Math.random()})),
+      classes:(data.classes||[]).map(c=>({...c,id:c.id||'cl_'+Date.now()+Math.random()})),events:[]
+    });
+    setOnboardingStep(0);setOnboardingOpen(true);
+  };
+  const finishOnboarding=()=>{
+    if(!onboardingDraft)return;
+    const cleanSubjects=(onboardingDraft.subjects||[]).filter(s=>s.name?.trim()).map((s,i)=>({...s,id:s.id||'sub_'+Date.now()+i,name:s.name.trim(),icon:s.icon||'📚',clr:s.clr||COL_PALETTE[i%COL_PALETTE.length]}));
+    const cleanClasses=(onboardingDraft.classes||[]).filter(c=>c.sub&&cleanSubjects.some(s=>s.name===c.sub)).map((c,i)=>{const s=cleanSubjects.find(x=>x.name===c.sub);return{...c,id:c.id||'cl_'+Date.now()+i,idx:+c.idx,h:+c.h,m:+c.m,eh:+c.eh,em:+c.em,icon:s.icon,clr:s.clr,aula:c.aula||s.aula||''}});
+    const newEvents=(onboardingDraft.events||[]).filter(e=>e.title?.trim()&&e.dueDate).map((e,i)=>({id:Date.now()+i+Math.random(),title:e.title.trim(),desc:'',status:'todo',sub:e.sub||'',type:e.type||'parcial',priority:e.type==='final'?'high':'med',dueDate:e.dueDate,dueTime:e.dueTime||'',tags:[],subtasks:[],recurrence:'none',createdAt:Date.now(),completedAt:null}));
+    setData(d=>normalizeData({...d,profile:{...PROFILE_DEF,...onboardingDraft.profile},cover:{...COVER_DEF,...onboardingDraft.cover},subjects:cleanSubjects,classes:cleanClasses,tasks:[...newEvents,...(d.tasks||[])],onboardingComplete:true}));
+    setOnboardingOpen(false);setOnboardingStep(0);setTab('home');window.scrollTo(0,0);
+  };
+  const skipOnboarding=()=>{setData(d=>({...d,onboardingComplete:true}));setOnboardingOpen(false);setOnboardingStep(0)};
+  const exportBackup=()=>{
+    const payload={app:'Mi Agenda Universitaria',version:2,exportedAt:new Date().toISOString(),data};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=`mi-agenda-backup-${dateKey(new Date())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  const importBackup=async e=>{
+    const file=e.target.files?.[0];e.target.value='';if(!file)return;
+    if(file.size>10*1024*1024){alert('El archivo supera los 10 MB.');return}
+    try{
+      const parsed=JSON.parse(await file.text()),incoming=parsed?.data||parsed;
+      if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw new Error('Formato inválido');
+      if(!confirm('¿Restaurar este backup? Reemplazará los datos actuales de la agenda.'))return;
+      setData(normalizeData({...incoming,onboardingComplete:true}));setTab('home');window.scrollTo(0,0);alert('Backup restaurado.');
+    }catch(err){console.error('Backup import:',err);alert('No pudimos leer ese backup. Elegí un archivo exportado desde esta agenda.')}
+  };
+  const semesterSnapshot=d=>({id:'semester_'+Date.now()+Math.random(),archivedAt:new Date().toISOString(),label:`${d.profile?.term||'Cuatrimestre'} · ${d.profile?.yearLabel||''}`,profile:{...d.profile},subjects:d.subjects||[],classes:d.classes||[],tasks:d.tasks||[],grades:d.grades||{},todos:d.todos||[],notes:d.notes||[]});
+  const openSemesterChange=()=>{setSemesterDraft({term:profile.term||'',year:profile.year||'',yearLabel:profile.yearLabel||String(new Date().getFullYear()),keepSubjects:true});setSemesterModal(true)};
+  const archiveAndStartSemester=()=>{
+    if(!semesterDraft.term.trim()||!semesterDraft.yearLabel.trim())return;
+    if(!confirm(`¿Archivar “${profile.term} ${profile.yearLabel}” y comenzar “${semesterDraft.term} ${semesterDraft.yearLabel}”?`))return;
+    setData(d=>{const archive=semesterSnapshot(d),subjects=semesterDraft.keepSubjects?(d.subjects||[]):[];return{...d,semesterArchives:[archive,...(d.semesterArchives||[])],profile:{...d.profile,term:semesterDraft.term.trim(),year:semesterDraft.year.trim(),yearLabel:semesterDraft.yearLabel.trim()},subjects,classes:[],tasks:[],grades:{},todos:[],notes:[],taskStreak:0,lastTaskDoneDate:null}});
+    setSemesterModal(false);setTab('personalizar');window.scrollTo(0,0);
+  };
+  const restoreSemester=id=>{
+    const archive=(data.semesterArchives||[]).find(a=>a.id===id);if(!archive)return;
+    if(!confirm(`¿Volver a “${archive.label}”? El cuatrimestre actual se archivará antes de restaurarlo.`))return;
+    setData(d=>{const current=semesterSnapshot(d);return{...d,profile:{...PROFILE_DEF,...archive.profile},subjects:archive.subjects||[],classes:archive.classes||[],tasks:archive.tasks||[],grades:archive.grades||{},todos:archive.todos||[],notes:archive.notes||[],semesterArchives:[current,...(d.semesterArchives||[]).filter(a=>a.id!==id)]}});
+    setTab('home');window.scrollTo(0,0);
+  };
+  const installApp=async()=>{
+    if(deferredInstall){await deferredInstall.prompt();await deferredInstall.userChoice;setDeferredInstall(null);return}
+    alert('En iPad: abrí Compartir en Safari y elegí “Agregar a pantalla de inicio”.');
+  };
+  const profile={...PROFILE_DEF,...(data.profile||{})};
+  const cover={...COVER_DEF,...(data.cover||{})};
+  const semesterPreview=(data.semesterArchives||[]).find(a=>a.id===semesterPreviewId)||null;
+  const subjects=Array.isArray(data.subjects)?data.subjects:SUBS;
+  const classes=Array.isArray(data.classes)?data.classes:CL;
+  const freeDays=Array.isArray(data.freeDays)?data.freeDays:FREE_DAYS;
+  const habitLabels=Array.isArray(data.habitLabels)?data.habitLabels:HABITS_DEF;
   const today=dateKey(now);const dayIdx=now.getDay();
-  const todayCl=CL.filter(c=>c.idx===dayIdx);
-  const isFreeDay=FREE_DAYS.includes(dayIdx);
+  const todayCl=classes.filter(c=>c.idx===dayIdx);
+  const isFreeDay=freeDays.includes(dayIdx);
   const quote=QTS[now.getDate()%QTS.length];
   const nextWeekend=(()=>{const d=now.getDay();return d===0||d===6?0:6-d})();
   const timeStr=now.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
@@ -439,16 +894,64 @@ function App(){
   const dateCap=dateStr.charAt(0).toUpperCase()+dateStr.slice(1);
 
   const addTodo=()=>{if(!todoTxt.trim())return;up(d=>({...d,todos:[{id:Date.now(),text:todoTxt.trim(),cat:todoCat,done:false},...d.todos]}));setTodoTxt('')};
+  const updTodo=(id,text)=>up(d=>({...d,todos:d.todos.map(t=>t.id===id?{...t,text}:t)}));
   const togTodo=id=>up(d=>({...d,todos:d.todos.map(t=>t.id===id?{...t,done:!t.done}:t)}));
   const delTodo=id=>up(d=>({...d,todos:d.todos.filter(t=>t.id!==id)}));
   const setMood=m=>up(d=>({...d,moods:{...d.moods,[today]:m}}));
   const setWater=n=>up(d=>({...d,water:{...d.water,[today]:n}}));
-  const togHabit=i=>up(d=>{const h=d.habits[today]||[false,false,false,false];const n=[...h];n[i]=!n[i];return{...d,habits:{...d.habits,[today]:n}}});
+  const togHabit=i=>up(d=>{const labels=d.habitLabels||[];const h=d.habits[today]||Array(labels.length).fill(false);const n=Array.from({length:labels.length},(_,j)=>!!h[j]);n[i]=!n[i];return{...d,habits:{...d.habits,[today]:n}}});
   const addNote=()=>up(d=>({...d,notes:[{id:Date.now(),text:'',color:Math.floor(Math.random()*5)},...d.notes]}));
   const updNote=(id,txt)=>up(d=>({...d,notes:d.notes.map(n=>n.id===id?{...n,text:txt}:n)}));
   const delNote=id=>up(d=>({...d,notes:d.notes.filter(n=>n.id!==id)}));
   const addAch=()=>{if(!achTxt.trim())return;up(d=>({...d,achievements:[{id:Date.now(),text:achTxt.trim(),date:today},...d.achievements]}));setAchTxt('')};
+  const updAch=(id,text)=>up(d=>({...d,achievements:d.achievements.map(a=>a.id===id?{...a,text}:a)}));
+  const delAch=id=>up(d=>({...d,achievements:d.achievements.filter(a=>a.id!==id)}));
   const addGrade=()=>{if(!grName||!grScore)return;up(d=>{const g={...d.grades};if(!g[grSub])g[grSub]=[];g[grSub]=[...g[grSub],{name:grName,score:+grScore,total:+grTotal}];return{...d,grades:g}});setGrName('');setGrScore('')};
+  const updGrade=(sub,idx,changes)=>up(d=>({...d,grades:{...d.grades,[sub]:(d.grades[sub]||[]).map((g,i)=>i===idx?{...g,...changes}:g)}}));
+  const delGrade=(sub,idx)=>up(d=>{const grades={...d.grades};grades[sub]=(grades[sub]||[]).filter((_,i)=>i!==idx);if(!grades[sub].length)delete grades[sub];return{...d,grades}});
+  const updProfile=(field,value)=>up(d=>({...d,profile:{...PROFILE_DEF,...(d.profile||{}),[field]:value}}));
+  const addSubject=()=>up(d=>({...d,subjects:[...(d.subjects||[]),{id:'sub_'+Date.now(),name:`Materia ${(d.subjects||[]).length+1}`,icon:'📚',clr:COL_PALETTE[(d.subjects||[]).length%COL_PALETTE.length],aula:''}]}));
+  const updSubject=(idx,changes)=>up(d=>{
+    const list=[...(d.subjects||[])],old=list[idx];if(!old)return d;
+    const next={...old,...changes};list[idx]=next;
+    const syncedClasses=(d.classes||[]).map(c=>c.sub===old.name?{...c,sub:next.name,icon:next.icon,clr:next.clr}:c);
+    if(changes.name!==undefined&&changes.name!==old.name){
+      const grades={...(d.grades||{})};if(grades[old.name]&&!grades[next.name])grades[next.name]=grades[old.name];delete grades[old.name];
+      if(grSub===old.name)setGrSub(next.name);
+      return{...d,subjects:list,classes:syncedClasses,tasks:(d.tasks||[]).map(t=>t.sub===old.name?{...t,sub:next.name}:t),grades};
+    }
+    return{...d,subjects:list,classes:syncedClasses};
+  });
+  const delSubject=idx=>up(d=>{const list=d.subjects||[];const target=list[idx];if(!target)return d;const grades={...(d.grades||{})};delete grades[target.name];return{...d,subjects:list.filter((_,i)=>i!==idx),classes:(d.classes||[]).filter(c=>c.sub!==target.name),tasks:(d.tasks||[]).map(t=>t.sub===target.name?{...t,sub:''}:t),grades}});
+  const addClass=()=>{if(!subjects.length)return;const s=subjects[0];up(d=>({...d,classes:[...(d.classes||[]),{id:'cl_'+Date.now(),idx:1,h:8,m:0,eh:10,em:0,sub:s.name,type:'',aula:s.aula||'',icon:s.icon,clr:s.clr,bg:'#FFF0F4'}]}))};
+  const updClass=(idx,changes)=>up(d=>({...d,classes:(d.classes||[]).map((c,i)=>i===idx?{...c,...changes}:c)}));
+  const delClass=idx=>up(d=>({...d,classes:(d.classes||[]).filter((_,i)=>i!==idx)}));
+  const toggleFreeDay=idx=>up(d=>{const days=d.freeDays||[];return{...d,freeDays:days.includes(idx)?days.filter(x=>x!==idx):[...days,idx].sort()}});
+  const addHabitLabel=()=>up(d=>({...d,habitLabels:[...(d.habitLabels||[]),`Hábito ${(d.habitLabels||[]).length+1}`]}));
+  const updHabitLabel=(idx,value)=>up(d=>({...d,habitLabels:(d.habitLabels||[]).map((h,i)=>i===idx?value:h)}));
+  const delHabitLabel=idx=>up(d=>{const habits={};Object.entries(d.habits||{}).forEach(([k,v])=>{habits[k]=(v||[]).filter((_,i)=>i!==idx)});return{...d,habitLabels:(d.habitLabels||[]).filter((_,i)=>i!==idx),habits}});
+  const addJourneyYear=()=>up(d=>({...d,journeyYears:[...(d.journeyYears||[]),{id:'year_'+Date.now(),label:`${(d.journeyYears||[]).length+1}.º año`,subjects:[]}]}));
+  const updJourneyYear=(id,label)=>up(d=>({...d,journeyYears:(d.journeyYears||[]).map(y=>y.id===id?{...y,label}:y)}));
+  const delJourneyYear=id=>up(d=>({...d,journeyYears:(d.journeyYears||[]).filter(y=>y.id!==id)}));
+  const addJourneySubject=yearId=>up(d=>({...d,journeyYears:(d.journeyYears||[]).map(y=>y.id===yearId?{...y,subjects:[...(y.subjects||[]),{id:'approved_'+Date.now()+Math.random(),name:''}]}:y)}));
+  const updJourneySubject=(yearId,subId,name)=>up(d=>({...d,journeyYears:(d.journeyYears||[]).map(y=>y.id===yearId?{...y,subjects:(y.subjects||[]).map(s=>s.id===subId?{...s,name}:s)}:y)}));
+  const delJourneySubject=(yearId,subId)=>up(d=>({...d,journeyYears:(d.journeyYears||[]).map(y=>y.id===yearId?{...y,subjects:(y.subjects||[]).filter(s=>s.id!==subId)}:y)}));
+  const addBoardNote=()=>{const id='board_'+Date.now();up(d=>({...d,boardNotes:[...(d.boardNotes||[]),{id,text:'',color:CORK_NOTE_COLORS[(d.boardNotes||[]).length%CORK_NOTE_COLORS.length],strokes:[]}]}));setOpenBoardNoteId(id)};
+  const updBoardNote=(id,changes)=>up(d=>({...d,boardNotes:(d.boardNotes||[]).map(n=>n.id===id?{...n,...changes}:n)}));
+  const delBoardNote=id=>{up(d=>({...d,boardNotes:(d.boardNotes||[]).filter(n=>n.id!==id)}));if(openBoardNoteId===id)setOpenBoardNoteId(null)};
+  const addNotebook=()=>{const id='book_'+Date.now(),pageId='page_'+Date.now();up(d=>({...d,notebooks:[...(d.notebooks||[]),{id,title:`Cuaderno ${(d.notebooks||[]).length+1}`,color:COL_PALETTE[(d.notebooks||[]).length%COL_PALETTE.length],pages:[{id:pageId,title:'Página 1',text:'',strokes:[]}]}]}));setActiveNotebookId(id);setActivePageId(pageId)};
+  const updNotebook=(id,changes)=>up(d=>({...d,notebooks:(d.notebooks||[]).map(b=>b.id===id?{...b,...changes}:b)}));
+  const delNotebook=id=>{up(d=>({...d,notebooks:(d.notebooks||[]).filter(b=>b.id!==id)}));setActiveNotebookId(null);setActivePageId(null)};
+  const openNotebook=b=>{setActiveNotebookId(b.id);setActivePageId(b.pages?.[0]?.id||null)};
+  const addNotebookPage=bookId=>{const id='page_'+Date.now();up(d=>({...d,notebooks:(d.notebooks||[]).map(b=>b.id===bookId?{...b,pages:[...(b.pages||[]),{id,title:`Página ${(b.pages||[]).length+1}`,text:'',strokes:[]}]}:b)}));setActivePageId(id)};
+  const updNotebookPage=(bookId,pageId,changes)=>up(d=>({...d,notebooks:(d.notebooks||[]).map(b=>b.id===bookId?{...b,pages:(b.pages||[]).map(p=>p.id===pageId?{...p,...changes}:p)}:b)}));
+  const delNotebookPage=(bookId,pageId)=>{const b=(data.notebooks||[]).find(x=>x.id===bookId),remaining=(b?.pages||[]).filter(p=>p.id!==pageId);setActivePageId(remaining[0]?.id||null);up(d=>({...d,notebooks:(d.notebooks||[]).map(x=>x.id===bookId?{...x,pages:(x.pages||[]).filter(p=>p.id!==pageId)}:x)}))};
+  const uploadPdf=async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;setUploadingPdf(true);try{const id='pdf_'+Date.now();if(IS_PREVIEW){up(d=>({...d,pdfs:[{id,title:file.name,url:'',storagePath:'',size:file.size},...(d.pdfs||[])]}));return}const safe=file.name.replace(/[^a-zA-Z0-9._-]+/g,'_'),path=`users/${user.uid}/pdfs/${Date.now()}_${safe}`,ref=storage.ref(path);await ref.put(file);const url=await ref.getDownloadURL();up(d=>({...d,pdfs:[{id,title:file.name,url,storagePath:path,size:file.size},...(d.pdfs||[])]}))}catch(err){console.error('PDF upload error:',err);alert('No se pudo subir el PDF. Revisá las reglas de Firebase Storage.')}finally{setUploadingPdf(false)}};
+  const delPdf=async pdf=>{if(pdf.storagePath&&!IS_PREVIEW)try{await storage.ref(pdf.storagePath).delete()}catch(err){console.error('PDF delete error:',err)}up(d=>({...d,pdfs:(d.pdfs||[]).filter(p=>p.id!==pdf.id)}))};
+  const addBib=()=>{if(!bibTitle.trim()||!bibUrl.trim())return;let url=bibUrl.trim();if(!/^https?:\/\//i.test(url))url='https://'+url;up(d=>({...d,bibliography:[{id:'bib_'+Date.now(),title:bibTitle.trim(),url,sub:bibSub,pinned:false},...(d.bibliography||[])]}));setBibTitle('');setBibUrl('');setBibSub('')};
+  const updBib=(id,changes)=>up(d=>({...d,bibliography:(d.bibliography||[]).map(x=>x.id===id?{...x,...changes}:x)}));
+  const delBib=id=>up(d=>({...d,bibliography:(d.bibliography||[]).filter(x=>x.id!==id)}));
+  const toggleWidget=id=>up(d=>({...d,dashboardWidgets:{...DEFAULT_WIDGETS,...(d.dashboardWidgets||{}),[id]:!({...DEFAULT_WIDGETS,...(d.dashboardWidgets||{})})[id]}}));
 
   const newTaskTpl=()=>({id:Date.now()+Math.random(),title:'',desc:'',status:'todo',sub:'',type:'tarea',priority:'med',dueDate:'',dueTime:'',tags:[],subtasks:[],recurrence:'none',createdAt:Date.now(),completedAt:null,_isNew:true});
   const openNewTask=(preset={})=>setTaskModal({...newTaskTpl(),...preset,_isNew:true});
@@ -598,7 +1101,9 @@ function App(){
   };
   const allTags=Array.from(new Set((data.tasks||[]).flatMap(t=>t.tags||[])));
   const tagSuggestions=allTags.filter(t=>!taskModal?.tags?.includes(t)&&(tagDraft===''||t.includes(tagDraft.toLowerCase()))).slice(0,8);
-  const subBy=name=>SUBS.find(s=>s.name===name);
+  const subBy=name=>subjects.find(s=>s.name===name);
+  const subjectSchedule=name=>classes.filter(c=>c.sub===name).sort((a,b)=>a.idx-b.idx||a.h-b.h||a.m-b.m).map(c=>`${DSH[c.idx]} ${tStr(c.h,c.m)}–${tStr(c.eh,c.em)}${c.type?` (${c.type})`:''}`).join(' · ');
+  const subjectRooms=name=>Array.from(new Set(classes.filter(c=>c.sub===name&&c.aula).map(c=>c.aula))).join(' / ');
   const fmtDateShort=ds=>{if(!ds)return '';const [y,m,d]=ds.split('-').map(Number);return `${d} ${MO[m-1].slice(0,3).toLowerCase()}`};
   const taskDateStatus=ds=>{if(!ds)return null;const td=dateKey(now);if(ds<td)return 'overdue';if(ds===td)return 'today';return 'upcoming'};
   const taskMatchesFilter=t=>{
@@ -631,26 +1136,35 @@ function App(){
   };
   const pomReset=()=>{setPRun(false);setPStartAt(null);setPBrk(false);setPSec(25*60)};
   const pomSkip=()=>{setPRun(false);setPStartAt(null);setPBrk(b=>{setPSec(!b?5*60:25*60);return!b})};
-  const goTab=t=>{setTab(t);setMobMenu(false);window.scrollTo(0,0)};
+  const goTab=t=>{setTab(t);setMobMenu(false);setMoreMenu(false);window.scrollTo(0,0)};
 
   const waterN=data.water[today]||0;
-  const habitsT=data.habits[today]||[false,false,false,false];
+  const habitsT=Array.from({length:habitLabels.length},(_,i)=>!!(data.habits[today]||[])[i]);
   const moodT=data.moods[today]||null;
   const pm=Math.floor(pSec/60),ps=pSec%60;
   const pTotal=pBrk?5*60:25*60;
   const pOff=263.9*(1-pSec/pTotal);
+  const openBoardNote=(data.boardNotes||[]).find(n=>n.id===openBoardNoteId)||null;
+  const activeNotebook=(data.notebooks||[]).find(b=>b.id===activeNotebookId)||null;
+  const activePage=activeNotebook?.pages?.find(p=>p.id===activePageId)||null;
+  const widgetOn=id=>({...DEFAULT_WIDGETS,...(data.dashboardWidgets||{})})[id]!==false;
+  const pinnedBibliography=(data.bibliography||[]).filter(x=>x.pinned);
+  const nextClassInfo=(()=>{const curMin=now.getHours()*60+now.getMinutes();return classes.map(c=>{let delta=(c.idx-dayIdx+7)%7;const start=c.h*60+c.m,end=c.eh*60+c.em;const happening=delta===0&&curMin>=start&&curMin<end;if(delta===0&&curMin>=end)delta=7;const date=new Date(now);date.setDate(now.getDate()+delta);date.setHours(c.h,c.m,0,0);return{...c,date,delta,happening}}).sort((a,b)=>a.happening?-1:b.happening?1:a.date-b.date)[0]||null})();
+  const nextAcademicEvent=(data.tasks||[]).filter(t=>!isDoneCol(t.status)&&t.dueDate&&t.dueDate>=today).sort((a,b)=>`${a.dueDate}T${a.dueTime||'23:59'}`.localeCompare(`${b.dueDate}T${b.dueTime||'23:59'}`))[0]||null;
 
-  const TABS=[{id:'home',icon:'🏠',label:'Inicio'},{id:'agenda',icon:'📅',label:'Agenda'},{id:'tareas',icon:'📋',label:'Tareas'},{id:'study',icon:'📚',label:'Study'},{id:'yo',icon:'💗',label:'Yo'}];
+  const TABS=[{id:'home',icon:'🏠',label:'Inicio'},{id:'agenda',icon:'📅',label:'Agenda'},{id:'tareas',icon:'📋',label:'Tareas'},{id:'trayectoria',icon:'🎓',label:'Trayectoria'},{id:'tablero',icon:'📌',label:'Tablero'},{id:'cuadernos',icon:'📓',label:'Cuadernos'},{id:'biblioteca',icon:'📚',label:'Biblioteca'},{id:'study',icon:'⏱',label:'Study'},{id:'yo',icon:'💗',label:'Yo'},{id:'personalizar',icon:'⚙️',label:'Personalizar'}];
+  const PRIMARY_TABS=TABS.filter(t=>['home','agenda','tareas','cuadernos','biblioteca'].includes(t.id));
+  const SECONDARY_TABS=TABS.filter(t=>!['home','agenda','tareas','cuadernos','biblioteca'].includes(t.id));
 
   const renderPlanner=()=>{
     const mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()===0?6:now.getDay()-1));
-    const days=Array.from({length:5},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
-    const START=8,END=17,CELL=52;
+    const days=Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
+    const taskHours=(data.tasks||[]).filter(t=>t.dueTime).map(t=>+t.dueTime.split(':')[0]);
+    const START=Math.min(8,...classes.map(c=>c.h),...taskHours),END=Math.max(17,...classes.map(c=>Math.ceil(c.eh+c.em/60)),...taskHours.map(h=>h+1)),CELL=52;
     const totalH=(END-START)*CELL;
-    const SHORT={'Matemática 1':'Mate 1','Química 1':'Química 1','Intro. Geología':'Geo'};
     return(<div className="card" style={{padding:0}}>
       <div style={{overflowX:'auto',WebkitOverflowScrolling:'touch'}}>
-        <div style={{display:'flex',minWidth:520}}>
+        <div style={{display:'flex',minWidth:720}}>
           <div style={{width:52,flexShrink:0}}>
             <div className="pl-hdr-cell" style={{height:40}}><span className="vt" style={{fontSize:12,color:'var(--txt2)'}}>Hora</span></div>
             <div style={{position:'relative',height:totalH}}>
@@ -663,8 +1177,8 @@ function App(){
           </div>
           {days.map((d,di)=>{
             const isT=d.toDateString()===now.toDateString();
-            const dayCls=CL.filter(c=>c.idx===d.getDay());
-            const isFr=FREE_DAYS.includes(d.getDay());
+            const dayCls=classes.filter(c=>c.idx===d.getDay());
+            const isFr=freeDays.includes(d.getDay());
             const dKey=dateKey(d);
             const dayTasks=(data.tasks||[]).filter(t=>t.dueDate===dKey&&!isDoneCol(t.status));
             const timedTasks=dayTasks.filter(t=>t.dueTime);
@@ -677,7 +1191,7 @@ function App(){
                 </div>
                 <div style={{position:'relative',height:totalH,background:isT?'var(--pinkS)':isFr?'var(--lavS)':'transparent'}}>
                   {Array.from({length:END-START},(_,i)=>(
-                    <div key={i} style={{position:'absolute',top:i*CELL,height:CELL,left:0,right:0,borderBottom:'1px solid var(--bdr)',borderRight:di<4?'1px solid var(--bdr)':'none'}}/>
+                    <div key={i} style={{position:'absolute',top:i*CELL,height:CELL,left:0,right:0,borderBottom:'1px solid var(--bdr)',borderRight:di<6?'1px solid var(--bdr)':'none'}}/>
                   ))}
                   {isFr&&untimedTasks.length===0&&!timedTasks.length&&<div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',textAlign:'center',zIndex:2,pointerEvents:'none'}}><div style={{fontSize:20}}>🎉</div><div style={{fontSize:12,fontWeight:600,color:'var(--mut)',whiteSpace:'nowrap'}}>Libre</div></div>}
                   {dayCls.map((c,ci)=>{
@@ -685,7 +1199,7 @@ function App(){
                     const endMin=(c.eh-START)*60+c.em;
                     const topPx=(topMin/60)*CELL;
                     const hPx=((endMin-topMin)/60)*CELL;
-                    const label=SHORT[c.sub]||c.sub;
+                    const label=c.sub;
                     return(
                       <div key={ci} style={{position:'absolute',top:topPx+2,left:3,right:3,height:Math.max(hPx-4,28),background:'var(--evtBg)',borderLeft:`3px solid ${c.clr}`,borderRadius:6,padding:'4px 5px',fontSize:12,fontWeight:700,color:c.clr,overflow:'hidden',lineHeight:1.4,zIndex:2,boxShadow:'0 1px 4px rgba(0,0,0,.08)'}}>
                         <div style={{whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{c.icon} {label}{c.type?` (${c.type[0]})`:''}</div>
@@ -746,9 +1260,9 @@ function App(){
         {cells.map((c,i)=>{
           const k=dateKey(c.date);
           const dayTks=(data.tasks||[]).filter(t=>t.dueDate===k);
-          const dayCls=c.other?[]:CL.filter(cl=>cl.idx===c.date.getDay());
+          const dayCls=c.other?[]:classes.filter(cl=>cl.idx===c.date.getDay());
           const isToday=k===todayKey;
-          const isFr=!c.other&&FREE_DAYS.includes(c.date.getDay());
+          const isFr=!c.other&&freeDays.includes(c.date.getDay());
           return(
             <div key={i} className={`month-cell${c.other?' other':''}${isToday?' today':''}${isFr?' free':''}`}
               onClick={()=>!c.other&&openNewTask({dueDate:k})}>
@@ -782,7 +1296,7 @@ function App(){
   if(authLoading)return(
     <div className="login-wrap">
       <div className="login-card">
-        <div style={{fontSize:32,marginBottom:8}}>🌸</div>
+        <div style={{fontFamily:"'Libre Baskerville',serif",fontSize:30,marginBottom:8,color:'#3F536D'}}>✎</div>
         <div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:'#2d1c10'}}>Cargando...</div>
       </div>
     </div>
@@ -793,8 +1307,8 @@ function App(){
       <div className="grain"/>
       {FSTARS.slice(0,60).map((s,i)=><div key={i} className="h-star" style={{position:'fixed',left:`${s.x}%`,top:`${s.y}%`,width:s.s,height:s.s,background:s.col,boxShadow:`0 0 ${s.s*3}px ${s.col}`,animation:`${s.an} ${s.dur}s ease-in-out ${s.del}s infinite`}}/>)}
       <div className="login-card">
-        <div style={{fontSize:40,marginBottom:8}}>🌸</div>
-        <div className="vt" style={{fontSize:12,color:'#8a6a50',letterSpacing:4,marginBottom:8}}>✦ geología · 2026 ✦</div>
+        <div style={{fontFamily:"'Libre Baskerville',serif",fontSize:36,marginBottom:8,color:'#3F536D'}}>✎</div>
+        <div className="vt" style={{fontSize:12,color:'#8a6a50',letterSpacing:4,marginBottom:8}}>✦ {profile.degree} · {profile.yearLabel} ✦</div>
         <div style={{fontFamily:"'DM Serif Display',serif",fontSize:28,color:'#2d1c10',lineHeight:1.1,marginBottom:4}}>mi agenda<br/><span style={{color:'var(--pink)'}}>universitaria</span></div>
         <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:13,color:'#8a6a50',marginBottom:24}}>Iniciá sesión para sincronizar tus datos en todos tus dispositivos</div>
         <button className="g-btn" onClick={loginGoogle}>
@@ -835,7 +1349,7 @@ function App(){
           <div style={{width:40,height:1,background:`linear-gradient(90deg,transparent,var(--paperLine2),transparent)`,margin:'0 auto 12px'}}/>
           <div className="vt" style={{fontSize:12,color:'var(--paperMut)',letterSpacing:3,marginBottom:6}}>clase de hoy</div>
           {isFreeDay?<div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:14,color:'var(--paperMut)'}}>Día libre — a disfrutar 🌸✨</div>
-          :todayCl.length?todayCl.map((c,i)=><div key={i} style={{marginBottom:4}}><span style={{background:c.bg,color:c.clr,padding:'4px 10px',borderRadius:14,fontSize:12,fontWeight:700,display:'inline-block'}}>{c.icon} {c.sub}{c.type?` (${c.type})`:''}</span><div className="vt" style={{fontSize:12,color:'var(--paperMut)',marginTop:2}}>{tStr(c.h,c.m)}–{tStr(c.eh,c.em)} · {c.aula}</div></div>)
+          :todayCl.length?todayCl.map((c,i)=><div key={i} style={{marginBottom:4}}><span style={{background:`${c.clr}22`,color:c.clr,padding:'4px 10px',borderRadius:14,fontSize:12,fontWeight:700,display:'inline-block'}}>{c.icon} {c.sub}{c.type?` (${c.type})`:''}</span><div className="vt" style={{fontSize:12,color:'var(--paperMut)',marginTop:2}}>{tStr(c.h,c.m)}–{tStr(c.eh,c.em)} · {c.aula}</div></div>)
           :<div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:14,color:'var(--paperMut)'}}>Sin clase hoy — descansá 🌸</div>}
           <div style={{width:'100%',height:1,background:'var(--paperLine)',margin:'14px 0'}}/>
           <div style={{display:'flex',alignItems:'center',gap:14,justifyContent:'center'}}>
@@ -861,17 +1375,20 @@ function App(){
   return(
     <div className={dark?'dk':''}>
       <div className="grain"/>
+      <div className={`save-indicator${IS_PREVIEW?' preview':saveError?' error':saving?' saving':''}`}>{IS_PREVIEW?'👀 Vista previa · no guarda':saveError?'⚠ No se pudo guardar':saving?'● Guardando cambios...':'✓ Guardado automáticamente'}</div>
       <div className={`nav-wrap${scrolled?' scrolled':''}`}>
-        {TABS.map(t=><button key={t.id} className={`nav-pill${tab===t.id?' on':''}`} onClick={()=>goTab(t.id)}>{t.icon} {t.label}</button>)}
+        {PRIMARY_TABS.map(t=><button key={t.id} className={`nav-pill${tab===t.id?' on':''}`} onClick={()=>goTab(t.id)}>{t.icon} {t.label}</button>)}
+        <div className="more-wrap"><button className={`nav-pill${SECONDARY_TABS.some(t=>t.id===tab)?' on':''}`} onClick={()=>setMoreMenu(v=>!v)}>••• Más</button>{moreMenu&&<div className="more-menu">{SECONDARY_TABS.map(t=><button key={t.id} className={`more-item${tab===t.id?' on':''}`} onClick={()=>goTab(t.id)}>{t.icon} {t.label}</button>)}</div>}</div>
       </div>
       <div className="nav-right">
         {saving&&<span style={{fontSize:12,color:'var(--mut)'}}>💾</span>}
         <button className="nav-pill" onClick={()=>setDark(d=>!d)} style={{padding:'7px 12px'}}>{dark?'☀️':'🌙'}</button>
         <button className="nav-pill on" onClick={()=>setFocus(true)} style={{padding:'7px 12px'}}>✦ Focus</button>
-        <div className="user-bar" onClick={logout} title="Cerrar sesión">
+        <button className="user-bar" onClick={logout} title="Cerrar sesión" aria-label="Cerrar sesión">
           {user.photoURL&&<img src={user.photoURL} alt=""/>}
-          <span>{user.displayName?.split(' ')[0]||'Yo'}</span>
-        </div>
+          <span className="logout-mark" aria-hidden="true">↪</span>
+          <span className="logout-label">Cerrar sesión</span>
+        </button>
       </div>
       <button className={`ham-btn${mobMenu?' open':''}`} onClick={()=>setMobMenu(m=>!m)}>
         <span/><span/><span/>
@@ -888,14 +1405,14 @@ function App(){
         </div>
       </div>
 
-      {tab==='home'&&<div className="hero-sky" style={{background:'linear-gradient(180deg,#0e0618,#1a0e28,#2a1438,#3d1848,#5a2060,#8a4080,#c070a0)'}}>
+      {tab==='home'&&<div className="hero-sky" data-cover-label={cover.label} style={{'--coverColor':cover.color,'--coverAccent':cover.accent}}>
         {STARS.map((s,i)=><div key={i} className="h-star" style={{left:`${s.x}%`,top:`${s.y}%`,width:s.s,height:s.s,background:s.col,boxShadow:`0 0 ${s.s*3}px ${s.col}`,animation:`${s.an} ${s.dur}s ease-in-out ${s.del}s infinite`}}/>)}
         {PETALS.map((p,i)=><div key={i} className="sakura" style={{left:`${p.x}%`,width:p.sz,height:p.sz,animation:`${p.an} ${p.dur}s ${p.del}s linear infinite`,filter:`hue-rotate(${p.hue}deg)`}}><div className="sakura-in" style={{width:'100%',height:'100%',position:'relative'}}/></div>)}
         <div className="hero-moon"/>
         <div className="hero-fade"/>
         <div style={{position:'relative',zIndex:6,width:'100%',maxWidth:860,margin:'0 auto',padding:'0 32px 60px'}}>
-          <div className="vt" style={{fontSize:12,color:'rgba(255,220,240,.7)',letterSpacing:4,marginBottom:6}}>✦ geología · 1er cuatrimestre · 2026 ✦</div>
-          <div style={{fontFamily:"'DM Serif Display',serif",fontSize:'clamp(32px,8vw,64px)',lineHeight:.95,letterSpacing:-2,color:'#fff',textShadow:'0 2px 30px rgba(0,0,0,.25)'}}>mi agenda<br/><span style={{background:'linear-gradient(135deg,#FFD4E0,#E8D4FF)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>universitaria</span></div>
+          <div className="vt" style={{fontSize:12,color:'rgba(255,220,240,.7)',letterSpacing:4,marginBottom:6}}>✦ {profile.degree} · {profile.term} · {profile.yearLabel} ✦</div>
+          <div style={{fontFamily:"'DM Serif Display',serif",fontSize:'clamp(32px,8vw,64px)',lineHeight:.95,letterSpacing:-2,color:'#fff',textShadow:'0 2px 30px rgba(0,0,0,.25)'}}>{cover.title}<br/><span style={{color:'#E7D7D2'}}>{cover.subtitle}</span></div>
           <div style={{display:'flex',gap:6,marginTop:12,flexWrap:'wrap'}}>
             <div className="hero-pill">📅 <b>{dateCap}</b></div>
             <div className="hero-pill">🕐 <b>{timeStr} hs</b></div>
@@ -906,12 +1423,38 @@ function App(){
 
       <div className="scroll-wrap" style={tab!=='home'?{paddingTop:60}:{}}>
         {tab==='home'&&<>
-          <div style={{display:'flex',gap:8,marginBottom:14,marginTop:-10,position:'relative',zIndex:10,flexWrap:'wrap',alignItems:'center'}}>
-            <div className="sticker-badge">⭐ {data.stickers} stickers</div>
-            {computedStreak>0&&<div className="streak-flame">🔥 {computedStreak} {computedStreak===1?'día':'días'}</div>}
-            {weather&&<div style={{fontSize:12,color:'var(--mut)',display:'flex',alignItems:'center',gap:4}}>{WI[weather.code]||'🌡️'} {weather.temp}°C {weather.city}</div>}
-          </div>
-          {tasksOverdue.length>0&&<div className="alert-card" onClick={()=>goTab('tareas')}>
+          {widgetOn('academicSummary')&&<>
+            <div className="academic-summary">
+              <div className="academic-main-card" style={{borderTop:'4px solid var(--lav)'}}><div className="vt" style={{fontSize:12,color:'var(--lav)',letterSpacing:2}}>próxima clase</div>{nextClassInfo?<><div style={{display:'flex',alignItems:'center',gap:10,marginTop:13}}><div style={{width:44,height:44,borderRadius:11,background:`${nextClassInfo.clr}22`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}>{nextClassInfo.icon}</div><div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:19,color:'var(--txt)'}}>{nextClassInfo.sub}</div><div style={{fontSize:12,color:'var(--mut)'}}>{nextClassInfo.aula||'Sin aula cargada'}</div></div></div><div style={{marginTop:'auto',paddingTop:12,display:'flex',justifyContent:'space-between',gap:8,fontSize:13}}><b style={{color:nextClassInfo.happening?'var(--sage)':'var(--txt2)'}}>{nextClassInfo.happening?'Ahora':nextClassInfo.delta===0?'Hoy':nextClassInfo.delta===1?'Mañana':DS[nextClassInfo.idx]}</b><span>{tStr(nextClassInfo.h,nextClassInfo.m)}–{tStr(nextClassInfo.eh,nextClassInfo.em)}</span></div></>:<div style={{margin:'auto',color:'var(--mut)',fontStyle:'italic'}}>No hay clases cargadas.</div>}</div>
+              <div className="academic-main-card" style={{borderTop:'4px solid var(--gold)'}}><div className="vt" style={{fontSize:12,color:'var(--gold)',letterSpacing:2}}>próximo parcial, final o entrega</div>{nextAcademicEvent?(()=>{const tt=TASK_TYPES.find(x=>x.id===nextAcademicEvent.type);const sub=subBy(nextAcademicEvent.sub);return <><div style={{display:'flex',alignItems:'center',gap:10,marginTop:13}}><div style={{width:44,height:44,borderRadius:11,background:'var(--goldS)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}>{tt?.icon||'📌'}</div><div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:19,color:'var(--txt)'}}>{nextAcademicEvent.title}</div><div style={{fontSize:12,color:'var(--mut)'}}>{tt?.label||'Entrega'}{sub?` · ${sub.name}`:''}</div></div></div><div style={{marginTop:'auto',paddingTop:12,display:'flex',justifyContent:'space-between',gap:8,fontSize:13}}><b style={{color:'var(--gold)'}}>{fmtDateShort(nextAcademicEvent.dueDate)}</b><span>{nextAcademicEvent.dueTime||'Sin hora'}</span></div></>})():<div style={{margin:'auto',color:'var(--mut)',fontStyle:'italic'}}>No hay eventos próximos cargados.</div>}</div>
+            </div>
+          </>}
+          {widgetOn('todayCalendar')&&<>
+            <div className="home-section-head"><h2>Mi día de <em>hoy</em></h2><span>Clases y fechas importantes del día</span></div>
+            <div className="today-calendar-wrap">
+              <div className="tearoff">
+                <div className="tearoff-rings">{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
+                <div className="tearoff-month">{MO[now.getMonth()]}</div>
+                <div className="tearoff-number">{now.getDate()}</div>
+                <div className="tearoff-weekday">{DS[now.getDay()]}</div>
+                <div className="tearoff-year">{now.getFullYear()}</div>
+              </div>
+              <div className="today-agenda">
+                <div className="vt" style={{fontSize:12,color:'var(--pink)',letterSpacing:2}}>HOY EN TU AGENDA</div>
+                <div style={{fontFamily:"'DM Serif Display',serif",fontSize:20,color:'var(--txt)',marginTop:4}}>{todayCl.length+tasksToday.length?`${todayCl.length+tasksToday.length} ${todayCl.length+tasksToday.length===1?'actividad':'actividades'}`:'Día libre'}</div>
+                <div className="today-agenda-list">
+                  {todayCl.map((c,i)=><div className="today-agenda-item" key={`class-${i}`} style={{borderLeft:`4px solid ${c.clr}`}}><div className="today-agenda-time">{tStr(c.h,c.m)}<br/>{tStr(c.eh,c.em)}</div><div style={{fontSize:23}}>{c.icon}</div><div className="today-agenda-copy"><b>{c.sub}{c.type?` · ${c.type}`:''}</b><span>{c.aula||'Sin aula cargada'}</span></div></div>)}
+                  {tasksToday.map(t=>{const tt=TASK_TYPES.find(x=>x.id===t.type);const sub=subBy(t.sub);return <div className="today-agenda-item" key={`task-${t.id}`} onClick={()=>openEditTask(t)} style={{borderLeft:`4px solid ${sub?.clr||'var(--gold)'}`,cursor:'pointer'}}><div className="today-agenda-time">{t.dueTime||'TODO EL DÍA'}</div><div style={{fontSize:23}}>{tt?.icon||'📌'}</div><div className="today-agenda-copy"><b>{t.title}</b><span>{tt?.label||'Tarea'}{sub?` · ${sub.name}`:''}</span></div></div>})}
+                  {!todayCl.length&&!tasksToday.length&&<div style={{padding:'28px 10px',textAlign:'center',color:'var(--mut)',fontStyle:'italic'}}>No hay clases ni entregas cargadas para hoy.</div>}
+                </div>
+              </div>
+            </div>
+          </>}
+          {widgetOn('fullCalendar')&&<>
+            <div className="home-section-head"><h2>Calendario <em>completo</em></h2><span>Tocá un día para agregar una tarea o fecha</span></div>
+            <div className="home-month-calendar">{renderMonthView()}</div>
+          </>}
+          {widgetOn('alerts')&&tasksOverdue.length>0&&<div className="alert-card" onClick={()=>goTab('tareas')}>
             <div style={{fontSize:24}}>⚠️</div>
             <div style={{flex:1}}>
               <div style={{fontSize:13,fontWeight:700,color:'var(--rose)'}}>Tenés {tasksOverdue.length} {tasksOverdue.length===1?'tarea vencida':'tareas vencidas'}</div>
@@ -919,7 +1462,7 @@ function App(){
             </div>
             <div style={{fontSize:18,color:'var(--rose)'}}>→</div>
           </div>}
-          {tasksTomorrow.length>0&&<div className="card" style={{marginBottom:14,background:'linear-gradient(135deg,var(--lavS),var(--pinkS))',border:'1px solid var(--lavL)'}}>
+          {widgetOn('alerts')&&tasksTomorrow.length>0&&<div className="card" style={{marginBottom:14,background:'linear-gradient(135deg,var(--lavS),var(--pinkS))',border:'1px solid var(--lavL)'}}>
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
               <div className="vt" style={{fontSize:12,color:'var(--lav)',letterSpacing:2}}>🔔 mañana</div>
               <div style={{fontSize:12,color:'var(--mut)'}}>{tasksTomorrow.length}</div>
@@ -933,7 +1476,7 @@ function App(){
               </div>
             )})}
           </div>}
-          {tasksToday.length>0&&<div className="card" style={{marginBottom:14,background:'linear-gradient(135deg,var(--pinkS),var(--goldS))',border:'1.5px solid var(--pink)'}}>
+          {widgetOn('alerts')&&tasksToday.length>0&&<div className="card" style={{marginBottom:14,background:'linear-gradient(135deg,var(--pinkS),var(--goldS))',border:'1.5px solid var(--pink)'}}>
             <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
               <div className="vt" style={{fontSize:12,color:'var(--pink)',letterSpacing:2}}>📌 para hoy</div>
               <div style={{fontSize:12,color:'var(--mut)'}}>{tasksToday.length}</div>
@@ -948,11 +1491,11 @@ function App(){
             )})}
             {tasksToday.length>4&&<div style={{textAlign:'center',fontSize:12,color:'var(--mut)',marginTop:4}}>+{tasksToday.length-4} más</div>}
           </div>}
-          <div className="card" style={{background:'linear-gradient(135deg,var(--pinkS),var(--lavS))',textAlign:'center',marginBottom:14,border:'1px solid var(--bdr)'}}>
+          {widgetOn('quote')&&<div className="card" style={{background:'linear-gradient(135deg,var(--pinkS),var(--lavS))',textAlign:'center',marginBottom:14,border:'1px solid var(--bdr)'}}>
             <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:15,color:'var(--txt)',lineHeight:1.5}}>"{quote}"</div>
             <div className="vt" style={{fontSize:12,color:'var(--mut)',marginTop:4}}>✦ frase del día</div>
-          </div>
-          <div style={{display:'grid',gridTemplateColumns:'1fr auto',gap:12,marginBottom:14}}>
+          </div>}
+          {widgetOn('mood')&&<div style={{display:'grid',gridTemplateColumns:'1fr auto',gap:12,marginBottom:14}}>
             <div className="card">
               <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:8}}>¿cómo estás hoy?</div>
               <div style={{display:'flex',gap:6,flexWrap:'wrap'}}>{MOODS.map(m=><button key={m} className={`mood-btn${moodT===m?' on':''}`} onClick={()=>setMood(m)}>{m}</button>)}</div>
@@ -961,8 +1504,8 @@ function App(){
               <div style={{fontFamily:"'DM Serif Display',serif",fontSize:36,lineHeight:1,background:'linear-gradient(135deg,var(--pink),var(--lav))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>{nextWeekend}</div>
               <div className="vt" style={{fontSize:12,color:'var(--mut)'}}>p/ el finde</div>
             </div>
-          </div>
-          <div className="sec-t">Hoy <em>{DS[dayIdx]}</em></div>
+          </div>}
+          {widgetOn('today')&&<><div className="sec-t">Hoy <em>{DS[dayIdx]}</em></div>
           <div className="sec-s">{now.getDate()} de {MO[now.getMonth()]}</div>
           {isFreeDay?<div className="free-day">
             <div style={{fontSize:32,marginBottom:6}}>🎉</div>
@@ -970,12 +1513,12 @@ function App(){
             <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',fontSize:14,color:'var(--mut)'}}>Hoy no hay clase — a disfrutar y descansar ✨🌸</div>
           </div>
           :todayCl.length?todayCl.map((c,i)=><div key={i} className="card" style={{marginBottom:10,display:'flex',alignItems:'center',gap:12,borderLeft:`4px solid ${c.clr}`}}>
-            <div style={{width:40,height:40,borderRadius:10,background:c.bg,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{c.icon}</div>
+            <div style={{width:40,height:40,borderRadius:10,background:`${c.clr}22`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18}}>{c.icon}</div>
             <div style={{flex:1}}><div style={{fontSize:14,fontWeight:700,color:'var(--txt)'}}>{c.sub}{c.type?` (${c.type})`:''}</div><div style={{fontSize:12,color:'var(--mut)'}}>{c.aula}</div></div>
             <div style={{textAlign:'right'}}><div style={{fontSize:14,fontWeight:700,color:'var(--txt)'}}>{tStr(c.h,c.m)}</div><div style={{fontSize:12,color:'var(--mut)'}}>{tStr(c.eh,c.em)}</div></div>
           </div>)
-          :<div className="card" style={{textAlign:'center',marginBottom:10}}><div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)',fontSize:14}}>Sin clase hoy — descansá 🌸</div></div>}
-          <div className="sec-t" style={{marginTop:8}}>To-Do <em>List</em></div>
+          :<div className="card" style={{textAlign:'center',marginBottom:10}}><div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)',fontSize:14}}>Sin clase hoy — descansá 🌸</div></div>}</>}
+          {widgetOn('todo')&&<><div className="sec-t" style={{marginTop:8}}>To-Do <em>List</em></div>
           <div className="sec-s">Organizá tus pendientes</div>
           <div className="card" style={{marginBottom:14}}>
             <div style={{display:'flex',gap:8,marginBottom:10}}>
@@ -988,13 +1531,13 @@ function App(){
             {data.todos.length===0&&<div style={{textAlign:'center',fontSize:13,color:'var(--mut)',padding:12,fontStyle:'italic'}}>Sin tareas todavía ✨</div>}
             {data.todos.slice(0,8).map(t=><div key={t.id} className="todo-item">
               <div className={`todo-check${t.done?' on':''}`} onClick={()=>togTodo(t.id)}>{t.done?'✓':''}</div>
-              <span style={{flex:1,textDecoration:t.done?'line-through':'none',opacity:t.done?.5:1,color:'var(--txt)'}}>{t.text}</span>
+              <input value={t.text} onChange={e=>updTodo(t.id,e.target.value)} style={{flex:1,border:'none',background:'transparent',outline:'none',fontFamily:"'Inter',sans-serif",fontSize:13,textDecoration:t.done?'line-through':'none',opacity:t.done?.5:1,color:'var(--txt)',minWidth:0}}/>
               <span style={{fontSize:12,padding:'2px 6px',borderRadius:8,background:t.cat==='urgente'?'#FFE0E0':t.cat==='parcial'?'var(--lavL)':'var(--goldS)',color:t.cat==='urgente'?'var(--rose)':t.cat==='parcial'?'var(--lav)':'var(--gold)',fontWeight:600}} className="vt">{t.cat}</span>
               <button onClick={()=>delTodo(t.id)} style={{background:'none',border:'none',cursor:'pointer',color:'var(--mut)',fontSize:16}}>×</button>
             </div>)}
             {data.todos.length>8&&<div style={{textAlign:'center',fontSize:12,color:'var(--mut)',marginTop:6}}>+{data.todos.length-8} más</div>}
-          </div>
-          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:8}}>
+          </div></>}
+          {widgetOn('facultyTasks')&&<><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:8}}>
             <div className="sec-t">Tareas <em>de la facu</em> 📋</div>
             <button className="btn btn-s" onClick={()=>goTab('tareas')} style={{fontSize:12,padding:'6px 12px'}}>Ver kanban →</button>
           </div>
@@ -1015,20 +1558,22 @@ function App(){
                 </div>
               )})}
             </>}
-          </div>
-          <div className="sec-t">Agua <em>del día</em> 💧</div>
+          </div></>}
+          {widgetOn('water')&&<><div className="sec-t">Agua <em>del día</em> 💧</div>
           <div className="sec-s">{waterN}/8 vasos</div>
           <div className="card" style={{marginBottom:14}}>
             <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
               {Array.from({length:8},(_,i)=><button key={i} className={`water-drop${i<waterN?' on':''}`} onClick={()=>setWater(i<waterN?i:i+1)}>{i<waterN?'💧':'○'}</button>)}
             </div>
-          </div>
+          </div></>}
+          {widgetOn('journey')&&<div className="card" onClick={()=>goTab('trayectoria')} style={{marginBottom:14,cursor:'pointer',display:'flex',alignItems:'center',gap:14,borderLeft:'4px solid var(--sage)'}}><div style={{fontSize:28}}>🎓</div><div style={{flex:1}}><div style={{fontWeight:700,color:'var(--txt)'}}>Mi trayectoria</div><div style={{fontSize:12,color:'var(--mut)'}}>{(data.journeyYears||[]).reduce((n,y)=>n+(y.subjects||[]).filter(s=>s.name.trim()).length,0)} materias aprobadas · {(data.journeyYears||[]).length} años cargados</div></div><span style={{color:'var(--sage)'}}>→</span></div>}
+          {widgetOn('resources')&&pinnedBibliography.length>0&&<div className="card" style={{marginBottom:14}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}><div style={{fontWeight:700}}>📚 Bibliografía destacada</div><button className="btn btn-s" onClick={()=>goTab('biblioteca')} style={{fontSize:12,padding:'5px 9px'}}>Ver biblioteca</button></div>{pinnedBibliography.slice(0,4).map(x=><a key={x.id} href={x.url} target="_blank" rel="noopener" style={{display:'block',padding:'6px 0',borderBottom:'1px solid var(--bdr)',color:'var(--lav)',fontSize:13,textDecoration:'none'}}>{x.title} ↗</a>)}</div>}
         </>}
 
         {tab==='agenda'&&<>
           <div className="sec-t">Mis <em>Materias</em></div>
-          <div className="sec-s">Licenciatura en Geología · 1er año</div>
-          {SUBS.map((s,i)=>{
+          <div className="sec-s">{profile.degree} · {profile.year}</div>
+          {subjects.map((s,i)=>{
             const subTasks=(data.tasks||[]).filter(t=>t.sub===s.name);
             const subDone=subTasks.filter(t=>isDoneCol(t.status)).length;
             const subTotal=subTasks.length;
@@ -1037,9 +1582,9 @@ function App(){
             <div key={i} className="card" style={{marginBottom:10,borderLeft:`4px solid ${s.clr}`}}>
               <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:6}}>
                 <span style={{fontSize:22}}>{s.icon}</span>
-                <div style={{flex:1}}><div style={{fontSize:15,fontWeight:700,color:'var(--txt)'}}>{s.name}</div><div style={{fontSize:12,color:'var(--mut)'}}>{s.aula}</div></div>
+                <div style={{flex:1}}><div style={{fontSize:15,fontWeight:700,color:'var(--txt)'}}>{s.name}</div><div style={{fontSize:12,color:'var(--mut)'}}>{subjectRooms(s.name)||s.aula||'Sin aula cargada'}</div></div>
               </div>
-              <div style={{fontSize:13,color:'var(--txt2)',lineHeight:1.6}}>{s.days}</div>
+              <div style={{fontSize:13,color:'var(--txt2)',lineHeight:1.6}}>{subjectSchedule(s.name)||'Sin horarios cargados'}</div>
               {subTotal>0&&<div style={{marginTop:8}}>
                 <div style={{display:'flex',justifyContent:'space-between',fontSize:12,color:'var(--mut)'}} className="vt"><span>tareas</span><span>{subDone}/{subTotal} · {pct}%</span></div>
                 <div className="progress-bar"><div className="progress-bar-fill" style={{width:pct+'%',background:s.clr}}/></div>
@@ -1051,15 +1596,15 @@ function App(){
               </div>}
             </div>);
           })}
-          <div className="card" style={{marginBottom:14,textAlign:'center',background:'var(--card2)',border:'1px dashed var(--bdr)',padding:16}}>
-            <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:4}}>día libre</div>
-            <div style={{fontFamily:"'DM Serif Display',serif",fontSize:16,color:'var(--txt)',marginBottom:2}}>🎉 Jueves</div>
+          {freeDays.length>0&&<div className="card" style={{marginBottom:14,textAlign:'center',background:'var(--card2)',border:'1px dashed var(--bdr)',padding:16}}>
+            <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:4}}>{freeDays.length===1?'día libre':'días libres'}</div>
+            <div style={{fontFamily:"'DM Serif Display',serif",fontSize:16,color:'var(--txt)',marginBottom:2}}>🎉 {freeDays.map(i=>DS[i]).join(' · ')}</div>
             <div style={{fontSize:13,color:'var(--mut)',fontStyle:'italic'}}>Sin clase — a disfrutar</div>
-          </div>
+          </div>}
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',marginTop:8,gap:8,flexWrap:'wrap'}}>
             <div>
               <div className="sec-t">Mi <em>Calendario</em></div>
-              <div className="sec-s">{agendaView==='week'?'Vista de la semana · horario Argentina':'Vista mensual · todos los eventos'}</div>
+              <div className="sec-s">{agendaView==='week'?`Vista de la semana · ${profile.scheduleLabel}`:'Vista mensual · todos los eventos'}</div>
             </div>
             <div className="toggle-btns">
               <button className={`toggle-btn${agendaView==='week'?' on':''}`} onClick={()=>setAgendaView('week')}>📅 Semanal</button>
@@ -1067,20 +1612,20 @@ function App(){
             </div>
           </div>
           {agendaView==='week'?renderPlanner():renderMonthView()}
-          <div className="sec-t" style={{marginTop:18}}>Fechas de <em>Parciales</em></div>
-          <div className="sec-s">Cargá los parciales como tareas y aparecerán acá</div>
+          <div className="sec-t" style={{marginTop:18}}>Fechas de <em>Parciales y Finales</em></div>
+          <div className="sec-s">Cargalos como tareas y aparecerán acá</div>
           {(()=>{
-            const parciales=(data.tasks||[]).filter(t=>t.type==='parcial'&&t.dueDate&&!isDoneCol(t.status)).sort((a,b)=>a.dueDate<b.dueDate?-1:1);
+            const parciales=(data.tasks||[]).filter(t=>(t.type==='parcial'||t.type==='final')&&t.dueDate&&!isDoneCol(t.status)).sort((a,b)=>a.dueDate<b.dueDate?-1:1);
             if(parciales.length===0)return(<div className="card" style={{textAlign:'center',marginBottom:14}}>
               <div style={{fontSize:36,marginBottom:8}}>📋</div>
-              <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)',fontSize:14}}>Cuando salgan las fechas,<br/>las cargás como tarea tipo "Parcial" ✨</div>
+              <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)',fontSize:14}}>Cuando salgan las fechas,<br/>las cargás como "Parcial" o "Final" ✨</div>
             </div>);
             return parciales.map(p=>{const sub=subBy(p.sub);const overdue=p.dueDate<dateKey(now);return(
               <div key={p.id} className="card" style={{marginBottom:8,display:'flex',alignItems:'center',gap:12,borderLeft:`4px solid ${sub?sub.clr:'var(--rose)'}`,cursor:'pointer'}} onClick={()=>openEditTask(p)}>
-                <div style={{fontSize:22}}>{sub?sub.icon:'📝'}</div>
+                <div style={{fontSize:22}}>{p.type==='final'?'🎯':(sub?sub.icon:'📝')}</div>
                 <div style={{flex:1}}>
                   <div style={{fontSize:14,fontWeight:700,color:'var(--txt)'}}>{p.title}</div>
-                  {sub&&<div style={{fontSize:12,color:sub.clr}}>{sub.name}</div>}
+                  <div style={{fontSize:12,color:sub?sub.clr:'var(--mut)'}}>{sub?`${sub.name} · `:''}{p.type==='final'?'Final':'Parcial'}</div>
                 </div>
                 <div style={{textAlign:'right'}}>
                   <div className="vt" style={{fontSize:12,color:overdue?'var(--rose)':'var(--gold)',background:overdue?'#FFE0E0':'var(--goldS)',padding:'2px 8px',borderRadius:8,letterSpacing:1}}>{fmtDateShort(p.dueDate)}{p.dueTime?` ${p.dueTime}`:''}</div>
@@ -1108,7 +1653,7 @@ function App(){
               {n:cols[1]?tasksByStatus(cols[1].id).length:0,l:cols[1]?cols[1].label:'-',c:cols[1]?cols[1].accent:'var(--mut)'},
               {n:tasksDoneThisWeek,l:'Hechas (7d)',c:'var(--sage)'},
               {n:tasksOverdue.length,l:'Vencidas',c:'var(--rose)'},
-              {n:computedStreak,l:'🔥 Racha',c:'#FF7090'}
+              {n:computedStreak,l:'🔥 Racha',c:'var(--gold)'}
             ].map((s,i)=><div key={i} className="card kb-stat" style={{padding:8}}>
               <div className="kb-stat-n" style={{color:s.c}}>{s.n}</div>
               <div className="kb-stat-l">{s.l}</div>
@@ -1119,7 +1664,7 @@ function App(){
               <input className="inp" placeholder="🔍 Buscar..." value={taskSearch} onChange={e=>setTaskSearch(e.target.value)} style={{flex:'1 1 140px',minWidth:0}}/>
               <select className="inp" value={taskFilter} onChange={e=>setTaskFilter(e.target.value)} style={{flex:'0 0 auto',width:'auto',minWidth:130}}>
                 <option value="all">Todas las materias</option>
-                {SUBS.map(s=><option key={s.name} value={s.name}>{s.icon} {s.name}</option>)}
+                {subjects.map(s=><option key={s.name} value={s.name}>{s.icon} {s.name}</option>)}
               </select>
               {(taskSearch||taskFilter!=='all')&&<button className="btn btn-s" onClick={()=>{setTaskSearch('');setTaskFilter('all')}} style={{padding:'8px 12px',fontSize:12}}>Limpiar</button>}
               {kbEdit&&data.kanbanCols&&data.kanbanCols.length>0&&<button className="btn btn-s" onClick={resetCols} style={{padding:'8px 12px',fontSize:12}}>↺ Reset cols</button>}
@@ -1194,7 +1739,7 @@ function App(){
             {kbEdit&&cols.length<5&&<button className="kb-add-col" onClick={addCol}>+ Agregar columna</button>}
           </div>
           {(data.tasks||[]).length===0&&<div className="card" style={{textAlign:'center',marginTop:14,padding:24}}>
-            <div style={{fontSize:40,marginBottom:8}}>🌸</div>
+            <div style={{fontFamily:"'Libre Baskerville',serif",fontSize:34,marginBottom:8,color:'var(--lav)'}}>✎</div>
             <div style={{fontFamily:"'DM Serif Display',serif",fontSize:18,color:'var(--txt)',marginBottom:4}}>Empezá a organizarte</div>
             <div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)',fontSize:14,marginBottom:12}}>Tirá tu primer parcial, TP o tarea acá ✨</div>
             <div style={{display:'flex',gap:8,justifyContent:'center',flexWrap:'wrap'}}>
@@ -1230,25 +1775,35 @@ function App(){
           <div className="sec-t">Hábitos <em>del día</em></div>
           <div className="sec-s">Marcá lo que cumpliste hoy</div>
           <div className="card" style={{marginBottom:14}}>
-            {HABITS_DEF.map((h,i)=><div key={i} className="habit-row">
+            {habitLabels.map((h,i)=><div key={i} className="habit-row">
               <div className={`habit-check${habitsT[i]?' on':''}`} onClick={()=>togHabit(i)}>{habitsT[i]?'✓':''}</div>
               <span style={{fontSize:14,flex:1,color:'var(--txt)'}}>{h}</span>
               {habitsT[i]&&<span style={{fontSize:13,color:'var(--sage)'}}>✓</span>}
             </div>)}
             <div style={{textAlign:'center',marginTop:10,fontSize:13,color:'var(--mut)'}}>
-              {habitsT.filter(Boolean).length}/4 {habitsT.every(Boolean)&&'🎉 ¡Día perfecto!'}
+              {habitsT.filter(Boolean).length}/{habitLabels.length} {habitLabels.length>0&&habitsT.every(Boolean)&&'🎉 ¡Día perfecto!'}
             </div>
           </div>
           <div className="sec-t">Cargar <em>Nota</em></div>
           <div className="sec-s">Registrá tus calificaciones</div>
           <div className="card" style={{marginBottom:14}}>
             <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8,marginBottom:8}}>
-              <select className="inp" value={grSub} onChange={e=>setGrSub(e.target.value)}>{SUBS.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}</select>
+              <select className="inp" value={grSub} onChange={e=>setGrSub(e.target.value)}>{subjects.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}</select>
               <input className="inp" placeholder="Ej: Parcial 1" value={grName} onChange={e=>setGrName(e.target.value)}/>
               <input className="inp" placeholder="Nota" type="number" value={grScore} onChange={e=>setGrScore(e.target.value)}/>
               <input className="inp" placeholder="Sobre (10)" type="number" value={grTotal} onChange={e=>setGrTotal(e.target.value)}/>
             </div>
             <button className="btn btn-p" style={{width:'100%'}} onClick={addGrade}>Guardar nota</button>
+            {Object.entries(data.grades).flatMap(([sub,gs])=>gs.map((g,i)=>({sub,g,i}))).length>0&&<div style={{marginTop:12,paddingTop:12,borderTop:'1px solid var(--bdr)'}}>
+              <div className="vt" style={{fontSize:12,color:'var(--mut)',marginBottom:8}}>notas cargadas · podés corregirlas</div>
+              {Object.entries(data.grades).flatMap(([sub,gs])=>gs.map((g,i)=>({sub,g,i}))).map(({sub,g,i})=><div key={`${sub}-${i}`} className="grade-edit-grid">
+                <div style={{fontSize:12,color:'var(--mut)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{sub}</div>
+                <input className="inp" value={g.name} onChange={e=>updGrade(sub,i,{name:e.target.value})}/>
+                <input className="inp" type="number" step="any" value={g.score} onChange={e=>updGrade(sub,i,{score:+e.target.value})}/>
+                <input className="inp" type="number" step="any" value={g.total} onChange={e=>updGrade(sub,i,{total:+e.target.value})}/>
+                <button className="btn btn-s" onClick={()=>delGrade(sub,i)} style={{color:'var(--rose)',padding:'9px 10px'}}>×</button>
+              </div>)}
+            </div>}
           </div>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
             <div className="sec-t">Notas <em>Rápidas</em> 📝</div>
@@ -1290,7 +1845,7 @@ function App(){
             </div>
             {data.achievements.length===0&&<div style={{textAlign:'center',fontSize:13,color:'var(--mut)',fontStyle:'italic',padding:8}}>Acá van tus logros ✨</div>}
             {data.achievements.slice(0,10).map(a=><div key={a.id} style={{display:'flex',alignItems:'center',gap:8,padding:'6px 0',borderBottom:'1px solid var(--bdr)',fontSize:13}}>
-              <span>🌟</span><span style={{flex:1,color:'var(--txt)'}}>{a.text}</span><span style={{fontSize:12,color:'var(--mut)'}}>{a.date.slice(5)}</span>
+              <span>🌟</span><input value={a.text} onChange={e=>updAch(a.id,e.target.value)} style={{flex:1,border:'none',background:'transparent',outline:'none',fontFamily:"'Inter',sans-serif",fontSize:13,color:'var(--txt)',minWidth:0}}/><span style={{fontSize:12,color:'var(--mut)'}}>{a.date.slice(5)}</span><button onClick={()=>delAch(a.id)} style={{background:'none',border:'none',cursor:'pointer',color:'var(--mut)',fontSize:16}}>×</button>
             </div>)}
           </div>
           <div className="sec-t">Mis <em>Stats</em></div>
@@ -1310,7 +1865,315 @@ function App(){
             </div>
           </>}
         </>}
+
+        {tab==='trayectoria'&&<>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:10,flexWrap:'wrap'}}>
+            <div><div className="sec-t">Mi <em>Trayectoria</em> 🎓</div><div className="sec-s">Agregá solamente los años que necesites; la línea crece con vos</div></div>
+            <button className="btn btn-p" onClick={addJourneyYear}>+ Agregar año</button>
+          </div>
+          <div className="card" style={{marginBottom:14,background:'linear-gradient(135deg,var(--pinkS),var(--lavS))'}}>
+            <div className="vt" style={{fontSize:12,color:'var(--mut)',letterSpacing:2}}>materias aprobadas</div>
+            <div style={{fontFamily:"'DM Serif Display',serif",fontSize:38,color:'var(--pink)',lineHeight:1.1}}>{(data.journeyYears||[]).reduce((n,y)=>n+(y.subjects||[]).filter(s=>s.name.trim()).length,0)}</div>
+            <div style={{fontSize:13,color:'var(--mut)'}}>en {(data.journeyYears||[]).length} {(data.journeyYears||[]).length===1?'año cargado':'años cargados'} · sin duración fija</div>
+          </div>
+          {(data.journeyYears||[]).length===0?<div className="card" style={{textAlign:'center',padding:28,marginBottom:24}}>
+            <div style={{fontSize:34,marginBottom:8}}>🌱</div><div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)'}}>Empezá agregando el primer año de su recorrido.</div>
+          </div>:<div className="journey">
+            {(data.journeyYears||[]).map((y,yi)=><div className="journey-year" key={y.id}>
+              <div className="journey-dot" style={{borderColor:COL_PALETTE[yi%COL_PALETTE.length]}}/>
+              <div className="card" style={{borderLeft:`4px solid ${COL_PALETTE[yi%COL_PALETTE.length]}`}}>
+                <div style={{display:'flex',gap:8,alignItems:'center',marginBottom:8}}>
+                  <input className="inp" value={y.label} onChange={e=>updJourneyYear(y.id,e.target.value)} style={{fontFamily:"'DM Serif Display',serif",fontSize:17,fontWeight:700}}/>
+                  <button className="btn btn-s" onClick={()=>{if(confirm(`¿Borrar ${y.label} y sus materias aprobadas?`))delJourneyYear(y.id)}} style={{color:'var(--rose)',padding:'9px 11px'}}>🗑</button>
+                </div>
+                {(y.subjects||[]).length===0&&<div style={{fontSize:13,color:'var(--mut)',fontStyle:'italic',padding:'5px 0 10px'}}>Todavía no cargaste materias aprobadas.</div>}
+                {(y.subjects||[]).map(s=><div className="journey-subject" key={s.id}><span style={{color:'var(--sage)',fontSize:16}}>✓</span><input value={s.name} onChange={e=>updJourneySubject(y.id,s.id,e.target.value)} placeholder="Nombre de la materia aprobada"/><button onClick={()=>delJourneySubject(y.id,s.id)} style={{background:'none',border:'none',cursor:'pointer',color:'var(--mut)',fontSize:17}}>×</button></div>)}
+                <button className="btn btn-s" onClick={()=>addJourneySubject(y.id)} style={{marginTop:10,fontSize:12}}>+ Materia aprobada</button>
+              </div>
+            </div>)}
+          </div>}
+        </>}
+
+        {tab==='tablero'&&<>
+          <div className="sec-t">Mi <em>Tablero</em> 📌</div>
+          <div className="sec-s">Post-its, ideas y escritura libre con Apple Pencil</div>
+          <div className="cork-board">
+            <div className="cork-head"><div><div className="cork-title">Tablero de corcho</div><div style={{fontSize:12,color:'rgba(255,248,236,.78)'}}>tocá, escribí o dibujá lo que necesites</div></div><button className="btn btn-p" onClick={addBoardNote}>+ Post-it</button></div>
+            {(data.boardNotes||[]).length===0&&<div style={{position:'relative',zIndex:2,textAlign:'center',padding:'22px 12px',marginBottom:16,color:'#fff4e4',fontFamily:"'Playfair Display',serif",fontStyle:'italic',background:'rgba(80,39,16,.18)',borderRadius:12,border:'1px dashed rgba(255,244,228,.45)'}}>El corcho está vacío. Agregá un post-it o empezá a escribir abajo ✨</div>}
+            <div className="sticky-grid">
+              {(data.boardNotes||[]).map((n,i)=><div className="cork-sticky" key={n.id} onClick={()=>setOpenBoardNoteId(n.id)} style={{background:n.color||CORK_NOTE_COLORS[0],'--rot':`${i%2===0?-1.5:1.2}deg`,cursor:'pointer'}}>
+                <div className="cork-pin"/>
+                <button onClick={e=>{e.stopPropagation();delBoardNote(n.id)}} style={{position:'absolute',right:8,top:7,background:'none',border:'none',cursor:'pointer',color:'#755c50',fontSize:18}}>×</button>
+                <div style={{minHeight:74,color:'#3b2a24',fontFamily:"'Playfair Display',serif",fontSize:15,lineHeight:1.5,whiteSpace:'pre-wrap',overflow:'hidden'}}>{n.text||'Post-it sin texto'}</div>
+                <div className="postit-preview">{n.strokes?.length?`✏️ ${n.strokes.length} trazos adjuntos`:'Tocá para escribir o dibujar'}</div>
+                <div style={{display:'flex',gap:5,marginTop:8}}>{CORK_NOTE_COLORS.map(c=><button key={c} onClick={e=>{e.stopPropagation();updBoardNote(n.id,{color:c})}} aria-label={`Color ${c}`} style={{width:18,height:18,borderRadius:'50%',background:c,border:n.color===c?'2px solid #5b4135':'1px solid rgba(70,45,30,.25)',cursor:'pointer'}}/>)}</div>
+              </div>)}
+            </div>
+            <div style={{position:'relative',zIndex:2,textAlign:'center',color:'#fff2df',fontSize:13,padding:'8px'}}>Cada post-it guarda su propio texto y dibujo. Tocá uno para abrirlo.</div>
+          </div>
+          <div style={{fontSize:12,color:'var(--mut)',marginTop:10,textAlign:'center'}}>El lápiz responde a la presión del Apple Pencil. Cada dibujo queda adjunto solamente a su post-it.</div>
+        </>}
+
+        {tab==='cuadernos'&&<>
+          {!activeNotebook?<>
+            <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:10,flexWrap:'wrap'}}><div><div className="sec-t">Mis <em>Cuadernos</em> 📓</div><div className="sec-s">Páginas de texto y escritura libre para cada tema</div></div><button className="btn btn-p" onClick={addNotebook}>+ Nuevo cuaderno</button></div>
+            {(data.notebooks||[]).length===0&&<div className="card" style={{textAlign:'center',padding:32,marginBottom:20}}><div style={{fontSize:38,marginBottom:8}}>📚</div><div style={{fontFamily:"'Playfair Display',serif",fontStyle:'italic',color:'var(--mut)'}}>Creá un cuaderno para empezar a tomar apuntes.</div></div>}
+            <div className="notebook-grid">{(data.notebooks||[]).map((b,i)=><div key={b.id} className="notebook-cover" style={{background:b.color||COL_PALETTE[i%COL_PALETTE.length]}} onClick={()=>openNotebook(b)}><div className="vt" style={{fontSize:12,opacity:.72,letterSpacing:2}}>cuaderno</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:24,lineHeight:1.1,marginTop:10}}>{b.title}</div><div style={{position:'absolute',bottom:16,left:28,fontSize:12,opacity:.8}}>{(b.pages||[]).length} {(b.pages||[]).length===1?'página':'páginas'} · abrir →</div></div>)}</div>
+          </>:<>
+            <div style={{display:'flex',justifyContent:'space-between',gap:10,alignItems:'center',marginBottom:12,flexWrap:'wrap'}}><button className="btn btn-s" onClick={()=>{setActiveNotebookId(null);setActivePageId(null)}}>← Mis cuadernos</button><button className="btn btn-s" onClick={()=>{if(confirm(`¿Borrar ${activeNotebook.title} y todas sus páginas?`))delNotebook(activeNotebook.id)}} style={{color:'var(--rose)'}}>🗑 Borrar cuaderno</button></div>
+            <div className="card" style={{marginBottom:12}}><div style={{display:'grid',gridTemplateColumns:'minmax(180px,1fr) 110px',gap:8,alignItems:'end'}}><div><label className="modal-fld-l">Nombre del cuaderno</label><input className="inp" value={activeNotebook.title} onChange={e=>updNotebook(activeNotebook.id,{title:e.target.value})}/></div><div><label className="modal-fld-l">Color</label><input className="inp" type="color" value={activeNotebook.color} onChange={e=>updNotebook(activeNotebook.id,{color:e.target.value})} style={{height:40,padding:4}}/></div></div></div>
+            <div className="notebook-editor">
+              <div className="page-list"><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}><div className="vt" style={{fontSize:12,color:'var(--mut)'}}>páginas</div><button className="btn btn-p" onClick={()=>addNotebookPage(activeNotebook.id)} style={{padding:'5px 9px',fontSize:12}}>+</button></div>{(activeNotebook.pages||[]).map((p,i)=><div key={p.id} className={`page-list-item${activePageId===p.id?' on':''}`} onClick={()=>setActivePageId(p.id)}><span>📄</span><span style={{flex:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{p.title||`Página ${i+1}`}</span></div>)}</div>
+              <div>{!activePage?<div className="card" style={{textAlign:'center',padding:28}}><div style={{color:'var(--mut)',fontStyle:'italic',marginBottom:10}}>Este cuaderno todavía no tiene páginas.</div><button className="btn btn-p" onClick={()=>addNotebookPage(activeNotebook.id)}>+ Crear página</button></div>:<>
+                <div className="notebook-paper"><div style={{display:'flex',gap:8,alignItems:'center',marginBottom:12}}><input value={activePage.title} onChange={e=>updNotebookPage(activeNotebook.id,activePage.id,{title:e.target.value})} style={{flex:1,border:'none',borderBottom:'1px solid #d9cdbb',background:'transparent',outline:'none',fontFamily:"'DM Serif Display',serif",fontSize:21,color:'#2f2b2a',padding:'4px 0'}}/><button className="btn btn-s" onClick={()=>{if(confirm('¿Borrar esta página?'))delNotebookPage(activeNotebook.id,activePage.id)}} style={{color:'var(--rose)',padding:'7px 10px'}}>🗑</button></div><textarea value={activePage.text} onChange={e=>updNotebookPage(activeNotebook.id,activePage.id,{text:e.target.value})} placeholder="Empezá a escribir tus apuntes..."/></div>
+                <div style={{marginTop:12}}><DrawingBoard strokes={activePage.strokes||[]} onChange={strokes=>updNotebookPage(activeNotebook.id,activePage.id,{strokes})}/></div>
+              </>}</div>
+            </div>
+          </>}
+        </>}
+
+        {tab==='biblioteca'&&<>
+          <div className="sec-t">Mi <em>Biblioteca</em> 📚</div><div className="sec-s">PDFs propios y enlaces de bibliografía en un solo lugar</div>
+          <div className="card" style={{marginBottom:18}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,flexWrap:'wrap'}}><div><div style={{fontWeight:700,color:'var(--txt)'}}>Documentos PDF</div><div style={{fontSize:12,color:'var(--mut)',marginTop:2}}>Se guardan en su espacio privado de Firebase</div></div><label className="btn btn-p" style={{cursor:'pointer',opacity:uploadingPdf?0.6:1}}>{uploadingPdf?'Subiendo...':'+ Agregar PDF'}<input type="file" accept="application/pdf,.pdf" onChange={uploadPdf} disabled={uploadingPdf} style={{display:'none'}}/></label></div></div>
+          {(data.pdfs||[]).length===0&&<div className="card" style={{textAlign:'center',marginBottom:18,color:'var(--mut)',fontStyle:'italic'}}>Todavía no agregó PDFs.</div>}
+          <div className="library-grid">{(data.pdfs||[]).map(pdf=><div className="resource-card" key={pdf.id}><div style={{fontSize:30}}>📄</div><input value={pdf.title} onChange={e=>up(d=>({...d,pdfs:(d.pdfs||[]).map(p=>p.id===pdf.id?{...p,title:e.target.value}:p)}))} style={{border:'none',background:'transparent',outline:'none',fontWeight:700,color:'var(--txt)',fontFamily:"'Inter',sans-serif",fontSize:14}}/><div style={{fontSize:12,color:'var(--mut)'}}>{pdf.size?`${(pdf.size/1048576).toFixed(1)} MB`:'PDF'}{IS_PREVIEW?' · demostración':''}</div><div style={{display:'flex',gap:7,marginTop:'auto'}}>{pdf.url?<a className="btn btn-p" href={pdf.url} target="_blank" rel="noopener" style={{textDecoration:'none',textAlign:'center',flex:1}}>Abrir</a>:<button className="btn btn-s" disabled style={{flex:1,opacity:.55}}>Vista previa</button>}<button className="btn btn-s" onClick={()=>{if(confirm(`¿Borrar ${pdf.title}?`))delPdf(pdf)}} style={{color:'var(--rose)'}}>🗑</button></div></div>)}</div>
+          <div className="sec-t">Enlaces de <em>Bibliografía</em></div><div className="sec-s">Podés destacar los más importantes para verlos también en Inicio</div>
+          <div className="card" style={{marginBottom:14}}><div className="library-add-grid"><div><label className="modal-fld-l">Título</label><input className="inp" value={bibTitle} onChange={e=>setBibTitle(e.target.value)} placeholder="Libro, artículo..."/></div><div><label className="modal-fld-l">Enlace</label><input className="inp" value={bibUrl} onChange={e=>setBibUrl(e.target.value)} placeholder="https://..."/></div><div><label className="modal-fld-l">Materia</label><select className="inp" value={bibSub} onChange={e=>setBibSub(e.target.value)}><option value="">General</option>{subjects.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}</select></div><button className="btn btn-p" onClick={addBib} disabled={!bibTitle.trim()||!bibUrl.trim()} style={{opacity:bibTitle.trim()&&bibUrl.trim()?1:.5}}>Agregar</button></div></div>
+          {(data.bibliography||[]).length===0&&<div className="card" style={{textAlign:'center',marginBottom:18,color:'var(--mut)',fontStyle:'italic'}}>Todavía no agregó enlaces.</div>}
+          <div className="library-grid">{(data.bibliography||[]).map(x=><div className="resource-card" key={x.id}><div style={{display:'flex',justifyContent:'space-between',gap:6}}><span style={{fontSize:25}}>🔗</span><button className="btn btn-s" onClick={()=>updBib(x.id,{pinned:!x.pinned})} style={{padding:'5px 9px',color:x.pinned?'var(--gold)':'var(--mut)'}} title="Mostrar en Inicio">{x.pinned?'★':'☆'}</button></div><input value={x.title} onChange={e=>updBib(x.id,{title:e.target.value})} style={{border:'none',background:'transparent',outline:'none',fontWeight:700,color:'var(--txt)',fontFamily:"'Inter',sans-serif",fontSize:14}}/><input className="inp" value={x.url} onChange={e=>updBib(x.id,{url:e.target.value})} style={{fontSize:12}}/>{x.sub&&<div style={{fontSize:12,color:'var(--lav)'}}>{x.sub}</div>}<div style={{display:'flex',gap:7,marginTop:'auto'}}><a className="btn btn-p" href={x.url} target="_blank" rel="noopener" style={{textDecoration:'none',textAlign:'center',flex:1}}>Abrir ↗</a><button className="btn btn-s" onClick={()=>delBib(x.id)} style={{color:'var(--rose)'}}>🗑</button></div></div>)}</div>
+        </>}
+
+        {tab==='personalizar'&&<>
+          <div className="sec-t">Personalizar <em>mi agenda</em> ⚙️</div>
+          <div className="sec-s">Todo se guarda automáticamente en tu cuenta</div>
+          <div className={`section-save-status${IS_PREVIEW?' preview':saveError?' error':saving?' saving':''}`}>
+            <div><div>{IS_PREVIEW?'Vista previa: los cambios de esta sesión no se guardan':saveError?'No se pudieron guardar los últimos cambios':saving?'Guardando los cambios…':'Guardado automáticamente'}</div><div style={{fontSize:10,fontWeight:400,opacity:.8,marginTop:2}}>{IS_PREVIEW?'Al iniciar sesión, esta sección usa autoguardado.':saveError?'Revisá tu conexión antes de seguir editando.':'No necesitás presionar ningún botón.'}</div></div>
+          </div>
+
+          <div className="sec-t">Tapa de <em>mi agenda</em></div>
+          <div className="sec-s">Personalizá el título y los colores que aparecen en Inicio</div>
+          <div className="card" style={{marginBottom:14}}>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:10}}>
+              <div><label className="modal-fld-l">Título</label><input className="inp" value={cover.title} onChange={e=>up(d=>({...d,cover:{...COVER_DEF,...d.cover,title:e.target.value}}))}/></div>
+              <div><label className="modal-fld-l">Segunda línea</label><input className="inp" value={cover.subtitle} onChange={e=>up(d=>({...d,cover:{...COVER_DEF,...d.cover,subtitle:e.target.value}}))}/></div>
+              <div style={{gridColumn:'1/-1'}}><label className="modal-fld-l">Sello de la tapa</label><input className="inp" value={cover.label} onChange={e=>up(d=>({...d,cover:{...COVER_DEF,...d.cover,label:e.target.value}}))} maxLength={48}/></div>
+              <div><label className="modal-fld-l">Color de tapa</label><input className="inp" type="color" value={cover.color} onChange={e=>up(d=>({...d,cover:{...COVER_DEF,...d.cover,color:e.target.value}}))} style={{height:42,padding:4}}/></div>
+              <div><label className="modal-fld-l">Color del lomo</label><input className="inp" type="color" value={cover.accent} onChange={e=>up(d=>({...d,cover:{...COVER_DEF,...d.cover,accent:e.target.value}}))} style={{height:42,padding:4}}/></div>
+            </div>
+          </div>
+
+          <div className="card" style={{marginBottom:14}}>
+            <div style={{fontFamily:"'DM Serif Display',serif",fontSize:18,color:'var(--txt)',marginBottom:12}}>Mis datos académicos</div>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:10}}>
+              <div><label className="modal-fld-l">Carrera</label><input className="inp" value={profile.degree} onChange={e=>updProfile('degree',e.target.value)} placeholder="Ej: Licenciatura en Geología"/></div>
+              <div><label className="modal-fld-l">Año / nivel</label><input className="inp" value={profile.year} onChange={e=>updProfile('year',e.target.value)} placeholder="Ej: 1er año"/></div>
+              <div><label className="modal-fld-l">Cuatrimestre</label><input className="inp" value={profile.term} onChange={e=>updProfile('term',e.target.value)} placeholder="Ej: 1er cuatrimestre"/></div>
+              <div><label className="modal-fld-l">Año calendario</label><input className="inp" value={profile.yearLabel} onChange={e=>updProfile('yearLabel',e.target.value)} placeholder="Ej: 2026"/></div>
+              <div><label className="modal-fld-l">Texto del horario</label><input className="inp" value={profile.scheduleLabel} onChange={e=>updProfile('scheduleLabel',e.target.value)} placeholder="Ej: horario Argentina"/></div>
+            </div>
+          </div>
+
+          <div className="sec-t">Configuración y <em>respaldo</em></div>
+          <div className="sec-s">Instalá la app, repetí la guía inicial o guardá una copia de tus datos</div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(230px,1fr))',gap:10,marginBottom:16}}>
+            <div className="card"><div style={{fontSize:24,marginBottom:7}}>📱</div><div style={{fontWeight:700,marginBottom:4}}>Instalar en el iPad</div><div style={{fontSize:12,color:'var(--mut)',lineHeight:1.45,marginBottom:12}}>Se abre como una app desde la pantalla de inicio.</div><button className="btn btn-p" onClick={installApp}>{deferredInstall?'Instalar app':'Ver cómo instalar'}</button></div>
+            <div className="card"><div style={{fontSize:24,marginBottom:7}}>🧭</div><div style={{fontWeight:700,marginBottom:4}}>Configuración inicial</div><div style={{fontSize:12,color:'var(--mut)',lineHeight:1.45,marginBottom:12}}>Volvé a recorrer carrera, materias, horarios y fechas.</div><button className="btn btn-s" onClick={startOnboarding}>Abrir guía</button></div>
+            <div className="card"><div style={{fontSize:24,marginBottom:7}}>💾</div><div style={{fontWeight:700,marginBottom:4}}>Copia de seguridad</div><div style={{fontSize:12,color:'var(--mut)',lineHeight:1.45,marginBottom:12}}>Descargá todo o restaurá un archivo anterior.</div><div style={{display:'flex',gap:7,flexWrap:'wrap'}}><button className="btn btn-p" onClick={exportBackup}>Exportar</button><button className="btn btn-s" onClick={()=>backupInputRef.current?.click()}>Restaurar</button></div><input ref={backupInputRef} type="file" accept="application/json,.json" onChange={importBackup} style={{display:'none'}}/></div>
+          </div>
+
+          <div className="sec-t">Cambio de <em>cuatrimestre</em></div>
+          <div className="sec-s">Archiva materias, horarios, tareas y notas; tus PDFs, cuadernos y trayectoria permanecen</div>
+          <div className="card" style={{marginBottom:14,display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}><div><div style={{fontWeight:700}}>{profile.term} · {profile.yearLabel}</div><div style={{fontSize:12,color:'var(--mut)',marginTop:3}}>{subjects.length} materias · {(data.tasks||[]).length} tareas</div></div><button className="btn btn-p" onClick={openSemesterChange}>Archivar y comenzar otro</button></div>
+          {(data.semesterArchives||[]).length>0&&<div className="card" style={{marginBottom:18}}><div className="modal-fld-l" style={{marginBottom:8}}>Cuatrimestres archivados</div>{data.semesterArchives.map(a=><div key={a.id} style={{display:'flex',alignItems:'center',gap:10,padding:'9px 0',borderBottom:'1px dashed var(--bdr)',flexWrap:'wrap'}}><div style={{flex:1,minWidth:150}}><div style={{fontWeight:700,fontSize:13}}>{a.label}</div><div style={{fontSize:11,color:'var(--mut)'}}>{(a.subjects||[]).length} materias · {(a.tasks||[]).length} tareas · {new Date(a.archivedAt).toLocaleDateString('es-AR')}</div></div><button className="btn btn-s" onClick={()=>setSemesterPreviewId(a.id)}>Ver cuatrimestre →</button></div>)}</div>}
+
+          <div className="sec-t">Bloques del <em>Dashboard</em></div>
+          <div className="sec-s">Elegí qué quiere ver en Inicio; desactivar un bloque no borra sus datos</div>
+          <div className="card" style={{marginBottom:18}}>{WIDGET_DEFS.map(w=>{const on=widgetOn(w.id);return <div className="widget-toggle" key={w.id}><span style={{fontSize:20}}>{w.icon}</span><span style={{flex:1,fontSize:14,color:'var(--txt)'}}>{w.label}</span><button className={`widget-switch${on?' on':''}`} onClick={()=>toggleWidget(w.id)} aria-label={`${on?'Ocultar':'Mostrar'} ${w.label}`}/></div>})}</div>
+
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8}}>
+            <div><div className="sec-t">Mis <em>Materias</em></div><div className="sec-s">Nombre, ícono, color y aula habitual</div></div>
+            <button className="btn btn-p" onClick={addSubject}>+ Materia</button>
+          </div>
+          {subjects.length===0&&<div className="card" style={{marginBottom:14,textAlign:'center',color:'var(--mut)',fontStyle:'italic'}}>Todavía no cargaste materias.</div>}
+          {subjects.map((s,i)=><div key={s.id||i} className="card" style={{marginBottom:10,borderLeft:`4px solid ${s.clr}`}}>
+            <div className="custom-sub-grid">
+              <div><label className="modal-fld-l">Ícono</label><select className="inp" value={s.icon} onChange={e=>updSubject(i,{icon:e.target.value})} aria-label={`Ícono de ${s.name}`}>{!SUBJECT_ICONS.includes(s.icon)&&<option value={s.icon}>{s.icon}</option>}{SUBJECT_ICONS.map(ic=><option key={ic} value={ic}>{ic}</option>)}</select></div>
+              <div><label className="modal-fld-l">Materia</label><input className="inp" value={s.name} onChange={e=>updSubject(i,{name:e.target.value})}/></div>
+              <div><label className="modal-fld-l">Color</label><input className="inp" type="color" value={s.clr} onChange={e=>updSubject(i,{clr:e.target.value})} style={{height:40,padding:4}}/></div>
+              <div><label className="modal-fld-l">Aula habitual</label><input className="inp" value={s.aula||''} onChange={e=>updSubject(i,{aula:e.target.value})} placeholder="Opcional"/></div>
+              <button className="btn btn-s" onClick={()=>{if(confirm(`¿Borrar ${s.name}? Se borrarán sus horarios y notas; sus tareas quedarán sin materia.`))delSubject(i)}} style={{color:'var(--rose)',padding:'9px 11px'}}>🗑</button>
+            </div>
+          </div>)}
+
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,marginTop:18}}>
+            <div><div className="sec-t">Horarios <em>de clase</em></div><div className="sec-s">Podés agregar varios horarios para una misma materia</div></div>
+            <button className="btn btn-p" onClick={addClass} disabled={!subjects.length} style={{opacity:subjects.length?1:.5}}>+ Horario</button>
+          </div>
+          {classes.length===0&&<div className="card" style={{marginBottom:14,textAlign:'center',color:'var(--mut)',fontStyle:'italic'}}>Todavía no cargaste horarios.</div>}
+          {classes.map((c,i)=><div key={c.id||i} className="card" style={{marginBottom:10,borderLeft:`4px solid ${c.clr||'var(--lav)'}`}}>
+            <div className="custom-class-grid">
+              <div><label className="modal-fld-l">Día</label><select className="inp" value={c.idx} onChange={e=>updClass(i,{idx:+e.target.value})}>{DS.map((d,di)=><option key={d} value={di}>{d}</option>)}</select></div>
+              <div><label className="modal-fld-l">Materia</label><select className="inp" value={c.sub} onChange={e=>{const s=subjects.find(x=>x.name===e.target.value);updClass(i,{sub:e.target.value,icon:s?.icon||'📚',clr:s?.clr||'#C4A0E8'})}}>{subjects.map(s=><option key={s.name} value={s.name}>{s.icon} {s.name}</option>)}</select></div>
+              <div><label className="modal-fld-l">Desde</label><input className="inp" type="time" value={tStr(c.h,c.m)} onChange={e=>{const [h,m]=e.target.value.split(':').map(Number);updClass(i,{h,m})}}/></div>
+              <div><label className="modal-fld-l">Hasta</label><input className="inp" type="time" value={tStr(c.eh,c.em)} onChange={e=>{const [eh,em]=e.target.value.split(':').map(Number);updClass(i,{eh,em})}}/></div>
+              <div><label className="modal-fld-l">Tipo</label><input className="inp" value={c.type||''} onChange={e=>updClass(i,{type:e.target.value})} placeholder="Teoría, práctica..."/></div>
+              <div><label className="modal-fld-l">Aula</label><input className="inp" value={c.aula||''} onChange={e=>updClass(i,{aula:e.target.value})} placeholder="Aula o enlace"/></div>
+              <button className="btn btn-s" onClick={()=>delClass(i)} style={{color:'var(--rose)',padding:'9px 11px'}}>🗑</button>
+            </div>
+          </div>)}
+
+          <div className="sec-t" style={{marginTop:18}}>Días <em>libres</em></div>
+          <div className="sec-s">Se mostrarán como días sin clase en tu agenda</div>
+          <div className="card" style={{marginBottom:14,display:'flex',gap:8,flexWrap:'wrap'}}>
+            {DS.map((d,i)=><button key={d} className={`toggle-btn${freeDays.includes(i)?' on':''}`} onClick={()=>toggleFreeDay(i)}>{freeDays.includes(i)?'✓ ':''}{d}</button>)}
+          </div>
+
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8}}>
+            <div><div className="sec-t">Mis <em>Hábitos</em></div><div className="sec-s">Elegí qué querés registrar cada día</div></div>
+            <button className="btn btn-p" onClick={addHabitLabel}>+ Hábito</button>
+          </div>
+          <div className="card" style={{marginBottom:30}}>
+            {habitLabels.length===0&&<div style={{textAlign:'center',color:'var(--mut)',fontStyle:'italic'}}>No hay hábitos configurados.</div>}
+            {habitLabels.map((h,i)=><div key={i} style={{display:'flex',gap:8,alignItems:'center',marginBottom:i===habitLabels.length-1?0:8}}>
+              <input className="inp" value={h} onChange={e=>updHabitLabel(i,e.target.value)}/>
+              <button className="btn btn-s" onClick={()=>delHabitLabel(i)} style={{color:'var(--rose)',padding:'9px 11px'}}>🗑</button>
+            </div>)}
+          </div>
+        </>}
       </div>
+
+      {onboardingOpen&&onboardingDraft&&<div className="modal-bg">
+        <div className="modal-card setup-modal" onClick={e=>e.stopPropagation()}>
+          <div className="modal-hd">
+            <div><div className="vt" style={{color:'var(--lav)'}}>PASO {onboardingStep+1} DE 4</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:22,color:'var(--txt)',marginTop:3}}>{['Hagamos tu agenda','Tus materias','Tus horarios','Próximas fechas'][onboardingStep]}</div></div>
+            <div style={{fontSize:25}}>📓</div>
+          </div>
+          <div className="setup-steps">{[0,1,2,3].map(i=><div key={i} className={`setup-step${i<=onboardingStep?' on':''}`}/>)}</div>
+
+          {onboardingStep===0&&<>
+            <div style={{fontSize:13,color:'var(--mut)',marginBottom:14}}>Estos datos forman la tapa y el encabezado de tu agenda. Después podés cambiarlos desde Personalizar.</div>
+            <div className="setup-grid">
+              <div><label className="modal-fld-l">Carrera</label><input className="inp" value={onboardingDraft.profile.degree} onChange={e=>setOnboardingDraft({...onboardingDraft,profile:{...onboardingDraft.profile,degree:e.target.value}})}/></div>
+              <div><label className="modal-fld-l">Año / nivel</label><input className="inp" value={onboardingDraft.profile.year} onChange={e=>setOnboardingDraft({...onboardingDraft,profile:{...onboardingDraft.profile,year:e.target.value}})}/></div>
+              <div><label className="modal-fld-l">Cuatrimestre</label><input className="inp" value={onboardingDraft.profile.term} onChange={e=>setOnboardingDraft({...onboardingDraft,profile:{...onboardingDraft.profile,term:e.target.value}})}/></div>
+              <div><label className="modal-fld-l">Año calendario</label><input className="inp" value={onboardingDraft.profile.yearLabel} onChange={e=>setOnboardingDraft({...onboardingDraft,profile:{...onboardingDraft.profile,yearLabel:e.target.value}})}/></div>
+              <div><label className="modal-fld-l">Título de la tapa</label><input className="inp" value={onboardingDraft.cover.title} onChange={e=>setOnboardingDraft({...onboardingDraft,cover:{...onboardingDraft.cover,title:e.target.value}})}/></div>
+              <div><label className="modal-fld-l">Segunda línea</label><input className="inp" value={onboardingDraft.cover.subtitle} onChange={e=>setOnboardingDraft({...onboardingDraft,cover:{...onboardingDraft.cover,subtitle:e.target.value}})}/></div>
+              <div><label className="modal-fld-l">Color de tapa</label><input className="inp" type="color" value={onboardingDraft.cover.color} onChange={e=>setOnboardingDraft({...onboardingDraft,cover:{...onboardingDraft.cover,color:e.target.value}})} style={{height:42,padding:4}}/></div>
+              <div><label className="modal-fld-l">Color del lomo</label><input className="inp" type="color" value={onboardingDraft.cover.accent} onChange={e=>setOnboardingDraft({...onboardingDraft,cover:{...onboardingDraft.cover,accent:e.target.value}})} style={{height:42,padding:4}}/></div>
+            </div>
+          </>}
+
+          {onboardingStep===1&&<>
+            <div style={{fontSize:13,color:'var(--mut)',marginBottom:8}}>Cargá las materias de este cuatrimestre. Podés elegir un ícono, color y aula habitual.</div>
+            {(onboardingDraft.subjects||[]).map((s,i)=><div className="setup-subject-row" key={s.id||i}>
+              <div><label className="modal-fld-l">Ícono</label><select className="inp" value={s.icon} onChange={e=>setOnboardingDraft({...onboardingDraft,subjects:onboardingDraft.subjects.map((x,j)=>j===i?{...x,icon:e.target.value}:x)})}>{SUBJECT_ICONS.map(ic=><option key={ic}>{ic}</option>)}</select></div>
+              <div><label className="modal-fld-l">Materia</label><input className="inp" value={s.name} onChange={e=>{const old=s.name,name=e.target.value;setOnboardingDraft({...onboardingDraft,subjects:onboardingDraft.subjects.map((x,j)=>j===i?{...x,name}:x),classes:onboardingDraft.classes.map(c=>c.sub===old?{...c,sub:name}:c)})}}/></div>
+              <div><label className="modal-fld-l">Color</label><input className="inp" type="color" value={s.clr} onChange={e=>setOnboardingDraft({...onboardingDraft,subjects:onboardingDraft.subjects.map((x,j)=>j===i?{...x,clr:e.target.value}:x)})} style={{height:42,padding:4}}/></div>
+              <div><label className="modal-fld-l">Aula</label><input className="inp" value={s.aula||''} onChange={e=>setOnboardingDraft({...onboardingDraft,subjects:onboardingDraft.subjects.map((x,j)=>j===i?{...x,aula:e.target.value}:x)})}/></div>
+              <button className="btn btn-s" onClick={()=>setOnboardingDraft({...onboardingDraft,subjects:onboardingDraft.subjects.filter((_,j)=>j!==i),classes:onboardingDraft.classes.filter(c=>c.sub!==s.name)})} style={{color:'var(--rose)'}}>Quitar</button>
+            </div>)}
+            <button className="btn btn-s" onClick={()=>setOnboardingDraft({...onboardingDraft,subjects:[...onboardingDraft.subjects,{id:'sub_'+Date.now(),name:`Materia ${onboardingDraft.subjects.length+1}`,icon:'📚',clr:COL_PALETTE[onboardingDraft.subjects.length%COL_PALETTE.length],aula:''}]})} style={{marginTop:10}}>+ Agregar materia</button>
+          </>}
+
+          {onboardingStep===2&&<>
+            <div style={{fontSize:13,color:'var(--mut)',marginBottom:8}}>Agregá tantos horarios como necesites; una materia puede aparecer varios días.</div>
+            {(onboardingDraft.classes||[]).map((c,i)=><div className="setup-row" key={c.id||i}>
+              <div><label className="modal-fld-l">Día</label><select className="inp" value={c.idx} onChange={e=>setOnboardingDraft({...onboardingDraft,classes:onboardingDraft.classes.map((x,j)=>j===i?{...x,idx:+e.target.value}:x)})}>{DS.map((d,idx)=><option key={d} value={idx}>{d}</option>)}</select></div>
+              <div><label className="modal-fld-l">Materia</label><select className="inp" value={c.sub} onChange={e=>setOnboardingDraft({...onboardingDraft,classes:onboardingDraft.classes.map((x,j)=>j===i?{...x,sub:e.target.value}:x)})}>{onboardingDraft.subjects.map(s=><option key={s.id} value={s.name}>{s.icon} {s.name}</option>)}</select></div>
+              <div><label className="modal-fld-l">Desde</label><input className="inp" type="time" value={`${pad(c.h)}:${pad(c.m)}`} onChange={e=>{const[h,m]=e.target.value.split(':').map(Number);setOnboardingDraft({...onboardingDraft,classes:onboardingDraft.classes.map((x,j)=>j===i?{...x,h,m}:x)})}}/></div>
+              <div><label className="modal-fld-l">Hasta</label><input className="inp" type="time" value={`${pad(c.eh)}:${pad(c.em)}`} onChange={e=>{const[eh,em]=e.target.value.split(':').map(Number);setOnboardingDraft({...onboardingDraft,classes:onboardingDraft.classes.map((x,j)=>j===i?{...x,eh,em}:x)})}}/></div>
+              <div><label className="modal-fld-l">Aula</label><input className="inp" value={c.aula||''} onChange={e=>setOnboardingDraft({...onboardingDraft,classes:onboardingDraft.classes.map((x,j)=>j===i?{...x,aula:e.target.value}:x)})}/></div>
+              <button className="btn btn-s" onClick={()=>setOnboardingDraft({...onboardingDraft,classes:onboardingDraft.classes.filter((_,j)=>j!==i)})} style={{color:'var(--rose)'}}>Quitar</button>
+            </div>)}
+            <button className="btn btn-s" disabled={!onboardingDraft.subjects.length} onClick={()=>{const s=onboardingDraft.subjects[0];setOnboardingDraft({...onboardingDraft,classes:[...onboardingDraft.classes,{id:'cl_'+Date.now(),idx:1,h:8,m:0,eh:10,em:0,sub:s.name,type:'',aula:s.aula||'',icon:s.icon,clr:s.clr}]})}} style={{marginTop:10,opacity:onboardingDraft.subjects.length?1:.5}}>+ Agregar horario</button>
+          </>}
+
+          {onboardingStep===3&&<>
+            <div style={{fontSize:13,color:'var(--mut)',marginBottom:8}}>Si ya conocés un parcial, final o entrega, cargalo ahora. Este paso es opcional.</div>
+            {(onboardingDraft.events||[]).map((ev,i)=><div className="setup-row" key={ev.id||i} style={{gridTemplateColumns:'minmax(180px,1.5fr) 120px minmax(150px,1fr) 145px auto'}}>
+              <div><label className="modal-fld-l">Título</label><input className="inp" value={ev.title} onChange={e=>setOnboardingDraft({...onboardingDraft,events:onboardingDraft.events.map((x,j)=>j===i?{...x,title:e.target.value}:x)})}/></div>
+              <div><label className="modal-fld-l">Tipo</label><select className="inp" value={ev.type} onChange={e=>setOnboardingDraft({...onboardingDraft,events:onboardingDraft.events.map((x,j)=>j===i?{...x,type:e.target.value}:x)})}>{TASK_TYPES.filter(t=>['parcial','final','tp','tarea'].includes(t.id)).map(t=><option key={t.id} value={t.id}>{t.icon} {t.label}</option>)}</select></div>
+              <div><label className="modal-fld-l">Materia</label><select className="inp" value={ev.sub} onChange={e=>setOnboardingDraft({...onboardingDraft,events:onboardingDraft.events.map((x,j)=>j===i?{...x,sub:e.target.value}:x)})}><option value="">General</option>{onboardingDraft.subjects.map(s=><option key={s.id} value={s.name}>{s.name}</option>)}</select></div>
+              <div><label className="modal-fld-l">Fecha</label><input className="inp" type="date" value={ev.dueDate} onChange={e=>setOnboardingDraft({...onboardingDraft,events:onboardingDraft.events.map((x,j)=>j===i?{...x,dueDate:e.target.value}:x)})}/></div>
+              <button className="btn btn-s" onClick={()=>setOnboardingDraft({...onboardingDraft,events:onboardingDraft.events.filter((_,j)=>j!==i)})} style={{color:'var(--rose)'}}>Quitar</button>
+            </div>)}
+            <button className="btn btn-s" onClick={()=>setOnboardingDraft({...onboardingDraft,events:[...onboardingDraft.events,{id:'event_'+Date.now(),title:'',type:'parcial',sub:onboardingDraft.subjects[0]?.name||'',dueDate:'',dueTime:''}]})} style={{marginTop:10}}>+ Agregar fecha</button>
+          </>}
+
+          <div className="setup-actions">
+            <button className="btn btn-s" onClick={skipOnboarding}>Omitir por ahora</button>
+            <div>{onboardingStep>0&&<button className="btn btn-s" onClick={()=>setOnboardingStep(s=>s-1)}>← Atrás</button>}{onboardingStep<3?<button className="btn btn-p" onClick={()=>setOnboardingStep(s=>s+1)} style={{marginLeft:7}}>Continuar →</button>:<button className="btn btn-p" onClick={finishOnboarding} style={{marginLeft:7}}>Terminar y ver mi agenda</button>}</div>
+          </div>
+        </div>
+      </div>}
+
+      {semesterModal&&<div className="modal-bg" onClick={()=>setSemesterModal(false)}>
+        <div className="modal-card" onClick={e=>e.stopPropagation()}>
+          <div className="modal-hd"><div><div className="vt" style={{color:'var(--gold)'}}>CIERRE ACADÉMICO</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:21,color:'var(--txt)',marginTop:3}}>Comenzar otro cuatrimestre</div></div><button className="modal-x" onClick={()=>setSemesterModal(false)}>×</button></div>
+          <div style={{fontSize:13,color:'var(--mut)',lineHeight:1.5,marginBottom:14}}>Se archivará <b>{profile.term} · {profile.yearLabel}</b>. Los PDFs, cuadernos, bibliografía, corcho y trayectoria no se modifican.</div>
+          <div className="setup-grid">
+            <div><label className="modal-fld-l">Nuevo cuatrimestre</label><input className="inp" value={semesterDraft.term} onChange={e=>setSemesterDraft({...semesterDraft,term:e.target.value})}/></div>
+            <div><label className="modal-fld-l">Año / nivel</label><input className="inp" value={semesterDraft.year} onChange={e=>setSemesterDraft({...semesterDraft,year:e.target.value})}/></div>
+            <div><label className="modal-fld-l">Año calendario</label><input className="inp" value={semesterDraft.yearLabel} onChange={e=>setSemesterDraft({...semesterDraft,yearLabel:e.target.value})}/></div>
+            <label style={{display:'flex',alignItems:'center',gap:8,fontSize:13,cursor:'pointer',paddingTop:22}}><input type="checkbox" checked={semesterDraft.keepSubjects} onChange={e=>setSemesterDraft({...semesterDraft,keepSubjects:e.target.checked})}/> Mantener la lista de materias</label>
+          </div>
+          <div style={{display:'flex',justifyContent:'flex-end',gap:8,marginTop:18}}><button className="btn btn-s" onClick={()=>setSemesterModal(false)}>Cancelar</button><button className="btn btn-p" onClick={archiveAndStartSemester}>Archivar y comenzar</button></div>
+        </div>
+      </div>}
+
+      {semesterPreview&&<div className="modal-bg" onClick={()=>setSemesterPreviewId(null)}>
+        <div className="modal-card archive-preview-card" onClick={e=>e.stopPropagation()}>
+          <div className="modal-hd">
+            <div><div className="vt" style={{color:'var(--gold)'}}>ARCHIVO ACADÉMICO · SOLO LECTURA</div><div style={{fontFamily:"'Libre Baskerville',serif",fontSize:22,color:'var(--txt)',marginTop:3}}>{semesterPreview.label}</div><div style={{fontSize:11,color:'var(--mut)',marginTop:4}}>{semesterPreview.profile?.degree||'Carrera sin especificar'} · archivado el {new Date(semesterPreview.archivedAt).toLocaleDateString('es-AR')}</div></div>
+            <button className="modal-x" onClick={()=>setSemesterPreviewId(null)}>×</button>
+          </div>
+
+          <div className="archive-preview-stats">
+            <div className="archive-preview-stat"><strong>{(semesterPreview.subjects||[]).length}</strong><span>Materias</span></div>
+            <div className="archive-preview-stat"><strong>{(semesterPreview.classes||[]).length}</strong><span>Horarios</span></div>
+            <div className="archive-preview-stat"><strong>{(semesterPreview.tasks||[]).length}</strong><span>Tareas y fechas</span></div>
+            <div className="archive-preview-stat"><strong>{Object.values(semesterPreview.grades||{}).flat().length}</strong><span>Notas</span></div>
+          </div>
+
+          <div className="archive-preview-grid">
+            <div>
+              <div className="modal-fld-l">Materias, horarios y calificaciones</div>
+              {(semesterPreview.subjects||[]).length===0?<div className="archive-empty">No había materias cargadas.</div>:(semesterPreview.subjects||[]).map((s,i)=>{
+                const subClasses=(semesterPreview.classes||[]).filter(c=>c.sub===s.name),subGrades=(semesterPreview.grades||{})[s.name]||[];
+                return <div className="archive-preview-subject" key={s.id||i}>
+                  <div style={{display:'flex',alignItems:'center',gap:9}}><span style={{fontSize:22}}>{s.icon||'📚'}</span><div><div style={{fontWeight:700,fontSize:14}}>{s.name}</div>{s.aula&&<div style={{fontSize:11,color:'var(--mut)'}}>Aula habitual: {s.aula}</div>}</div></div>
+                  {subClasses.map((c,ci)=><div key={c.id||ci} style={{fontSize:11,color:'var(--mut)',margin:'6px 0 0 31px'}}>📅 {DS[c.idx]} · {pad(c.h)}:{pad(c.m)}–{pad(c.eh)}:{pad(c.em)}{c.aula?` · ${c.aula}`:''}</div>)}
+                  {subGrades.length>0&&<div style={{margin:'7px 0 0 31px',display:'flex',gap:6,flexWrap:'wrap'}}>{subGrades.map((g,gi)=><span key={gi} style={{fontSize:10,padding:'3px 6px',background:'var(--sageS)',color:'var(--sage)'}}>{g.name}: <b>{g.score}/{g.total}</b></span>)}</div>}
+                </div>
+              })}
+            </div>
+
+            <div>
+              <div className="modal-fld-l">Tareas y fechas importantes</div>
+              {(semesterPreview.tasks||[]).length===0?<div className="archive-empty">No había tareas ni fechas cargadas.</div>:(semesterPreview.tasks||[]).map((t,i)=>{const type=TASK_TYPES.find(x=>x.id===t.type);return <div className="archive-preview-row" key={t.id||i}><div><div style={{fontWeight:600}}>{type?.icon||'📌'} {t.title}</div><div style={{fontSize:10,color:'var(--mut)',marginTop:2}}>{t.sub||'General'}{t.dueDate?` · ${new Date(`${t.dueDate}T12:00:00`).toLocaleDateString('es-AR')}`:''}</div></div><span style={{fontSize:10,color:t.status==='done'?'var(--sage)':'var(--gold)',whiteSpace:'nowrap'}}>{t.status==='done'?'✓ Hecha':'Pendiente'}</span></div>})}
+
+              {((semesterPreview.todos||[]).length>0||(semesterPreview.notes||[]).some(n=>n.text?.trim()))&&<div className="archive-preview-section">
+                <div className="modal-fld-l">Apuntes rápidos del período</div>
+                {(semesterPreview.todos||[]).map((t,i)=><div className="archive-preview-row" key={t.id||i}><span>{t.done?'✓':'□'} {t.text}</span><span style={{fontSize:9,color:'var(--mut)'}}>{t.cat||''}</span></div>)}
+                {(semesterPreview.notes||[]).filter(n=>n.text?.trim()).map((n,i)=><div key={n.id||i} style={{fontSize:12,lineHeight:1.5,padding:'8px 0',borderBottom:'1px dashed var(--bdr)',whiteSpace:'pre-wrap'}}>{n.text}</div>)}
+              </div>}
+            </div>
+          </div>
+
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,marginTop:20,paddingTop:13,borderTop:'1px dashed var(--bdr)',flexWrap:'wrap'}}><div style={{fontSize:11,color:'var(--mut)'}}>Esta vista no modifica el cuatrimestre actual.</div><div style={{display:'flex',gap:8}}><button className="btn btn-s" onClick={()=>setSemesterPreviewId(null)}>Cerrar</button><button className="btn btn-p" onClick={()=>{const id=semesterPreview.id;setSemesterPreviewId(null);restoreSemester(id)}}>Restaurar este cuatrimestre</button></div></div>
+        </div>
+      </div>}
+
+      {openBoardNote&&<div className="modal-bg" onClick={()=>setOpenBoardNoteId(null)}>
+        <div className="modal-card note-modal-card" onClick={e=>e.stopPropagation()}>
+          <div className="modal-hd"><div><div className="vt" style={{fontSize:12,color:'var(--mut)',letterSpacing:2}}>post-it abierto</div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:22,color:'var(--txt)'}}>Texto + <em style={{color:'var(--pink)'}}>Apple Pencil</em></div></div><button className="modal-x" onClick={()=>setOpenBoardNoteId(null)}>×</button></div>
+          <div style={{display:'flex',gap:6,marginBottom:10,alignItems:'center',flexWrap:'wrap'}}><span style={{fontSize:12,color:'var(--mut)'}}>Color:</span>{CORK_NOTE_COLORS.map(c=><button key={c} onClick={()=>updBoardNote(openBoardNote.id,{color:c})} aria-label={`Color ${c}`} style={{width:24,height:24,borderRadius:'50%',background:c,border:openBoardNote.color===c?'2px solid var(--txt)':'1px solid var(--bdr)',cursor:'pointer'}}/>)}</div>
+          <textarea className="inp" value={openBoardNote.text} onChange={e=>updBoardNote(openBoardNote.id,{text:e.target.value})} placeholder="Escribí el contenido del post-it..." style={{minHeight:110,resize:'vertical',marginBottom:12,lineHeight:1.5}}/>
+          <DrawingBoard strokes={openBoardNote.strokes||[]} onChange={strokes=>updBoardNote(openBoardNote.id,{strokes})}/>
+          <div style={{display:'flex',justifyContent:'space-between',gap:8,marginTop:12}}><button className="btn btn-s" onClick={()=>{if(confirm('¿Borrar este post-it?'))delBoardNote(openBoardNote.id)}} style={{color:'var(--rose)'}}>🗑 Borrar post-it</button><button className="btn btn-p" onClick={()=>setOpenBoardNoteId(null)}>Listo</button></div>
+        </div>
+      </div>}
 
       {taskModal&&<div className="modal-bg" onClick={closeTaskModal}>
         <div className="modal-card" onClick={e=>e.stopPropagation()}>
@@ -1334,7 +2197,7 @@ function App(){
               <label className="modal-fld-l">Materia</label>
               <select className="inp" value={taskModal.sub} onChange={e=>setTaskModal({...taskModal,sub:e.target.value})}>
                 <option value="">— Sin materia —</option>
-                {SUBS.map(s=><option key={s.name} value={s.name}>{s.icon} {s.name}</option>)}
+                {subjects.map(s=><option key={s.name} value={s.name}>{s.icon} {s.name}</option>)}
               </select>
             </div>
             <div className="modal-fld">
